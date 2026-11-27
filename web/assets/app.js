@@ -577,6 +577,27 @@ function renderFooter() {
 
 /* ---------- 小帮手 / 统计 ---------- */
 
+const ANATOMY_TOOL = {
+  id: 'anatomy-review',
+  name: '人体解剖复习',
+  desc: '名词解释、简答练习和错题集。发布者｜不是盟主',
+  mark: '人解',
+  tone: 'a',
+  status: 'online',
+  href: 'anatomy/'
+};
+
+function homeTools() {
+  const tools = Store.tools();
+  if (tools.some(tool => tool.id === ANATOMY_TOOL.id || /^(?:\.?\/)?anatomy(?:\/index\.html|\/)?$/.test(tool.href))) {
+    return tools;
+  }
+  const position = tools.findIndex(tool => tool.href === 'console3/' || tool.status === 'soon');
+  const list = tools.slice();
+  list.splice(position < 0 ? list.length : position, 0, ANATOMY_TOOL);
+  return list;
+}
+
 function renderIntroMeta() {
   const box = document.getElementById('introMeta');
   if (!box) return;
@@ -584,7 +605,7 @@ function renderIntroMeta() {
   const items = [
     { num: data.announcements.length, label: '条公告' },
     { num: (data.activities || []).length, label: '场活动' },
-    { num: data.tools.filter(t => t.status === 'online').length, label: '个工具' }
+    { num: homeTools().filter(t => t.status === 'online').length, label: '个工具' }
   ];
   box.innerHTML = items.map(i => `
     <div class="meta-item">
@@ -596,7 +617,7 @@ function renderIntroMeta() {
 function renderHomeTools() {
   const box = document.getElementById('toolGrid');
   if (!box) return;
-  const list = Store.tools();
+  const list = homeTools();
 
   box.innerHTML = list.map(t => `
     <a class="tool ${t.status === 'soon' ? 'tool--soon' : ''}" href="${esc(t.href || '#')}"

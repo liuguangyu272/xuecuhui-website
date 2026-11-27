@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>人体解剖复习 · 学习小站</title>
+  <style>
+:root {
+  --bg: #f6f5fb;
+  --card: #ffffff;
+  --ink: #2c2b34;
+  --muted: #6f6b7d;
+  --primary: #8e7bbe;
+  --primary-strong: #7a68ae;
+  --primary-soft: #ece5f8;
+  --rose: #e79ab0;
+  --rose-soft: #fbe6ec;
+  --green: #6fae8f;
+  --green-soft: #e4f1ea;
+  --border: #e7e4f0;
+  --shadow: 0 10px 25px rgba(106, 94, 145, 0.10);
+  --inset-top: 0px;
+  --inset-bottom: 0px;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html {
+  height: 100%;
+  touch-action: manipulation;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+body {
+  min-height: 100%;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.phone-shell {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  padding-top: calc(16px + var(--inset-top, 0px));
+  padding-bottom: calc(16px + var(--inset-bottom, 0px));
+}
+
+#page-home {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.home-inner {
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 100%;
+}
+
+/* 主页 */
+.home-header {
+  text-align: center;
+  padding: 0 10px 8px;
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-header h1 {
+  margin: 12px 0 6px;
+  font-size: 25px;
+  line-height: 1.28;
+}
+
+.home-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-card {
+  margin-top: 20px;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.stat-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 8px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 16px;
+  background: #f8f7fc;
+}
+
+.stat-num {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary-strong);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.home-actions {
+  margin-top: 18px;
+  display: grid;
+  grid-gap: 12px;
+}
+
+.square-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 12px;
+}
+
+.square-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 0;
+  padding-top: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: transform .08s ease, opacity .15s ease;
+}
+
+.square-btn > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 86%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.square-btn:active { transform: scale(.985); opacity: .88; }
+
+.small-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 10px;
+}
+
+.small-btn {
+  min-height: 46px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .08s ease, opacity .15s ease;
+}
+
+.small-btn:active { transform: scale(.985); opacity: .88; }
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(126, 105, 174, .24);
+}
+
+.accent {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(231, 154, 176, .22);
+}
+
+.soft {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.rose {
+  background: var(--rose-soft);
+  color: #b7677f;
+}
+
+.home-footer {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.link-btn {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 通用页头 */
+.page-header {
+  display: flex;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+.page-header > * + * {
+  margin-left: 10px;
+}
+
+.back-btn {
+  min-width: 62px;
+  height: 36px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.page-header h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+}
+
+.header-count {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 练习页 */
+#page-practice {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+#practice-card {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+#practice-empty {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.question-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.type-tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.question-text {
+  margin: 16px 0 18px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 10px;
+}
+
+.pill-btn {
+  height: 44px;
+  border-radius: 16px;
+  background: #f5f3fa;
+  color: var(--primary-strong);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pill-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.fold-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #f8f7fc;
+  border: 1px solid var(--border);
+}
+
+.fold-title {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -8px;
+  margin-bottom: -8px;
+}
+
+.keyword-chip {
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.answer-text {
+  font-size: 15px;
+  line-height: 1.72;
+  color: #3b3947;
+  white-space: pre-wrap;
+}
+
+.bottom-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: 8px;
+  margin-top: 20px;
+}
+
+.main-btn {
+  min-height: 46px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.secondary-btn {
+  min-height: 46px;
+  border-radius: 16px;
+  background: var(--rose-soft);
+  color: #b7677f;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ghost-btn {
+  min-height: 46px;
+  border-radius: 16px;
+  background: #f2f0f8;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+/* 列表页 */
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 6px;
+  background: #eceaf4;
+  padding: 5px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.seg-btn {
+  height: 38px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.seg-btn.active {
+  background: #fff;
+  color: var(--primary-strong);
+  box-shadow: 0 4px 10px rgba(106, 94, 145, .10);
+}
+
+.list {
+  display: grid;
+  grid-gap: 10px;
+}
+
+.item-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 18px rgba(106, 94, 145, .08);
+}
+
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.item-title {
+  flex: 1;
+  min-width: 0;
+  margin-right: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.item-tags {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item-tags .mini-tag + .mini-tag {
+  margin-left: 6px;
+}
+
+.mini-tag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tag-noun { background: var(--primary-soft); color: var(--primary-strong); }
+.tag-short { background: #eef1f9; color: #5a6b95; }
+.tag-learned { background: var(--green-soft); color: var(--green); }
+.tag-wrong { background: var(--rose-soft); color: #b7677f; }
+
+.item-answer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.68;
+  color: #3b3947;
+  white-space: pre-wrap;
+}
+
+.item-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mini-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* 空状态 */
+.empty-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.empty-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.empty-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  bottom: calc(28px + var(--inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: rgba(47, 40, 62, .92);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  z-index: 60;
+  max-width: 82vw;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .bottom-actions { grid-template-columns: 1fr; }
+  .question-text { font-size: 20px; }
+}
+
+
+/* ===== 公告弹窗 ===== */
+
+.site-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+.home-inner { margin-top: 0; }
+.home-header { padding: 0 0 4px; text-align: left; }
+.home-header h1 { margin: 0 0 5px; font-size: clamp(25px, 6vw, 30px); }
+.publisher-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.publisher-line strong { color: var(--ink); font-weight: 650; }
+.publisher-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #654d9b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-back:focus-visible, .publisher-link:focus-visible, .author-note summary:focus-visible {
+  outline: 2px solid var(--primary-strong);
+  outline-offset: 2px;
+}
+.home-actions { margin-top: 12px; }
+.home-actions .square-btn {
+  height: auto;
+  min-height: 74px;
+  padding: 16px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+  font-size: 18px;
+}
+.home-actions .square-btn > span { position: static; transform: none; }
+.home-actions .primary { background: var(--primary-soft); color: #503882; }
+.home-actions .accent { background: var(--rose-soft); color: #843751; }
+.home-actions .small-btn { background: transparent; border: 1px solid var(--border); border-radius: 10px; }
+.stat-card { box-shadow: none; border: 1px solid var(--border); border-radius: 12px; }
+.stat-item { background: transparent; padding: 4px 2px; }
+.stat-item + .stat-item { border-inline-start: 1px solid var(--border); border-radius: 0; }
+.author-note {
+  margin-top: 18px;
+  padding: 0 2px;
+  border-block: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.author-note summary {
+  padding-block: 12px;
+  color: #654d9b;
+  cursor: pointer;
+}
+.author-note p { margin: 0 0 12px; }
+.home-footer .link-btn { min-height: 44px; }
+</style>
+
+</head>
+<body>
+  <div class="phone-shell">
+    <a class="site-back" href="../index.html#tools">← 返回小帮手</a>
+    <!-- 主页面 -->
+    <section id="page-home" class="page">
+      <div class="home-inner">
+      <header class="home-header">
+        <h1>人体解剖复习</h1>
+        <div class="publisher-line">
+          <span>发布者 <strong>不是盟主</strong></span>
+          <a class="publisher-link" href="https://xhslink.cn/o/zYTc5k6Jeq" target="_blank" rel="noopener noreferrer">小红书 401870871 ↗</a>
+        </div>
+      </header>
+
+      <div class="home-actions">
+        <div class="square-row">
+          <button class="square-btn primary" data-action="practice" data-type="noun"><span>名解练习</span></button>
+          <button class="square-btn accent" data-action="practice" data-type="short"><span>简答练习</span></button>
+        </div>
+        <div class="small-row">
+          <button class="small-btn soft" data-action="collection">所有题目合集</button>
+          <button class="small-btn rose" data-action="wrongbook">错题集</button>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-title">今日学习反馈</div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <span class="stat-num" id="stat-completed">0</span>
+            <span class="stat-label">完成题目</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-learned">0</span>
+            <span class="stat-label">已过关</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-wrong">0</span>
+            <span class="stat-label">加入错题集</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="author-note">
+        <summary>作者的话</summary>
+        <h2 style="font-size: 16px; margin: 0 0 8px;">给学弟学妹们的一封信</h2>
+        <p>学弟学妹们你们好呀，我是你们的老学姐 <strong>不是盟主</strong>，非常开心这个小工具能对大家有所帮助，如果大家有什么建议可以随时在小红书私信我，我的小红书后续会持续更新人解新的版本、其他的辅助复习的小工具或是实验小游戏，主页“学习干货”合集也有我个人的经验分享和重点题目，欢迎大家关注和私信我～</p>
+        <p>最后祝大家都能超常发挥～</p>
+      </details>
+
+      <footer class="home-footer">
+        <button class="link-btn" data-action="reset">重置学习记录</button>
+      </footer>
+      </div>
+    </section>
+
+    <!-- 练习页 -->
+    <section id="page-practice" class="page" hidden>
+      <header class="page-header">
+        <button class="back-btn" data-action="home">返回</button>
+        <h2 id="practice-title">名解练习</h2>
+        <span class="header-count" id="practice-count"></span>
+      </header>
+
+      <div id="practice-empty" class="empty-card" hidden>
+        <div class="empty-title">当前分类题目已全部过关</div>
+        <p>你可以返回主页查看题目合集，或稍后再来复习。</p>
+        <button class="mini-btn" data-action="home">返回主页</button>
+      </div>
+
+      <div id="practice-card" class="question-card">
+        <div class="card-top">
+          <span class="type-tag" id="practice-type-tag">名词解释</span>
+          <span class="status-tag" id="practice-status-tag"></span>
+        </div>
+        <div class="question-text" id="practice-question"></div>
+
+        <div class="action-grid">
+          <button class="pill-btn" id="btn-keywords">关键词提示</button>
+          <button class="pill-btn" id="btn-answer">显示答案</button>
+        </div>
+
+        <div id="keywords-box" class="fold-box" hidden>
+          <div class="fold-title">关键词提示</div>
+          <div class="keyword-list" id="keyword-list"></div>
+        </div>
+
+        <div id="answer-box" class="fold-box" hidden>
+          <div class="fold-title">参考答案</div>
+          <div class="answer-text" id="answer-text"></div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="main-btn" id="btn-learned">已过关</button>
+          <button class="secondary-btn" id="btn-wrong">加入错题集</button>
+          <button class="ghost-btn" id="btn-retry">再试试</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 题目合集 -->
+    <section id="page-collection" class="page" hidden>
+      <header class="page-header">
+        <button class="back-btn" data-action="home">返回</button>
+        <h2>所有题目合集</h2>
+        <span class="header-count" id="collection-count"></span>
+      </header>
+
+      <div class="seg-row">
+        <button class="seg-btn active" data-collection-filter="all">全部</button>
+        <button class="seg-btn" data-collection-filter="noun">名解</button>
+        <button class="seg-btn" data-collection-filter="short">简答</button>
+      </div>
+
+      <div id="collection-list" class="list"></div>
+    </section>
+
+    <!-- 错题集 -->
+    <section id="page-wrongbook" class="page" hidden>
+      <header class="page-header">
+        <button class="back-btn" data-action="home">返回</button>
+        <h2>我的错题集</h2>
+        <span class="header-count" id="wrongbook-count"></span>
+      </header>
+
+      <div class="seg-row">
+        <button class="seg-btn active" data-wrong-filter="all">全部</button>
+        <button class="seg-btn" data-wrong-filter="noun">名解</button>
+        <button class="seg-btn" data-wrong-filter="short">简答</button>
+      </div>
+
+      <div id="wrongbook-list" class="list"></div>
+      <div id="wrongbook-empty" class="empty-card" hidden>
+        <div class="empty-title">错题集还是空的</div>
+        <p>练习时点击“加入错题集”，错题会集中出现在这里。</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+// 题库数据文件
+// type: "noun" 表示名词解释；"short" 表示简答题。
+// 当前收录：名词解释68题、简答题44题（含模拟考试题与历年试卷新增/修订内容）。
+
+const QUESTION_DATA = {
+  questions: [
+    // ===== 名词解释：2014-2015学年第一学期 B卷 =====
+    {
+      id: "noun-001",
+      type: "noun",
+      question: "易化扩散",
+      keywords: ["特殊蛋白质", "顺浓度梯度", "载体介导", "通道介导"],
+      answer: "不溶于脂质或很难溶于脂质的某些物质（如葡萄糖、氨基酸、K⁺、Na⁺、Ca²⁺等），在一定情况下顺浓度梯度通过细胞膜，但需借助细胞膜上特殊蛋白质帮助，称为易化扩散。分为载体介导和通道介导两类。",
+      source: "2014-2015 B卷｜青龙宝典第10页"
+    },
+    {
+      id: "noun-002",
+      type: "noun",
+      question: "阈电位",
+      keywords: ["临界膜电位", "Na⁺通透性", "突然增大", "动作电位"],
+      answer: "能够造成膜对Na⁺通透性突然增大的临界膜电位数值（或临界点时的跨膜电位）。",
+      source: "2014-2015 B卷｜试卷A卷答案"
+    },
+    {
+      id: "noun-003",
+      type: "noun",
+      question: "血浆胶体渗透压",
+      keywords: ["白蛋白", "球蛋白", "血管内外水平衡"],
+      answer: "血浆中大分子物质（主要是白蛋白，其次是球蛋白）形成的渗透压。主要功能：对于血管内外的水平衡有重要作用（保持血浆和组织液间的液体平衡有重要作用）。",
+      source: "2014-2015 B卷｜试卷A卷答案"
+    },
+    {
+      id: "noun-004",
+      type: "noun",
+      question: "心肌快反应自律细胞",
+      keywords: ["自律性", "快Na⁺通道", "0期去极化", "浦肯野细胞"],
+      answer: "指心肌中具有自律性、且动作电位0期去极化由快Na⁺通道开放、Na⁺快速内流形成的细胞，如浦肯野细胞。其动作电位0期去极速度快、幅度大。",
+      source: "2014-2015 B卷｜青龙宝典第57—73页"
+    },
+    {
+      id: "noun-005",
+      type: "noun",
+      question: "呼吸",
+      keywords: ["气体交换", "外呼吸", "气体运输", "内呼吸"],
+      answer: "机体与外界环境之间进行气体交换的过程，包括外呼吸（肺通气、肺换气）、气体在血液中的运输、内呼吸（组织换气）。",
+      source: "2014-2015 B卷｜青龙宝典第94页"
+    },
+    {
+      id: "noun-006",
+      type: "noun",
+      question: "变温动物",
+      keywords: ["体温随环境变化", "体温不恒定", "缺乏体温调节能力"],
+      answer: "体温随环境温度变化而变化的动物，即缺乏体温调节能力、体温不恒定的动物。",
+      source: "2014-2015 B卷｜青龙宝典第122页"
+    },
+    {
+      id: "noun-007",
+      type: "noun",
+      question: "肾糖阈",
+      keywords: ["尿中出现葡萄糖", "最低血糖浓度", "180mg/100ml"],
+      answer: "尿中开始出现葡萄糖时的最低血糖浓度，正常约为180mg/100ml（9—10mmol/L）。",
+      source: "2014-2015 B卷｜青龙宝典第131—137页"
+    },
+    {
+      id: "noun-008",
+      type: "noun",
+      question: "突触",
+      keywords: ["神经元之间", "效应器细胞", "传递信息", "特化结构"],
+      answer: "神经元之间或神经元与效应器细胞之间相互接触并传递信息的特化结构。",
+      source: "2014-2015 B卷｜青龙宝典第149页"
+    },
+    {
+      id: "noun-009",
+      type: "noun",
+      question: "明适应",
+      keywords: ["暗处进入亮处", "视觉感受性降低", "看清物体"],
+      answer: "人从暗处进入亮处时，视觉感受性逐渐降低、能看清物体的过程。",
+      source: "2014-2015 B卷｜青龙宝典第179页"
+    },
+    {
+      id: "noun-010",
+      type: "noun",
+      question: "远距分泌",
+      keywords: ["激素", "血液运输", "远距离靶细胞"],
+      answer: "内分泌细胞分泌的激素通过血液运输到远距离的靶细胞发挥作用的方式。",
+      source: "2014-2015 B卷｜青龙宝典第187页"
+    },
+
+    // ===== 名词解释：2012-2013学年第一学期 A卷 =====
+    {
+      id: "noun-011",
+      type: "noun",
+      question: "化学门控通道",
+      keywords: ["化学物质", "递质激素药物", "易化扩散"],
+      answer: "通道的开关决定于膜所在环境中有化学物质（如递质、激素或药物）的情况，属于以通道为中介的易化扩散的一种。",
+      source: "2012-2013 A卷｜青龙宝典第11页"
+    },
+    {
+      id: "noun-012",
+      type: "noun",
+      question: "局部兴奋",
+      keywords: ["阈下刺激", "未达阈电位", "不能远传", "微小电位变化"],
+      answer: "阈下刺激引起的膜去极化未达到阈电位时，只在受刺激局部出现的、不能远传的微小电位变化。",
+      source: "2012-2013 A卷｜青龙宝典第20—32页"
+    },
+    {
+      id: "noun-013",
+      type: "noun",
+      question: "血浆胶体渗透压",
+      keywords: ["白蛋白", "球蛋白", "血管内外水平衡"],
+      answer: "血浆中大分子物质（主要是白蛋白，其次是球蛋白）形成的渗透压。主要功能：对于血管内外的水平衡有重要作用（保持血浆和组织液间的液体平衡有重要作用）。",
+      source: "2012-2013 A卷｜试卷A卷答案"
+    },
+    {
+      id: "noun-014",
+      type: "noun",
+      question: "血液循环",
+      keywords: ["心血管系统", "周而复始", "心脏泵血", "血管血流"],
+      answer: "血液在心血管系统中按一定方向周而复始流动的过程，包括心脏泵血、血管血流和心血管活动调节。",
+      source: "2012-2013 A卷｜青龙宝典第57页"
+    },
+    {
+      id: "noun-015",
+      type: "noun",
+      question: "呼吸",
+      keywords: ["气体交换", "外呼吸", "气体运输", "内呼吸"],
+      answer: "机体与外界环境之间进行气体交换的过程，包括外呼吸（肺通气、肺换气）、气体在血液中的运输、内呼吸（组织换气）。",
+      source: "2012-2013 A卷｜青龙宝典第94页"
+    },
+    {
+      id: "noun-016",
+      type: "noun",
+      question: "消化",
+      keywords: ["消化道", "小分子物质", "机械性消化", "化学性消化"],
+      answer: "食物在消化道内被分解为可吸收的小分子物质的过程，包括机械性消化和化学性消化。",
+      source: "2012-2013 A卷｜青龙宝典第108页"
+    },
+    {
+      id: "noun-017",
+      type: "noun",
+      question: "变温动物",
+      keywords: ["体温随环境变化", "体温不恒定", "缺乏体温调节能力"],
+      answer: "体温随环境温度变化而变化的动物，即缺乏体温调节能力、体温不恒定的动物。",
+      source: "2012-2013 A卷｜青龙宝典第122页"
+    },
+    {
+      id: "noun-018",
+      type: "noun",
+      question: "肾血流量的自身调节",
+      keywords: ["无外来神经体液", "血压变动", "肾血流量稳定"],
+      answer: "在没有外来神经和体液因素影响时，肾动脉血压在一定范围内变动，肾血流量仍能保持相对稳定的现象。",
+      source: "2012-2013 A卷｜青龙宝典第129页"
+    },
+    {
+      id: "noun-019",
+      type: "noun",
+      question: "反射中枢",
+      keywords: ["中枢神经系统", "反射活动", "神经元群", "突触联系"],
+      answer: "中枢神经系统内参与某一反射活动的神经元群及其突触联系。",
+      source: "2012-2013 A卷｜青龙宝典第149页"
+    },
+    {
+      id: "noun-020",
+      type: "noun",
+      question: "旁分泌",
+      keywords: ["组织液扩散", "邻近靶细胞", "激素"],
+      answer: "内分泌细胞分泌的激素通过组织液扩散，作用于邻近靶细胞的方式。",
+      source: "2012-2013 A卷｜青龙宝典第187页"
+    },
+
+    // ===== 名词解释：2012-2013学年第一学期 B卷 =====
+    {
+      id: "noun-021",
+      type: "noun",
+      question: "被动转运",
+      keywords: ["顺浓度梯度", "不耗能", "单纯扩散", "易化扩散"],
+      answer: "指分子或离子顺着浓度梯度或电-化学梯度所进行的跨细胞膜的转运，不需要额外消耗能量。包括单纯扩散和易化扩散。",
+      source: "2012-2013 B卷｜试卷A卷答案"
+    },
+    {
+      id: "noun-022",
+      type: "noun",
+      question: "静息电位",
+      keywords: ["未受刺激", "膜两侧电位差", "外正内负"],
+      answer: "细胞未受刺激时存在于细胞膜两侧的电位差，表现为膜外正、膜内负。",
+      source: "2012-2013 B卷｜青龙宝典第20页"
+    },
+    {
+      id: "noun-023",
+      type: "noun",
+      question: "血浆晶体渗透压",
+      keywords: ["NaCl", "小分子晶体", "细胞内外水平衡", "血细胞形态"],
+      answer: "血浆中小分子的晶体物质（主要是NaCl，其次为NaHCO₃和葡萄糖）形成的渗透压。主要功能：对于保持细胞内外水平衡及血细胞的正常形态和功能十分重要。",
+      source: "2012-2013 B卷｜试卷A卷答案"
+    },
+    {
+      id: "noun-024",
+      type: "noun",
+      question: "心肌工作细胞",
+      keywords: ["执行收缩", "不具有自律性", "心房肌", "心室肌"],
+      answer: "指心肌中主要执行收缩功能、不具有自律性的细胞，如心房肌、心室肌细胞。",
+      source: "2012-2013 B卷｜青龙宝典第57—73页"
+    },
+    {
+      id: "noun-025",
+      type: "noun",
+      question: "化学消化",
+      keywords: ["消化酶", "大分子分解", "小分子物质"],
+      answer: "通过消化液中消化酶的作用，将食物中大分子物质分解为可吸收的小分子物质的过程，与机械性消化相对。",
+      source: "2012-2013 B卷｜青龙宝典第108页"
+    },
+    {
+      id: "noun-026",
+      type: "noun",
+      question: "基础代谢",
+      keywords: ["基础状态", "清醒静卧", "空腹", "室温适宜"],
+      answer: "人体在基础状态下的能量代谢，即清醒、静卧、空腹、室温适宜时的能量代谢。",
+      source: "2012-2013 B卷｜青龙宝典第122页"
+    },
+    {
+      id: "noun-027",
+      type: "noun",
+      question: "肾糖阈",
+      keywords: ["尿中出现葡萄糖", "最低血糖浓度", "180mg/100ml"],
+      answer: "尿中开始出现葡萄糖时的最低血糖浓度，正常约为180mg/100ml（9—10mmol/L）。",
+      source: "2012-2013 B卷｜青龙宝典第131—137页"
+    },
+    {
+      id: "noun-028",
+      type: "noun",
+      question: "突触",
+      keywords: ["神经元之间", "效应器细胞", "传递信息", "特化结构"],
+      answer: "神经元之间或神经元与效应器细胞之间相互接触并传递信息的特化结构。",
+      source: "2012-2013 B卷｜青龙宝典第149页"
+    },
+    {
+      id: "noun-029",
+      type: "noun",
+      question: "神经中枢",
+      keywords: ["中枢神经系统", "特定生理功能", "神经元群"],
+      answer: "中枢神经系统内调节某一特定生理功能的神经元群。",
+      source: "2012-2013 B卷｜青龙宝典第149页"
+    },
+    {
+      id: "noun-030",
+      type: "noun",
+      question: "远距分泌",
+      keywords: ["激素", "血液运输", "远距离靶细胞"],
+      answer: "内分泌细胞分泌的激素通过血液运输到远距离的靶细胞发挥作用的方式。",
+      source: "2012-2013 B卷｜青龙宝典第187页"
+    },
+
+    // ===== 名词解释：2011-2012学年第一学期 A卷 =====
+    {
+      id: "noun-031",
+      type: "noun",
+      question: "被动转运",
+      keywords: ["顺浓度梯度", "不耗能", "单纯扩散", "易化扩散"],
+      answer: "指分子或离子顺着浓度梯度或电-化学梯度所进行的跨细胞膜的转运，不需要额外消耗能量。包括单纯扩散和易化扩散。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-032",
+      type: "noun",
+      question: "阈电位",
+      keywords: ["临界膜电位", "Na⁺通透性", "突然增大", "动作电位"],
+      answer: "能够造成膜对Na⁺通透性突然增大的临界膜电位数值（或临界点时的跨膜电位）。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-033",
+      type: "noun",
+      question: "血液凝固",
+      keywords: ["流动液体", "凝胶状态", "纤维蛋白"],
+      answer: "指血液由流动的液体状态变成不能流动的凝胶状态的过程。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-034",
+      type: "noun",
+      question: "自律性",
+      keywords: ["无外来刺激", "自动发生", "节律性兴奋"],
+      answer: "在没有外来刺激的条件下，组织细胞能够自动发生节律性兴奋的特性；在心肌，指心肌能够自动按照一定的节律发生兴奋的特征。",
+      source: "2011-2012 A卷｜试卷有答案＋《人解模拟考试题》补充"
+    },
+    {
+      id: "noun-035",
+      type: "noun",
+      question: "肺泡通气量",
+      keywords: ["潮气量", "无效腔", "有效通气量"],
+      answer: "每次吸气时真正达到肺泡的新鲜气体量为潮气量减去无效腔容量，它是真正有效的通气量，称肺泡通气量。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-036",
+      type: "noun",
+      question: "不感蒸发",
+      keywords: ["皮肤角质层", "粘膜渗水", "无明显水滴", "与汗腺无关"],
+      answer: "是指无论外界环境温度高或低，人体的皮肤角质层和粘膜不断渗出水分，且在未形成明显水滴前，即已汽化。这种蒸发不形成汗液，故不被人察觉，且与汗腺无关。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-037",
+      type: "noun",
+      question: "球管平衡",
+      keywords: ["肾小球滤过", "肾小管重吸收", "近球小管", "GFR的67%"],
+      answer: "通常肾小球滤过和肾小管重吸收保持着一个平衡状态，即近球小管对Na⁺的重吸收率始终占GFR的67%左右。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-038",
+      type: "noun",
+      question: "渗透性利尿",
+      keywords: ["溶质浓度增加", "渗透压升高", "阻碍水重吸收", "尿量增多"],
+      answer: "肾小管液中溶质浓度增加，则小管液渗透压升高，以致阻碍水分的重吸收，较多的水随终尿排出。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-039",
+      type: "noun",
+      question: "回返性抑制",
+      keywords: ["轴突侧支", "抑制性中间神经元", "返回抑制", "同一中枢"],
+      answer: "某一中枢的神经元兴奋时，一方面经其轴突外传，另一方面经轴突侧支去兴奋一个抑制性中间神经元，由它返回抑制原来神经元及同一中枢的其他神经元的活动，使其活动及时终止。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "noun-040",
+      type: "noun",
+      question: "甲状腺的自身调节",
+      keywords: ["缺少TSH", "碘供应", "甲状腺素分泌"],
+      answer: "指在完全缺少TSH或TSH浓度基本不变的情况下，甲状腺自身根据碘供应的多少而调节甲状腺素的分泌。",
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+
+    // ===== 名词解释：2011-2012学年第一学期 B卷 =====
+    {
+      id: "noun-041",
+      type: "noun",
+      question: "主动转运",
+      keywords: ["低浓度一侧", "高浓度一侧", "逆浓度梯度", "耗能"],
+      answer: "指细胞膜将物质分子或离子从浓度低的一侧向浓度高的一侧转运的过程。",
+      source: "2011-2012 B卷｜试卷有答案"
+    },
+    {
+      id: "noun-042",
+      type: "noun",
+      question: "兴奋-收缩耦联",
+      keywords: ["膜兴奋", "肌纤维收缩", "中介过程"],
+      answer: "从膜兴奋到肌纤维开始收缩的这个过程叫肌兴奋收缩耦联（或兴奋AP触发收缩的中介过程）。",
+      source: "2011-2012 B卷｜试卷有答案"
+    },
+    {
+      id: "noun-043",
+      type: "noun",
+      question: "血清",
+      keywords: ["不加抗凝剂", "血凝块收缩", "淡黄色液体"],
+      answer: "血液凝固后析出的液体。若将抽出的血液放入不加抗凝剂的试管中，几分钟后凝固成血凝块，血凝块收缩析出的淡黄色澄明液体即为血清。",
+      source: "2011-2012 B卷｜试卷有答案＋《人解模拟考试题》补充"
+    },
+    {
+      id: "noun-044",
+      type: "noun",
+      question: "期前收缩",
+      keywords: ["心肌舒张早期", "较强刺激", "额外收缩"],
+      answer: "在心肌舒张早期以后给予较强的刺激所引起的收缩称为期前收缩（或额外收缩）。",
+      source: "2011-2012 B卷｜试卷有答案"
+    },
+    {
+      id: "noun-045",
+      type: "noun",
+      question: "每分通气量",
+      keywords: ["每分钟", "进或出肺", "呼吸频率×潮气量"],
+      answer: "指每分钟进或出肺的气体总量。每分通气量＝呼吸频率×潮气量。",
+      source: "2011-2012 B卷｜试卷有答案"
+    },
+    {
+      id: "noun-046",
+      type: "noun",
+      question: "能量代谢",
+      keywords: ["三大营养物质", "代谢过程", "热量来源", "能量释放与利用"],
+      answer: "身体热量的来源主要来自体内糖、脂肪、蛋白质三大营养物质的代谢过程。（原文在此处截断）",
+      source: "2011-2012 B卷｜试卷有答案"
+    },
+
+    // ===== 新增名词解释：模拟考试题 / 历年试卷 =====
+    {
+      id: "noun-047",
+      type: "noun",
+      question: "突触后抑制",
+      keywords: ["抑制性突触后电位", "中枢抑制", "传入侧支性抑制", "回返性抑制"],
+      answer: `突触后抑制：指在反射活动中，由于突触后神经元出现抑制性突触后电位而产生的中枢抑制。根据抑制性神经元的功能和联系方式不同，可分为传入侧支性抑制和回返性抑制。
+传入侧支性抑制：一个感觉神经元兴奋时，冲动沿传入纤维进入脊髓后，一方面直接兴奋某一中枢的神经元，另一方面经其侧支兴奋一个抑制性中间神经元，转而引起另一中枢的抑制。
+回返性抑制：某一中枢的神经元兴奋时，一方面经其轴突外传，另一方面经轴突侧支去兴奋一个抑制性中间神经元，由它返回抑制原来神经元及同一中枢的其他神经元的活动，使其活动及时终止。`,
+      source: "《人解模拟考试题》第3页"
+    },
+    {
+      id: "noun-048",
+      type: "noun",
+      question: "兴奋在神经纤维上传导的特征",
+      keywords: ["完整性", "双向性", "绝缘性", "相对不疲劳性"],
+      answer: `①完整性：神经纤维结构和生理功能完整是实现兴奋传导功能的前提；
+②双向性：兴奋能由受刺激部位同时向相反两个方向传导；
+③绝缘性：一条神经干中许多神经纤维各自传导兴奋而基本互不干扰；
+④相对不疲劳性：连续刺激神经9—12小时，神经纤维始终保持着传导兴奋能力。`,
+      source: "《人解模拟考试题》第4页"
+    },
+    {
+      id: "noun-049",
+      type: "noun",
+      question: "骨骼肌细胞动作电位时兴奋性的变化规律",
+      keywords: ["绝对不应期", "相对不应期", "超常期", "低常期", "恢复期"],
+      answer: `①绝对不应期：阈强度无限大，兴奋性为零；
+②相对不应期：阈强度由大到正常，兴奋性由低到正常；
+③超常期：阈强度低于正常，兴奋性高于正常；
+④低常期：阈强度高于正常，兴奋性低于正常；
+⑤恢复期：阈强度正常，兴奋性正常。`,
+      source: "《人解模拟考试题》第4页"
+    },
+    {
+      id: "noun-050",
+      type: "noun",
+      question: "内因子",
+      keywords: ["胃泌酸腺壁细胞", "糖蛋白", "维生素B₁₂", "回肠末端吸收"],
+      answer: "由胃泌酸腺壁细胞分泌的一种糖蛋白，能与维生素B₁₂结合形成复合物，保护VB₁₂不被消化酶破坏，并促进其在回肠末端吸收。",
+      source: "23-24人解期末（药学）｜青龙宝典第109页"
+    },
+    {
+      id: "noun-051",
+      type: "noun",
+      question: "红细胞可塑变形性",
+      keywords: ["毛细血管", "卷曲变形", "恢复原状"],
+      answer: "红细胞在通过比自身直径小的毛细血管时，能发生卷曲、变形而通过，通过后又恢复原状的能力。正常红细胞具有较大的可塑变形性。",
+      source: "23-24人解期末（药学）｜青龙宝典第42页"
+    },
+    {
+      id: "noun-052",
+      type: "noun",
+      question: "牵涉痛",
+      keywords: ["内脏病变", "体表疼痛", "痛觉过敏", "心前区"],
+      answer: "某些内脏器官病变时，引起体表一定部位发生疼痛或痛觉过敏的现象。例如心肌缺血时可引起心前区、左肩和左上臂疼痛。",
+      source: "23-24人解期末（药学）｜青龙宝典第160页"
+    },
+    {
+      id: "noun-053",
+      type: "noun",
+      question: "离体实验",
+      keywords: ["取出器官或组织", "近乎生理状态", "蛙心灌流"],
+      answer: "从活着的（麻醉或击昏的）动物身上取出要研究的器官或组织，置于近乎生理状态的环境中进行实验和观察，如蛙心灌流实验。",
+      source: "23-24人解期末（药学）｜青龙宝典第6页"
+    },
+    {
+      id: "noun-054",
+      type: "noun",
+      question: "辐射散热",
+      keywords: ["热射线", "红外线", "较冷物体", "安静状态"],
+      answer: "机体以热射线（红外线）形式将热量传给外界较冷物体的一种散热方式，是安静状态下机体主要的散热方式。",
+      source: "23-24人解期末（药学）｜青龙宝典第123页"
+    },
+    {
+      id: "noun-055",
+      type: "noun",
+      question: "单纯扩散",
+      keywords: ["高浓度到低浓度", "跨膜", "O₂、CO₂", "脂溶性小分子"],
+      answer: "物质分子从高浓度区向低浓度区扩散，通过细胞膜的方式。只有O₂、CO₂等气体及脂溶性小分子物质通过该方式转运。",
+      source: "23-24人解期末（药学）｜青龙宝典第10页"
+    },
+    {
+      id: "noun-056",
+      type: "noun",
+      question: "突触后传递",
+      keywords: ["突触前膜释放递质", "突触后膜受体", "EPSP或IPSP", "信息传递"],
+      answer: "神经冲动从突触前神经元传到突触后神经元的过程，即突触前膜释放递质，递质作用于突触后膜受体，引起突触后膜电位变化（EPSP或IPSP），从而完成信息传递。",
+      source: "23中药期末人解大题｜青龙宝典第149页"
+    },
+    {
+      id: "noun-057",
+      type: "noun",
+      question: "复极化",
+      keywords: ["去极化后", "恢复静息电位", "膜电位"],
+      answer: "质膜去极化后再向静息电位恢复的过程。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-058",
+      type: "noun",
+      question: "刺激",
+      keywords: ["机体感受", "组织或细胞", "生存环境改变"],
+      answer: "能被机体、组织或细胞所感受到的生存环境的改变。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-059",
+      type: "noun",
+      question: "受体",
+      keywords: ["膜表面或细胞内", "特异性识别", "结合外来信号", "蛋白质"],
+      answer: "在细胞膜表面或细胞内，能够特异性识别和结合外来信号的蛋白质。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-060",
+      type: "noun",
+      question: "肺内压",
+      keywords: ["肺泡内部", "压力", "呼吸"],
+      answer: "肺泡内部的压力。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-061",
+      type: "noun",
+      question: "水利尿",
+      keywords: ["大量饮用清水", "尿量增加", "血浆晶体渗透压降低"],
+      answer: "大量饮用清水引起的尿量增加。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-062",
+      type: "noun",
+      question: "突触前抑制",
+      keywords: ["轴突-轴突", "兴奋性递质减少", "EPSP变小", "抑制"],
+      answer: "通过轴突-轴突的活动，使突触前神经元释放的兴奋性递质减少，突触后神经元产生的兴奋性突触后电位变小而导致抑制。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-063",
+      type: "noun",
+      question: "靶细胞",
+      keywords: ["激素", "特异性作用", "细胞"],
+      answer: "激素特异性作用的细胞。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-064",
+      type: "noun",
+      question: "神经递质",
+      keywords: ["神经细胞产生", "突触间", "信息传递", "化学物质"],
+      answer: "神经细胞产生的参与突触间信息传递的特殊的化学物质。",
+      source: "《人解模拟考试题》"
+    },
+    {
+      id: "noun-065",
+      type: "noun",
+      question: "慢性实验",
+      keywords: ["完整而清醒", "外界环境自然", "长期研究"],
+      answer: "以完整而清醒的机体为对象，在外界环境尽量保持自然的条件下，对某种功能进行长期研究的方法。",
+      source: "2022-2023-1《人体解剖生理学》期末试卷"
+    },
+    {
+      id: "noun-066",
+      type: "noun",
+      question: "每搏输出量（搏出量）",
+      keywords: ["一次心跳", "一侧心室", "射出的血量"],
+      answer: "一次心跳由一侧心室射出的血量。",
+      source: "2022-2023-1《人体解剖生理学》期末试卷"
+    },
+    {
+      id: "noun-067",
+      type: "noun",
+      question: "脊休克",
+      keywords: ["脊髓离断", "高位中枢", "暂时丧失反射", "无反应状态"],
+      answer: "脊髓与高位中枢离断后，断面以下的脊髓暂时丧失反射活动能力，进入无反应状态的现象。",
+      source: "2022-2023-1《人体解剖生理学》期末试卷"
+    },
+    {
+      id: "noun-068",
+      type: "noun",
+      question: "血液量",
+      keywords: ["循环系统", "血液总量", "体重7%—8%"],
+      answer: "循环系统中血液的总量，正常成人约占体重的7%—8%。（原文此处截断，按生理学通用定义补充）",
+      source: "2022-2023-1《人体解剖生理学》期末试卷"
+    },
+
+    // ===== 简答题：2014-2015学年第一学期 B卷 =====
+    {
+      id: "short-001",
+      type: "short",
+      question: "什么叫动作电位？阐述神经细胞动作电位的形成机制。",
+      keywords: ["阈电位", "Na⁺内流", "K⁺外流", "钠-钾泵", "后电位"],
+      answer: `动作电位：细胞受刺激后，膜电位在静息电位基础上发生的一次快速、可逆、可扩布的电位波动。
+形成机制：
+①刺激使膜去极化达到阈电位是前提；
+②Na⁺通道大量开放、Na⁺内流形成去极相（上升相）；
+③K⁺通道开放、K⁺外流形成复极相（下降相）；
+④钠-钾泵活动恢复离子分布，形成后电位并恢复正常。`,
+      source: "2014-2015 B卷｜试卷A卷答案＋青龙宝典第20—32页"
+    },
+    {
+      id: "short-002",
+      type: "short",
+      question: "机体在参加剧烈运动后血压会发生什么变化？然后是如何恢复正常的？",
+      keywords: ["血压升高", "减压反射", "压力感受器", "心输出量减少"],
+      answer: `剧烈运动后血压突然升高，机体通过减压反射调节使血压恢复正常。
+减压反射过程：动脉血压升高→颈动脉窦、主动脉弓压力感受器兴奋→窦神经、主动脉神经传入→心迷走中枢兴奋、心交感中枢抑制→心率下降、心输出量减少→血压下降。`,
+      source: "2014-2015 B卷｜试卷A卷答案＋青龙宝典第77页"
+    },
+    {
+      id: "short-003",
+      type: "short",
+      question: "给家兔耳缘静脉注射速尿，动物的尿量会发生什么变化？为什么？",
+      keywords: ["尿量增加", "抑制Na⁺-K⁺-2Cl⁻转运", "渗透性利尿", "髓质渗透压梯度下降"],
+      answer: `尿量增加。速尿（呋塞米）抑制髓袢升支粗段Na⁺-K⁺-2Cl⁻同向转运体，减少NaCl重吸收，使小管液溶质浓度升高、渗透压升高，阻碍水重吸收，产生渗透性利尿；同时减少髓质渗透压梯度，尿浓缩能力下降，尿量增多。`,
+      source: "2014-2015 B卷｜青龙宝典第131—137页"
+    },
+    {
+      id: "short-004",
+      type: "short",
+      question: "叙述抑制性突触后电位的产生原理。",
+      keywords: ["抑制性递质", "Ca²⁺内流", "Cl⁻内流", "后膜超极化"],
+      answer: `IPSP：抑制性突触前神经元释放抑制性递质，使突触后膜发生超极化（膜电位向-80mV靠近）的电位变化。
+产生原理：突触前末梢AP→Ca²⁺内流→释放抑制性递质→与突触后膜受体结合→后膜对Cl⁻、K⁺通透性增加（主要是Cl⁻内流）→后膜超极化→IPSP。`,
+      source: "2014-2015 B卷｜试卷A卷答案＋青龙宝典第149页"
+    },
+    {
+      id: "short-005",
+      type: "short",
+      question: "试述甲状腺激素分泌的调节。",
+      keywords: ["下丘脑-腺垂体-甲状腺轴", "负反馈", "自身调节", "神经调节"],
+      answer: `①下丘脑—腺垂体—甲状腺轴：下丘脑TRH→腺垂体TSH→甲状腺分泌T₃、T₄；血中T₃、T₄升高对下丘脑和腺垂体负反馈抑制。
+②甲状腺自身调节：碘供应多少可调节甲状腺激素合成与分泌。
+③神经调节：交感神经兴奋促进甲状腺激素分泌，副交感神经抑制。`,
+      source: "2014-2015 B卷｜青龙宝典第198页"
+    },
+
+    // ===== 简答题：2012-2013学年第一学期 A卷 =====
+    {
+      id: "short-006",
+      type: "short",
+      question: "何为兴奋性？简述神经细胞一次兴奋过程中兴奋性的变化规律。",
+      keywords: ["兴奋性", "绝对不应期", "相对不应期", "超常期", "低常期"],
+      answer: `兴奋性：活组织或细胞对刺激产生兴奋（动作电位）的能力。
+变化规律：绝对不应期→相对不应期→超常期→低常期。绝对不应期兴奋性为零；相对不应期兴奋性低于正常；超常期兴奋性高于正常；低常期兴奋性低于正常。`,
+      source: "2012-2013 A卷｜青龙宝典第20—32页"
+    },
+    {
+      id: "short-007",
+      type: "short",
+      question: "何为窦性心率？并简述窦房结产生动作电位及控制心脏其他部分兴奋的机制。",
+      keywords: ["窦性心率", "Ca²⁺内流", "4期自动去极化", "抢先占领", "超速驱动抑制"],
+      answer: `窦性心率：由窦房结起搏所决定的心率，正常成人60—100次/分。
+窦房结动作电位：0期去极化由Ca²⁺内流（慢通道）形成，无明显的1、2期，3期复极由K⁺外流形成，4期自动去极化由K⁺外流减少、Na⁺内流等形成。
+控制机制：窦房结自律性最高，通过“抢先占领”和“超速驱动抑制”控制心房肌和房室交界等，成为正常起搏点。`,
+      source: "2012-2013 A卷｜青龙宝典第57—73页"
+    },
+    {
+      id: "short-008",
+      type: "short",
+      question: "有人一次喝了约500ml生理盐水，该人尿量会发生什么变化？为什么？",
+      keywords: ["尿量增加", "血容量增加", "GFR增加", "ADH不增加", "水重吸收减少"],
+      answer: `尿量增加。生理盐水NaCl浓度与血浆相近，血浆晶体渗透压变化不大，ADH分泌不增加；血容量增加使肾血流量和GFR增加，同时抑制肾素-血管紧张素-醛固酮系统，Na⁺和水重吸收减少，尿量增多。`,
+      source: "2012-2013 A卷｜青龙宝典第131—137页、第143页"
+    },
+    {
+      id: "short-009",
+      type: "short",
+      question: "什么叫中枢兴奋？并简述反射中枢兴奋传布的基本特征。",
+      keywords: ["单向传递", "中枢延搁", "总和", "兴奋节律改变", "后放"],
+      answer: `中枢兴奋：反射弧中枢部分发生的兴奋传递过程。
+传布特征：单向传递、中枢延搁、总和、兴奋节律改变、后放、对内环境变化敏感和易疲劳。`,
+      source: "2012-2013 A卷｜青龙宝典第149页"
+    },
+    {
+      id: "short-010",
+      type: "short",
+      question: "叙述机体对糖皮质激素分泌调节的机制。",
+      keywords: ["CRH", "ACTH", "糖皮质激素", "负反馈", "应激反应"],
+      answer: `①下丘脑—腺垂体—肾上腺皮质轴：下丘脑CRH→腺垂体ACTH→肾上腺皮质分泌糖皮质激素；血中糖皮质激素升高对下丘脑和腺垂体负反馈抑制。
+②应激反应：应激刺激通过CRH和ACTH分泌增加，使糖皮质激素大量分泌。`,
+      source: "2012-2013 A卷｜青龙宝典第204页"
+    },
+
+    // ===== 简答题：2012-2013学年第一学期 B卷 =====
+    {
+      id: "short-011",
+      type: "short",
+      question: "简述神经细胞动作电位的产生机制。",
+      keywords: ["阈电位", "Na⁺内流", "K⁺外流", "钠-钾泵", "复极化"],
+      answer: `①刺激使膜去极化达到阈电位是前提；
+②Na⁺通道大量开放、Na⁺内流形成去极相（上升相）；
+③K⁺通道开放、K⁺外流形成复极相（下降相）；
+④钠-钾泵活动恢复离子分布，形成后电位并恢复正常。`,
+      source: "2012-2013 B卷｜试卷A卷答案＋青龙宝典第20—32页"
+    },
+    {
+      id: "short-012",
+      type: "short",
+      question: "有一位身体虚弱、长期卧床的病人，突然从卧位变成立位时，出现头昏眼花，其血压发生了什么变化？简述其作用机制。",
+      keywords: ["体位性低血压", "回心血量减少", "心输出量减少", "减压反射", "代偿不足"],
+      answer: `血压变化：立位时血压短暂下降（尤其收缩压下降），出现体位性低血压。
+机制：立位时血液因重力滞留下肢，回心血量减少→心输出量减少→血压下降；压力感受器传入减少，减压反射减弱，心交感神经兴奋、心迷走神经抑制，心率加快、外周阻力增加，正常可代偿；体弱长期卧床者压力感受器反射敏感性低，代偿不足，出现头昏眼花。`,
+      source: "2012-2013 B卷｜青龙宝典第77页"
+    },
+    {
+      id: "short-013",
+      type: "short",
+      question: "有一病人一次呕吐了约500ml水样分泌物，该病人尿量会发生什么变化？为什么？",
+      keywords: ["尿量减少", "血浆晶体渗透压升高", "ADH分泌增加", "水重吸收增加", "醛固酮系统激活"],
+      answer: `尿量减少。呕吐丢失大量水和电解质，血浆晶体渗透压升高、血容量减少→刺激下丘脑渗透压感受器和容量感受器→ADH分泌增加→肾远曲小管和集合管对水重吸收增加→尿量减少；同时肾素-血管紧张素-醛固酮系统激活，Na⁺和水重吸收增加，进一步减少尿量。`,
+      source: "2012-2013 B卷｜青龙宝典第143页"
+    },
+    {
+      id: "short-014",
+      type: "short",
+      question: "什么叫IPSP？并简述其产生的基本原理。",
+      keywords: ["抑制性突触后电位", "抑制性递质", "Cl⁻内流", "后膜超极化"],
+      answer: `IPSP：抑制性突触后电位，指抑制性中间神经元兴奋时，突触前膜释放抑制性递质，递质作用于突触后膜，使后膜发生超极化（膜电位由-70mV向-80mV靠近）的电位变化。
+产生原理：突触前末梢AP→Ca²⁺内流→释放抑制性递质→与突触后膜受体结合→后膜对Cl⁻、K⁺通透性增加（主要是Cl⁻内流）→后膜超极化→IPSP。`,
+      source: "2012-2013 B卷｜试卷A卷答案＋青龙宝典第149页"
+    },
+    {
+      id: "short-015",
+      type: "short",
+      question: "简述机体对甲状腺素分泌的调节机制。",
+      keywords: ["TRH", "TSH", "T₃、T₄", "负反馈", "自身调节"],
+      answer: `①下丘脑—腺垂体—甲状腺轴：下丘脑TRH→腺垂体TSH→甲状腺分泌T₃、T₄；血中T₃、T₄升高对下丘脑和腺垂体负反馈抑制。
+②甲状腺自身调节：碘供应多少可调节甲状腺激素合成与分泌。
+③神经调节：交感神经兴奋促进甲状腺激素分泌，副交感神经抑制。`,
+      source: "2012-2013 B卷｜青龙宝典第198页"
+    },
+
+    // ===== 简答题：2011-2012学年第一学期 A卷 =====
+    {
+      id: "short-016",
+      type: "short",
+      question: "简述神经细胞动作电位的产生机制。",
+      keywords: ["阈电位", "Na⁺内流", "K⁺外流", "钠-钾泵", "后电位"],
+      answer: `①刺激引起膜去极化达到阈电位是产生动作电位的前提；
+②Na⁺通道开放、Na⁺大量内流是产生动作电位的本质，形成AP上升相（去极相）；
+③K⁺通道开放、K⁺外流是形成复极相的根本原因，形成AP下降相；
+④钠-钾泵活动引起Na⁺-K⁺交换，是产生后电位及细胞恢复正常的基础。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "short-017",
+      type: "short",
+      question: "简述经通道易化扩散的主要通道类型。",
+      keywords: ["电压门控通道", "化学门控通道", "机械门控通道"],
+      answer: `①电压依从性通道（电压门控通道）：开关决定于膜两侧电位差；
+②化学依从性通道（化学门控通道）：开关决定于环境中化学物质（递质、激素或药物）；
+③机械门控通道：开放决定于所在膜接受机械性刺激的情况。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "short-018",
+      type: "short",
+      question: "简述血浆晶体渗透压、血浆胶体渗透压的构成及其主要功能。",
+      keywords: ["NaCl等小分子", "白蛋白", "细胞内外水平衡", "血管内外水平衡"],
+      answer: `血浆晶体渗透压：血浆中小分子的晶体物质（主要是NaCl，其次为NaHCO₃和葡萄糖）形成的渗透压。主要功能：对于保持细胞内外水平衡及血细胞的正常形态和功能十分重要。
+血浆胶体渗透压：血浆中大分子物质（主要是白蛋白，其次是球蛋白）形成的渗透压。主要功能：对于血管内外的水平衡有重要作用（保持血浆和组织液间的液体平衡有重要作用）。`,
+      source: "2011-2012 A卷｜试卷有答案＋《人解模拟考试题》核对"
+    },
+    {
+      id: "short-019",
+      type: "short",
+      question: "简述动脉血压的概念及其形成机制。",
+      keywords: ["侧压力", "血液充盈", "心室收缩", "外周阻力", "大动脉弹性"],
+      answer: `概念：动脉血压是指动脉血管内的血液对血管壁的侧压力。
+形成机制：①密闭心血管系统中足够的血液充盈是前提；②心室收缩和外周阻力是形成动脉血压的两个根本原因；③主动脉管壁的弹性对血压有缓冲调节作用，使收缩压不致过高、舒张压不致过低。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "short-020",
+      type: "short",
+      question: "人在剧烈运动后血压会有什么样的变化？机体如何进行调节？",
+      keywords: ["血压升高", "减压反射", "压力感受器", "心输出量减少"],
+      answer: `剧烈运动后血压突然升高，然后机体通过减压反射调节使血压恢复正常。
+减压反射过程：动脉血压突然升高→颈动脉窦、主动脉弓压力感受器兴奋→窦神经（汇入舌咽神经）、主动脉神经（汇入迷走神经）传入→心迷走中枢兴奋、心交感中枢抑制→心迷走神经兴奋、心交感神经抑制→心率下降、心输出量减少→血压下降。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "short-021",
+      type: "short",
+      question: "简述肾内髓渗透压梯度的形成机制。",
+      keywords: ["尿素再循环", "NaCl重吸收", "逆流倍增", "内髓组织间液"],
+      answer: `与尿素的再循环和NaCl的重吸收有密切关系。
+①髓袢降支和升支的逆流倍增作用：降支对水易通透、对NaCl不易通透，水渗透入内髓部组织间隙，小管液中NaCl浓度成倍增加；
+②升支细段对水不易通透、对NaCl易通透，NaCl进入组织间液，进一步提高内髓部渗透压；降支和升支构成逆流倍增系统，使内髓组织间液形成渗透压梯度；
+③远曲小管及皮质和外髓部集合管对尿素不易通透，内髓部集合管对尿素通透性大，尿素向组织液扩散，再进入升支细段，形成尿素再循环。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "short-022",
+      type: "short",
+      question: "简述IPSP的概念及其产生机制。",
+      keywords: ["抑制性递质", "突触后膜超极化", "Cl⁻、K⁺通透性增加"],
+      answer: `概念：抑制性突触后电位（IPSP）指抑制性中间神经元兴奋时，突触前膜释放抑制性递质，作用于突触后膜，使后膜发生超极化（膜电位由-70mV向-80mV靠近），这种超极化电位称为IPSP。
+产生机制：突触前轴突末梢AP→Ca²⁺内流→突触小泡释放抑制性递质→递质与突触后膜受体结合→突触后膜离子通道开放（主要是Cl⁻、K⁺通透性↑）→后膜超极化→IPSP。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+    {
+      id: "short-023",
+      type: "short",
+      question: "简述胰岛素分泌的调节。",
+      keywords: ["血糖浓度", "氨基酸、脂肪酸", "胃肠激素", "迷走神经", "交感神经"],
+      answer: `①血糖浓度：是最基本的调节因素。血糖升高直接刺激B细胞使胰岛素分泌增加（可达基础水平10—20倍）；血糖降低则胰岛素分泌减少。
+②氨基酸和脂肪酸：多种氨基酸（精氨酸、赖氨酸等）有刺激胰岛素分泌作用，主要与血糖协同；脂肪酸和酮体大量增加时也能促进胰岛素分泌。
+③其他激素：许多胃肠道激素及胰高血糖素都有刺激胰岛素分泌作用（后者还可通过升高血糖间接促进）。
+④神经调节：迷走神经兴奋引起胰岛素分泌（M受体）；交感神经兴奋通过α受体抑制胰岛素分泌。`,
+      source: "2011-2012 A卷｜试卷有答案"
+    },
+
+    // ===== 新增简答题：模拟考试题 / 历年试卷 =====
+    {
+      id: "short-024",
+      type: "short",
+      question: "结合Na⁺离子通道简述神经细胞和心肌细胞兴奋性的周期性变化特点。",
+      keywords: ["Na⁺通道失活", "有效不应期", "相对不应期", "超常期", "强直收缩"],
+      answer: `神经细胞：兴奋后经历绝对不应期→相对不应期→超常期→低常期。绝对不应期Na⁺通道处于失活状态，兴奋性为零；相对不应期Na⁺通道部分恢复，兴奋性低于正常；超常期Na⁺通道已恢复，膜电位接近阈电位，兴奋性高于正常；低常期膜电位超极化，兴奋性低于正常。
+心肌细胞：兴奋性变化分为有效不应期（包括绝对不应期和局部反应期）、相对不应期和超常期。有效不应期特别长，Na⁺通道处于失活状态，任何刺激都不能引起新的动作电位，使心肌不会发生强直收缩。`,
+      source: "23-24人解期末（药学）｜青龙宝典第20—32页、第57—73页"
+    },
+    {
+      id: "short-025",
+      type: "short",
+      question: "动脉血压形成机制和影响因素。",
+      keywords: ["血液充盈", "心室收缩", "外周阻力", "大动脉弹性", "循环血量"],
+      answer: `形成机制：
+①密闭心血管系统中足够的血液充盈是前提；
+②心室收缩和外周阻力是形成动脉血压的两个根本原因；
+③主动脉管壁的弹性对血压有缓冲调节作用。
+影响因素：每搏输出量、心率、外周阻力、大动脉弹性、循环血量与血管容量。`,
+      source: "23-24人解期末（药学）｜试卷A卷答案＋青龙宝典第73—77页"
+    },
+    {
+      id: "short-026",
+      type: "short",
+      question: "什么是突触后抑制？什么是抑制性突触后电位的产生？",
+      keywords: ["突触后抑制", "抑制性递质", "Cl⁻内流", "超极化", "IPSP"],
+      answer: `突触后抑制：指在反射活动中，由于突触后神经元出现抑制性突触后电位而产生的中枢抑制。分为传入侧支性抑制和回返性抑制。
+IPSP产生：抑制性中间神经元兴奋→突触前膜释放抑制性递质→作用于突触后膜→后膜对Cl⁻、K⁺通透性增加（主要是Cl⁻内流）→后膜超极化→IPSP。`,
+      source: "23-24人解期末（药学）｜《人解模拟考试题》＋试卷A卷答案"
+    },
+    {
+      id: "short-027",
+      type: "short",
+      question: "外髓渗透压梯度和内髓渗透压梯度形成机制。",
+      keywords: ["髓袢升支粗段", "NaCl主动重吸收", "尿素再循环", "内髓高渗"],
+      answer: `外髓渗透压梯度：主要由髓袢升支粗段主动重吸收NaCl形成。升支粗段对水不通透，主动重吸收Na⁺、Cl⁻，使外髓组织间液渗透压升高。
+内髓渗透压梯度：由NaCl和尿素共同形成。髓袢升支细段对NaCl通透、对水不通透，NaCl扩散入内髓组织间液；内髓集合管对尿素通透，尿素扩散入组织间液，并形成尿素再循环，共同建立内髓高渗梯度。`,
+      source: "23-24人解期末（药学）｜青龙宝典第137页"
+    },
+    {
+      id: "short-028",
+      type: "short",
+      question: "什么是牵张反射，牵张反射的两种表现形式比较。",
+      keywords: ["骨骼肌牵拉", "同一肌肉收缩", "腱反射", "肌紧张", "单突触/多突触"],
+      answer: `牵张反射：骨骼肌受外力牵拉时引起受牵拉的同一肌肉收缩的反射。
+两种表现形式：
+腱反射：快速牵拉肌腱时引起的牵张反射，为单突触反射，反应迅速。
+肌紧张：缓慢持续牵拉肌肉时引起的牵张反射，为多突触反射，是维持姿势的基础。`,
+      source: "23-24人解期末（药学）｜青龙宝典第160页"
+    },
+    {
+      id: "short-029",
+      type: "short",
+      question: "在呼吸过程中，增大无效腔会导致呼吸如何变化以及变化的原因？",
+      keywords: ["肺泡通气量减少", "PO₂降低", "PCO₂升高", "化学感受器"],
+      answer: `变化：呼吸加深加快。
+原因：增大无效腔使肺泡通气量减少，肺泡气PO₂降低、PCO₂升高，通过刺激外周化学感受器和中枢化学感受器，反射性使呼吸加深加快。`,
+      source: "23-24人解期末（药学）｜青龙宝典第101页"
+    },
+    {
+      id: "short-030",
+      type: "short",
+      question: "简述胰岛素和胰高血糖素的分泌调节。",
+      keywords: ["血糖浓度", "氨基酸", "胃肠激素", "迷走神经", "交感神经"],
+      answer: `胰岛素分泌调节：
+①血糖浓度是最基本因素，血糖升高刺激B细胞分泌；
+②氨基酸和脂肪酸可刺激分泌；
+③胃肠道激素和胰高血糖素可促进分泌；
+④迷走神经兴奋促进分泌，交感神经通过α受体抑制分泌。
+胰高血糖素分泌调节：
+①血糖降低刺激A细胞分泌；
+②氨基酸可刺激分泌；
+③胰岛素可通过降低血糖间接促进胰高血糖素分泌；
+④交感神经兴奋促进分泌，迷走神经抑制分泌。`,
+      source: "23-24人解期末（药学）｜青龙宝典第208页"
+    },
+    {
+      id: "short-031",
+      type: "short",
+      question: "应激反应和应急反应",
+      keywords: ["下丘脑-腺垂体-肾上腺皮质轴", "糖皮质激素", "交感-肾上腺髓质", "肾上腺素"],
+      answer: `应激反应：当机体受到伤害性刺激时，下丘脑-腺垂体-肾上腺皮质轴活动增强，ACTH和糖皮质激素分泌增加，提高机体对有害刺激的耐受力。
+应急反应：当机体遇到紧急情况时，交感-肾上腺髓质系统活动增强，肾上腺素和去甲肾上腺素分泌增加，使心率加快、血压升高、血糖升高，提高机体应变能力。`,
+      source: "23中药期末人解大题｜青龙宝典第204页"
+    },
+    {
+      id: "short-032",
+      type: "short",
+      question: "兴奋在神经中枢传递（特征）。",
+      keywords: ["单向传递", "中枢延搁", "总和", "后放", "易疲劳"],
+      answer: "单向传递、中枢延搁、总和、兴奋节律改变、后放、对内环境变化敏感和易疲劳。",
+      source: "23中药期末人解大题｜青龙宝典第149页"
+    },
+    {
+      id: "short-033",
+      type: "short",
+      question: "CO₂和H⁺对呼吸作用的影响。",
+      keywords: ["中枢化学感受器", "外周化学感受器", "呼吸加深加快", "血脑屏障"],
+      answer: `CO₂：是调节呼吸最重要的生理性化学因素。CO₂升高通过刺激中枢化学感受器（主要）和外周化学感受器，使呼吸加深加快；CO₂降低则呼吸抑制。
+H⁺：H⁺升高主要通过刺激外周化学感受器使呼吸加深加快；H⁺不易通过血脑屏障，对中枢化学感受器直接作用较弱。`,
+      source: "23中药期末人解大题｜青龙宝典第101页"
+    },
+    {
+      id: "short-034",
+      type: "short",
+      question: "影响动脉血压的因素。",
+      keywords: ["每搏输出量", "心率", "外周阻力", "大动脉弹性", "循环血量与血管容量"],
+      answer: "每搏输出量、心率、外周阻力、大动脉弹性、循环血量与血管容量。",
+      source: "23中药期末人解大题｜青龙宝典第73—77页"
+    },
+    {
+      id: "short-035",
+      type: "short",
+      question: "醛固酮的分泌调节。",
+      keywords: ["肾素-血管紧张素系统", "血K⁺升高", "血Na⁺降低", "ACTH"],
+      answer: `①肾素-血管紧张素系统：血容量减少或血钠降低时，肾素分泌增加，血管紧张素Ⅱ刺激肾上腺皮质球状带分泌醛固酮；
+②血K⁺升高、血Na⁺降低可直接刺激醛固酮分泌；
+③ACTH对醛固酮分泌有微弱促进作用。`,
+      source: "23中药期末人解大题｜青龙宝典第204页"
+    },
+    {
+      id: "short-036",
+      type: "short",
+      question: "什么叫突触后抑制？根据抑制性神经元及功能及其联系方式的不同，可以将突触后抑制分为哪两类？",
+      keywords: ["中枢抑制", "传入侧支性抑制", "回返性抑制", "抑制性中间神经元"],
+      answer: `突触后抑制是指在反射活动中，由于突触后神经元出现抑制性突触后电位而产生的中枢抑制。
+分为传入侧支性抑制和回返性抑制：
+传入侧支性抑制：一个感觉神经元兴奋时，冲动沿传入纤维进入脊髓后，一方面直接兴奋某一中枢的神经元，另一方面经其侧支兴奋一个抑制性中间神经元，转而引起另一中枢的抑制。
+回返性抑制：某一中枢的神经元兴奋时，一方面经其轴突外传，另一方面经轴突侧支去兴奋一个抑制性中间神经元，由它返回抑制原来神经元及同一中枢的其他神经元的活动，使其活动及时终止。`,
+      source: "《人解模拟考试题》简答题第1题"
+    },
+    {
+      id: "short-037",
+      type: "short",
+      question: "简述易化扩散的主要通道类型。",
+      keywords: ["电压门控通道", "化学门控通道", "机械门控通道"],
+      answer: `①电压依从性通道（电压门控通道）：通道的开关决定于膜所在环境两侧的电位差。
+②化学依从性通道（化学门控通道）：通道的开关决定于膜所在环境中存在化学物质（如递质、激素或药物）的情况。
+③机械门控通道：通道的开放决定于所在膜接受机械性刺激的情况。`,
+      source: "《人解模拟考试题》简答题第2题"
+    },
+    {
+      id: "short-038",
+      type: "short",
+      question: "简述兴奋在神经纤维上传导的特征。",
+      keywords: ["完整性", "双向性", "绝缘性", "相对不疲劳性"],
+      answer: `①完整性：神经纤维结构和生理功能完整是实现兴奋传导功能的前提；
+②双向性：兴奋能由受刺激部位同时向相反两个方向传导；
+③绝缘性：一条神经干中许多神经纤维各自传导兴奋而基本互不干扰；
+④相对不疲劳性：连续刺激神经9—12小时，神经纤维始终保持着传导兴奋能力。`,
+      source: "《人解模拟考试题》简答题第4题"
+    },
+    {
+      id: "short-039",
+      type: "short",
+      question: "骨骼肌细胞发生动作电位时兴奋性的变化规律？",
+      keywords: ["绝对不应期", "相对不应期", "超常期", "低常期", "恢复期"],
+      answer: `①绝对不应期：阈强度无限大，兴奋性为零；
+②相对不应期：阈强度由大到正常，兴奋性由低到正常；
+③超常期：阈强度低于正常，兴奋性高于正常；
+④低常期：阈强度高于正常，兴奋性低于正常；
+⑤恢复期：阈强度正常，兴奋性正常。`,
+      source: "《人解模拟考试题》简答题第5题"
+    },
+    {
+      id: "short-040",
+      type: "short",
+      question: "兴奋在神经-肌接头处的传导过程和机制；特点。",
+      keywords: ["Ca²⁺内流", "ACh释放", "终板电位", "单向传递", "时间延搁"],
+      answer: `过程：神经末梢动作电位→Ca²⁺内流→突触小泡释放ACh→ACh与终板膜受体结合→终板膜对Na⁺通透性增加→产生终板电位→达到阈电位→肌细胞产生动作电位。
+特点：①单向传递；②时间延搁；③易受药物和其他环境因素影响。`,
+      source: "2022-2023-1《人体解剖生理学》期末试卷｜青龙宝典第20—32页"
+    },
+    {
+      id: "short-041",
+      type: "short",
+      question: "窦房结细胞动作电位的分期和机制；窦房结控制潜在起搏点的机制。",
+      keywords: ["Ca²⁺内流", "K⁺外流", "4期自动去极化", "抢先占领", "超速驱动抑制"],
+      answer: `分期和机制：0期由Ca²⁺内流形成；3期由K⁺外流形成；4期自动去极化由K⁺外流减少、Na⁺内流等形成。
+控制机制：①抢先占领；②超速驱动抑制。`,
+      source: "2022-2023-1《人体解剖生理学》期末试卷｜青龙宝典第57—73页"
+    },
+    {
+      id: "short-042",
+      type: "short",
+      question: "简析解剖无效腔和肺泡无效腔；简析二氧化碳、氢离子、氧气对呼吸运动的影响。",
+      keywords: ["解剖无效腔", "肺泡无效腔", "中枢化学感受器", "外周化学感受器", "低O₂"],
+      answer: `解剖无效腔：从鼻腔到终末细支气管之间的呼吸道，不参与气体交换，其容积约150ml。
+肺泡无效腔：进入肺泡但未参与气体交换的气体量。
+CO₂：最重要的生理性化学因素，主要通过中枢化学感受器（主要）和外周化学感受器使呼吸加深加快。
+H⁺：主要通过刺激外周化学感受器使呼吸加深加快。
+O₂：低O₂主要通过刺激外周化学感受器使呼吸加深加快；低O₂对中枢的直接作用是抑制。`,
+      source: "2022-2023-1《人体解剖生理学》期末试卷｜青龙宝典第94—101页"
+    },
+    {
+      id: "short-043",
+      type: "short",
+      question: "简析肾小球滤过的因素；大量排汗后对尿量的影响。",
+      keywords: ["有效滤过压", "滤过膜", "肾血浆流量", "ADH", "尿量减少"],
+      answer: `肾小球滤过因素：有效滤过压（肾小球毛细血管血压、血浆胶体渗透压、囊内压）、滤过膜通透性和面积、肾血浆流量。
+大量排汗后：尿量减少。汗液为低渗液，大量排汗导致血浆晶体渗透压升高、血容量减少，ADH分泌增加，肾小管和集合管对水重吸收增加，尿量减少。`,
+      source: "2022-2023-1《人体解剖生理学》期末试卷｜青龙宝典第131—137页"
+    },
+    {
+      id: "short-044",
+      type: "short",
+      question: "去大脑僵直的名词解释和机制。",
+      keywords: ["中脑上下丘之间", "抗重力肌过度紧张", "易化区", "抑制区"],
+      answer: `名词解释：在中脑上、下丘之间切断脑干后，动物出现四肢伸直、头尾昂起、脊柱挺硬等抗重力肌过度紧张的现象。
+机制：切断脑干后，易化区活动相对增强，抑制区活动相对减弱，导致伸肌紧张性亢进。`,
+      source: "2022-2023-1《人体解剖生理学》期末试卷｜青龙宝典第160页"
+    }
+  ]
+};
+
+</script>
+  <script>
+(function () {
+  "use strict";
+
+  const STORAGE_PREFIX = "renjie_app_v2_";
+
+  const allQuestions = Array.isArray(QUESTION_DATA && QUESTION_DATA.questions)
+    ? QUESTION_DATA.questions
+    : [];
+
+  const questionMap = new Map(allQuestions.map(q => [q.id, q]));
+
+  const state = {
+    learned: new Set(),
+    wrong: new Set(),
+    daily: {
+      date: todayStr(),
+      completed: 0,
+      learned: 0,
+      wrong: 0
+    }
+  };
+
+  let currentPracticeType = "noun";
+  let currentQuestionId = null;
+  let collectionFilter = "all";
+  let wrongbookFilter = "all";
+  let toastTimer = null;
+
+  const els = {};
+
+  function todayStr() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+
+  function readStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+    } catch (e) {
+      // 本地存储不可用时静默降级
+    }
+  }
+
+  function initState() {
+    const learned = readStorage("learned", []);
+    const wrong = readStorage("wrong", []);
+    const daily = readStorage("daily", null);
+
+    if (Array.isArray(learned)) state.learned = new Set(learned);
+    if (Array.isArray(wrong)) state.wrong = new Set(wrong);
+
+    if (daily && daily.date === todayStr()) {
+      state.daily = {
+        date: daily.date,
+        completed: Number(daily.completed) || 0,
+        learned: Number(daily.learned) || 0,
+        wrong: Number(daily.wrong) || 0
+      };
+    } else {
+      saveDaily();
+    }
+  }
+
+  function saveLearned() {
+    writeStorage("learned", Array.from(state.learned));
+  }
+
+  function saveWrong() {
+    writeStorage("wrong", Array.from(state.wrong));
+  }
+
+  function saveDaily() {
+    writeStorage("daily", state.daily);
+  }
+
+  function q(id) {
+    return document.getElementById(id);
+  }
+
+  function typeLabel(type) {
+    return type === "noun" ? "名词解释" : "简答题";
+  }
+
+  function typeShort(type) {
+    return type === "noun" ? "名解" : "简答";
+  }
+
+  function showPage(pageId) {
+    ["page-home", "page-practice", "page-collection", "page-wrongbook"].forEach(id => {
+      const node = q(id);
+      if (node) node.hidden = id !== pageId;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(text) {
+    const toast = q("toast");
+    if (!toast) return;
+    toast.textContent = text;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 1600);
+  }
+
+  function updateHomeStats() {
+    q("stat-completed").textContent = state.daily.completed;
+    q("stat-learned").textContent = state.daily.learned;
+    q("stat-wrong").textContent = state.daily.wrong;
+  }
+
+  function getPoolByType(type, includeLearned) {
+    return allQuestions.filter(item => {
+      if (item.type !== type) return false;
+      if (!includeLearned && state.learned.has(item.id)) return false;
+      return true;
+    });
+  }
+
+  function pickRandom(pool) {
+    if (!pool.length) return null;
+    const index = Math.floor(Math.random() * pool.length);
+    return pool[index];
+  }
+
+  function startPractice(type) {
+    currentPracticeType = type === "short" ? "short" : "noun";
+    const title = currentPracticeType === "noun" ? "名解练习" : "简答练习";
+    q("practice-title").textContent = title;
+
+    const pool = getPoolByType(currentPracticeType, false);
+    const item = pickRandom(pool);
+
+    if (!item) {
+      q("practice-card").hidden = true;
+      q("practice-empty").hidden = false;
+      q("practice-count").textContent = "";
+      currentQuestionId = null;
+      showPage("page-practice");
+      return;
+    }
+
+    currentQuestionId = item.id;
+    renderPracticeQuestion(item, pool.length);
+    showPage("page-practice");
+  }
+
+  function renderPracticeQuestion(item, poolSize) {
+    q("practice-card").hidden = false;
+    q("practice-empty").hidden = true;
+    q("practice-type-tag").textContent = typeLabel(item.type);
+    q("practice-question").textContent = item.question;
+    q("practice-count").textContent = `剩余 ${poolSize} 题`;
+
+    const statusTag = q("practice-status-tag");
+    if (state.wrong.has(item.id)) {
+      statusTag.hidden = false;
+      statusTag.textContent = "错题";
+    } else {
+      statusTag.hidden = true;
+      statusTag.textContent = "";
+    }
+
+    renderKeywords(item);
+    q("answer-text").textContent = item.answer || "暂无答案";
+
+    setFoldState(false);
+    updatePracticeButtons(item);
+  }
+
+  function renderKeywords(item) {
+    const list = q("keyword-list");
+    list.innerHTML = "";
+    const keywords = Array.isArray(item.keywords) ? item.keywords : [];
+    if (!keywords.length) {
+      const span = document.createElement("span");
+      span.className = "keyword-chip";
+      span.textContent = "暂无关键词";
+      list.appendChild(span);
+      return;
+    }
+    keywords.forEach(word => {
+      const chip = document.createElement("span");
+      chip.className = "keyword-chip";
+      chip.textContent = word;
+      list.appendChild(chip);
+    });
+  }
+
+  function setFoldState(showKeywords, showAnswer) {
+    const kw = typeof showKeywords === "boolean" ? showKeywords : false;
+    const ans = typeof showAnswer === "boolean" ? showAnswer : false;
+
+    q("keywords-box").hidden = !kw;
+    q("answer-box").hidden = !ans;
+    q("btn-keywords").classList.toggle("active", kw);
+    q("btn-answer").classList.toggle("active", ans);
+    q("btn-keywords").textContent = kw ? "收起提示" : "关键词提示";
+    q("btn-answer").textContent = ans ? "收起答案" : "显示答案";
+  }
+
+  function updatePracticeButtons(item) {
+    const learnedBtn = q("btn-learned");
+    const wrongBtn = q("btn-wrong");
+
+    learnedBtn.disabled = state.learned.has(item.id);
+    wrongBtn.disabled = state.wrong.has(item.id);
+    wrongBtn.textContent = state.wrong.has(item.id) ? "已在错题集" : "加入错题集";
+  }
+
+  function bumpDailyCounters(kind) {
+    state.daily.completed += 1;
+    if (kind === "learned") state.daily.learned += 1;
+    if (kind === "wrong") state.daily.wrong += 1;
+    state.daily.date = todayStr();
+    saveDaily();
+    updateHomeStats();
+  }
+
+  function renderCollection() {
+    const list = q("collection-list");
+    list.innerHTML = "";
+
+    const items = allQuestions.filter(item => {
+      if (collectionFilter === "all") return true;
+      return item.type === collectionFilter;
+    });
+
+    q("collection-count").textContent = `${items.length} 题`;
+
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-card";
+      empty.innerHTML = `
+        <div class="empty-title">暂无题目</div>
+        <p>可以在 data.js 中按格式继续添加。</p>
+      `;
+      list.appendChild(empty);
+      return;
+    }
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      const head = document.createElement("div");
+      head.className = "item-head";
+
+      const title = document.createElement("div");
+      title.className = "item-title";
+      title.textContent = item.question;
+
+      const tags = document.createElement("div");
+      tags.className = "item-tags";
+
+      const typeTag = document.createElement("span");
+      typeTag.className = "mini-tag " + (item.type === "noun" ? "tag-noun" : "tag-short");
+      typeTag.textContent = typeShort(item.type);
+      tags.appendChild(typeTag);
+
+      if (state.learned.has(item.id)) {
+        const learnedTag = document.createElement("span");
+        learnedTag.className = "mini-tag tag-learned";
+        learnedTag.textContent = "已过关";
+        tags.appendChild(learnedTag);
+      }
+
+      if (state.wrong.has(item.id)) {
+        const wrongTag = document.createElement("span");
+        wrongTag.className = "mini-tag tag-wrong";
+        wrongTag.textContent = "错题";
+        tags.appendChild(wrongTag);
+      }
+
+      head.appendChild(title);
+      head.appendChild(tags);
+
+      const answer = document.createElement("div");
+      answer.className = "item-answer";
+      answer.textContent = item.answer || "暂无答案";
+      answer.hidden = true;
+
+      card.appendChild(head);
+      card.appendChild(answer);
+
+      card.addEventListener("click", () => {
+        answer.hidden = !answer.hidden;
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  function renderWrongbook() {
+    const list = q("wrongbook-list");
+    list.innerHTML = "";
+
+    const items = allQuestions.filter(item => {
+      if (!state.wrong.has(item.id)) return false;
+      if (wrongbookFilter === "all") return true;
+      return item.type === wrongbookFilter;
+    });
+
+    q("wrongbook-count").textContent = `${items.length} 题`;
+    q("wrongbook-empty").hidden = items.length > 0;
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      const head = document.createElement("div");
+      head.className = "item-head";
+
+      const title = document.createElement("div");
+      title.className = "item-title";
+      title.textContent = item.question;
+
+      const tags = document.createElement("div");
+      tags.className = "item-tags";
+
+      const typeTag = document.createElement("span");
+      typeTag.className = "mini-tag " + (item.type === "noun" ? "tag-noun" : "tag-short");
+      typeTag.textContent = typeShort(item.type);
+      tags.appendChild(typeTag);
+
+      head.appendChild(title);
+      head.appendChild(tags);
+
+      const answer = document.createElement("div");
+      answer.className = "item-answer";
+      answer.textContent = item.answer || "暂无答案";
+      answer.hidden = true;
+
+      const actions = document.createElement("div");
+      actions.className = "item-actions";
+
+      const learnedBtn = document.createElement("button");
+      learnedBtn.className = "mini-btn";
+      learnedBtn.textContent = "已过关";
+
+      learnedBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        state.wrong.delete(item.id);
+        state.learned.add(item.id);
+        saveWrong();
+        saveLearned();
+        bumpDailyCounters("learned");
+        showToast("已过关，已从错题集移除");
+        renderWrongbook();
+        renderCollection();
+      });
+
+      actions.appendChild(learnedBtn);
+
+      card.appendChild(head);
+      card.appendChild(answer);
+      card.appendChild(actions);
+
+      card.addEventListener("click", () => {
+        answer.hidden = !answer.hidden;
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  function resetRecords() {
+    const confirmed = window.confirm("确定要重置全部学习记录吗？已过关和错题记录都会被清空。");
+    if (!confirmed) return;
+
+    state.learned.clear();
+    state.wrong.clear();
+    state.daily = {
+      date: todayStr(),
+      completed: 0,
+      learned: 0,
+      wrong: 0
+    };
+    saveLearned();
+    saveWrong();
+    saveDaily();
+    updateHomeStats();
+    showToast("学习记录已重置");
+  }
+
+  function bindEvents() {
+    // 主页大按钮
+    document.querySelectorAll("[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const action = btn.dataset.action;
+        if (action === "practice") {
+          startPractice(btn.dataset.type);
+        } else if (action === "collection") {
+          renderCollection();
+          showPage("page-collection");
+        } else if (action === "wrongbook") {
+          renderWrongbook();
+          showPage("page-wrongbook");
+        } else if (action === "home") {
+          showPage("page-home");
+        } else if (action === "reset") {
+          resetRecords();
+        }
+      });
+    });
+
+    q("btn-keywords").addEventListener("click", () => {
+      const next = q("keywords-box").hidden;
+      setFoldState(next, !q("answer-box").hidden);
+    });
+
+    q("btn-answer").addEventListener("click", () => {
+      const next = q("answer-box").hidden;
+      setFoldState(!q("keywords-box").hidden, next);
+    });
+
+    q("btn-learned").addEventListener("click", () => {
+      const item = questionMap.get(currentQuestionId);
+      if (!item || state.learned.has(item.id)) return;
+
+      state.learned.add(item.id);
+      state.wrong.delete(item.id);
+      saveLearned();
+      saveWrong();
+      bumpDailyCounters("learned");
+      showToast("已过关，进入下一题");
+      startPractice(currentPracticeType);
+    });
+
+    q("btn-wrong").addEventListener("click", () => {
+      const item = questionMap.get(currentQuestionId);
+      if (!item || state.wrong.has(item.id)) return;
+
+      state.wrong.add(item.id);
+      saveWrong();
+      bumpDailyCounters("wrong");
+      showToast("已加入错题集，进入下一题");
+      startPractice(currentPracticeType);
+    });
+
+    q("btn-retry").addEventListener("click", () => {
+      bumpDailyCounters("retry");
+      showToast("已记录本次练习，可以再试一次");
+      const item = questionMap.get(currentQuestionId);
+      if (item) {
+        renderPracticeQuestion(item, getPoolByType(currentPracticeType, false).length);
+      }
+    });
+
+    document.querySelectorAll("[data-collection-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        collectionFilter = btn.dataset.collectionFilter;
+        document.querySelectorAll("[data-collection-filter]").forEach(node => {
+          node.classList.toggle("active", node === btn);
+        });
+        renderCollection();
+      });
+    });
+
+    document.querySelectorAll("[data-wrong-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wrongbookFilter = btn.dataset.wrongFilter;
+        document.querySelectorAll("[data-wrong-filter]").forEach(node => {
+          node.classList.toggle("active", node === btn);
+        });
+        renderWrongbook();
+      });
+    });
+
+  }
+
+  function applyHostInsets() {
+    const root = document.documentElement;
+    if (!root) return;
+
+    function setInset(top, bottom) {
+      root.style.setProperty("--inset-top", Math.round(top) + "px");
+      root.style.setProperty("--inset-bottom", Math.round(bottom) + "px");
+    }
+
+    function measureFromEnv() {
+      // 旧版 WebView 不支持 env() 时，探测元素量到 0，自动退回纯 CSS 内边距
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:fixed;left:-9999px;top:0;width:0;height:0;visibility:hidden;" +
+        "padding-top:env(safe-area-inset-top,0px);" +
+        "padding-bottom:env(safe-area-inset-bottom,0px);";
+      document.body.appendChild(probe);
+      const style = window.getComputedStyle(probe);
+      const top = parseFloat(style.paddingTop) || 0;
+      const bottom = parseFloat(style.paddingBottom) || 0;
+      document.body.removeChild(probe);
+      setInset(top, bottom);
+    }
+
+    const miniTool = window.xhs && window.xhs.miniTool;
+    if (!miniTool || typeof miniTool.getWindowInfo !== "function") {
+      measureFromEnv();
+      return;
+    }
+
+    function apply(info) {
+      try {
+        const winH = Number(info && info.windowHeight) || 0;
+        if (!winH) {
+          measureFromEnv();
+          return;
+        }
+
+        const safe = (info && info.safeArea) || {};
+        const buttons = (info && info.menuButtons) || {};
+        let top = Number(info.statusBarHeight) || 0;
+
+        ["back", "me", "share"].forEach(function (key) {
+          const btn = buttons[key];
+          if (btn && typeof btn.bottom === "number" && btn.bottom > top) {
+            top = btn.bottom;
+          }
+        });
+        if (typeof safe.top === "number" && safe.top > top) {
+          top = safe.top;
+        }
+
+        let bottom = 0;
+        if (typeof safe.bottom === "number") {
+          bottom = Math.max(0, winH - safe.bottom);
+        }
+
+        // 异常值保护：留白不允许超过视口的 1/3，避免误读导致整页被挤到中间
+        if (!(top > 0) || top > winH / 3) top = 0;
+        if (!(bottom > 0) || bottom > winH / 5) bottom = 0;
+
+        setInset(top, bottom);
+      } catch (error) {
+        measureFromEnv();
+      }
+    }
+
+    try {
+      const result = miniTool.getWindowInfo();
+      if (result && typeof result.then === "function") {
+        result.then(apply).catch(measureFromEnv);
+      } else {
+        apply(result);
+      }
+    } catch (error) {
+      measureFromEnv();
+    }
+  }
+
+  function init() {
+    els.question = q("practice-question");
+    applyHostInsets();
+    initState();
+    updateHomeStats();
+    bindEvents();
+    showPage("page-home");
+
+    let resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyHostInsets, 150);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+
+</script>
+</body>
+</html>
