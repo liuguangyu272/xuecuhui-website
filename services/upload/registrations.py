@@ -20,6 +20,7 @@ def connect():
     con=sqlite3.connect(DB, timeout=30)
     con.execute('PRAGMA journal_mode=WAL')
     con.execute('CREATE TABLE IF NOT EXISTS entries (id TEXT PRIMARY KEY, activity TEXT, created TEXT, answers TEXT, fields TEXT, identity TEXT, request_id TEXT, UNIQUE(activity, identity), UNIQUE(activity, request_id))')
+    con.execute('CREATE TABLE IF NOT EXISTS attendance (entry_id TEXT PRIMARY KEY, checked_at TEXT NOT NULL)')
     con.execute('CREATE TABLE IF NOT EXISTS limits (ip TEXT, stamp REAL)')
     try:
         yield con
@@ -94,33 +95,72 @@ def submit(activity,payload,ip):
     request_id=payload.get('requestId','')
     if not isinstance(request_id,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,80}',request_id): raise ValueError('请刷新报名页面')
     answers=validate(activity,payload.get('answers'))
+    # The site proxy is a shared peer, so a classroom must not share the
+    # same limit as a single direct client. Keep the limit per activity.
+    limit_key = activity['id'] + ':' + ip
+    limit = max(300, conf.get('capacity', 0)) if ip in ('127.0.0.1', '::1') else 20
     with connect() as con:
         con.execute('BEGIN IMMEDIATE')
         stamp=datetime.now().timestamp()
         con.execute('DELETE FROM limits WHERE stamp<?',(stamp-3600,))
-        if con.execute('SELECT COUNT(*) FROM limits WHERE ip=?',(ip,)).fetchone()[0]>=20: raise ValueError('提交过于频繁，请稍后再试')
+        if con.execute('SELECT COUNT(*) FROM limits WHERE ip=?',(limit_key,)).fetchone()[0]>=limit: raise ValueError('提交过于频繁，请稍后再试')
         ident,new=add(con,activity,answers,request_id)
-        if new:con.execute('INSERT INTO limits VALUES (?,?)',(ip,stamp))
+        if new:con.execute('INSERT INTO limits VALUES (?,?)',(limit_key,stamp))
     return {'ok':True,'id':ident,'message':'报名成功' if new else '已收到你的报名，请勿重复提交'}
 
 def rows(activity_id):
     with connect() as con:
-        return [{'id':r[0],'created':r[1],'answers':json.loads(r[2]),'fields':json.loads(r[3])} for r in con.execute('SELECT id,created,answers,fields FROM entries WHERE activity=? ORDER BY created',(activity_id,))]
+        records = con.execute(
+            'SELECT e.id,e.created,e.answers,e.fields,a.checked_at FROM entries e '
+            'LEFT JOIN attendance a ON a.entry_id=e.id WHERE e.activity=? ORDER BY e.created,e.id',
+            (activity_id,),
+        )
+        return [
+            {'id': row[0], 'created': row[1], 'answers': json.loads(row[2]),
+             'fields': json.loads(row[3]), 'checkedAt': row[4]}
+            for row in records
+        ]
+
+
+def set_attendance(activity_id, entry_id, checked):
+    if not isinstance(entry_id, str) or not isinstance(checked, bool):
+        raise ValueError('签到信息无效，请刷新名单后重试')
+    with connect() as con:
+        con.execute('BEGIN IMMEDIATE')
+        if not con.execute('SELECT 1 FROM entries WHERE id=? AND activity=?', (entry_id, activity_id)).fetchone():
+            raise ValueError('找不到这条报名记录，请刷新名单')
+        previous = con.execute('SELECT checked_at FROM attendance WHERE entry_id=?', (entry_id,)).fetchone()
+        before = previous[0] if previous else None
+        after = before
+        if checked and before is None:
+            after = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds')
+            con.execute('INSERT INTO attendance (entry_id,checked_at) VALUES (?,?)', (entry_id, after))
+        if not checked and before is not None:
+            con.execute('DELETE FROM attendance WHERE entry_id=?', (entry_id,))
+            after = None
+    return before, after
 
 def columns(activity,records):
-    _,fields=config(activity)
+    fields = (activity.get('registration') or {}).get('fields', [])
     cols={f['key']:f['label'] for f in fields}
     for row in records:
         for f in row['fields']:cols.setdefault(f['key'],f['label']+'（历史字段）')
     return cols
 
-def export(activity):
+def export(activity, attendance_only=False):
     from openpyxl import Workbook
-    records=rows(activity['id']);cols=columns(activity,records)
-    wb=Workbook();ws=wb.active;ws.title='报名名单'
-    ws.append(['报名编号','报名时间']+list(cols.values()))
+    records = rows(activity['id'])
+    if attendance_only:
+        records = [row for row in records if row['checkedAt']]
+    cols = columns(activity, records)
+    wb=Workbook();ws=wb.active;ws.title='到课名单' if attendance_only else '报名名单'
+    if attendance_only:
+        ws.append(list(cols.values()) + ['签到时间'])
+    else:
+        ws.append(['报名编号','报名时间'] + list(cols.values()))
     for row in records:
-        ws.append([row['id'],row['created']]+[row['answers'].get(k,'') for k in cols])
+        answers = [row['answers'].get(k, '') for k in cols]
+        ws.append(answers + [row['checkedAt']] if attendance_only else [row['id'], row['created']] + answers)
     # Store user text literally, including formula-like values; never export formulas.
     for row in ws:
         for cell in row:
@@ -177,7 +217,18 @@ def route(handler,path):
         if not activity:raise ValueError('找不到活动')
         if not admin:result=submit(activity,payload,handler.client_address[0])
         elif path.endswith('/list'):result={'ok':True,'rows':rows(activity['id'])}
-        elif path.endswith('/export'):result={'ok':True,'filename':'报名名单.xlsx','file':base64.b64encode(export(activity)).decode()}
+        elif path.endswith('/export'):
+            attendance_only = payload.get('attendanceOnly') is True
+            filename = '到课名单.xlsx' if attendance_only else '报名名单.xlsx'
+            result = {'ok': True, 'filename': filename, 'file': base64.b64encode(export(activity, attendance_only)).decode()}
+        elif path.endswith('/check-in'):
+            entry_id = payload.get('entryId')
+            before, after = set_attendance(activity['id'], entry_id, payload.get('checked'))
+            handler._audit_target = activity.get('title') or activity['id']
+            if before != after:
+                handler._audit_before = {'entryId': entry_id, 'checkedAt': before}
+                handler._audit_after = {'entryId': entry_id, 'checkedAt': after}
+            result = {'ok': True, 'id': entry_id, 'checkedAt': after}
         elif path.endswith('/import'):result=import_excel(activity,payload.get('file',''))
         else:raise ValueError('未知操作')
         handler._json(200,result)

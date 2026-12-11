@@ -391,16 +391,28 @@ function renderHomeNotices(limit) {
 
 /* ---------- 小课堂 / 特别活动 ---------- */
 
+function registrationStatus(registration) {
+  if (!registration?.enabled || !registration.fields?.length) return 'disabled';
+  const deadline = registration.deadline;
+  if (deadline) {
+    const zoned = /(?:Z|[+-]\d{2}:\d{2})$/i.test(deadline);
+    if (Date.now() >= Date.parse(deadline + (zoned ? '' : '+08:00'))) return 'closed';
+  }
+  return 'open';
+}
+
 function activityCard(a, large) {
   const d = fmtDate(a.date);
   const poster = renderPromotionalMedia(a.poster, false);
+  const href = 'activity.html?id=' + encodeURIComponent(a.id);
+  const signup = registrationStatus(a.registration);
 
   return `
-    <a class="act-card ${large ? 'act-card--large' : ''}" href="activity.html?id=${encodeURIComponent(a.id)}">
+    <article class="act-card ${large ? 'act-card--large' : ''}">
       ${poster}
       <div class="act-card__body">
         <div class="act-card__date">${d.full}</div>
-        <h3 class="act-card__title">${esc(a.title)}</h3>
+        <h3 class="act-card__title"><a class="act-card__details" href="${href}">${esc(a.title)}</a></h3>
         <p class="act-card__excerpt">${esc(a.excerpt)}</p>
         <div class="act-card__meta">
           <span class="act-meta">
@@ -412,14 +424,19 @@ function activityCard(a, large) {
             ${esc(a.reward)}
           </span>` : ''}
         </div>
+        ${signup === 'open'
+          ? `<a class="btn btn--primary act-card__register" href="${href}#registrationArea" aria-label="立即报名：${esc(a.title)}">立即报名</a>`
+          : signup === 'closed' ? '<span class="act-card__registration-closed">报名已截止</span>' : ''}
       </div>
-    </a>`;
+    </article>`;
 }
 
 function renderHomeActivities() {
   const box = document.getElementById('activityList');
   if (!box) return;
-  const list = Store.activities().slice(0, 3);
+  const list = Store.activities().sort((a, b) =>
+    Number(registrationStatus(b.registration) === 'open') - Number(registrationStatus(a.registration) === 'open')
+  ).slice(0, 3);
   if (!list.length) {
     box.innerHTML = `<div class="empty" style="grid-column:1/-1"><p class="empty__title">暂无活动安排</p><p class="empty__desc">小课堂与特别活动会在这里预告。</p></div>`;
     return;
@@ -439,11 +456,15 @@ function renderActivityList() {
 }
 
 function renderActivityDetail() {
-  if (document.querySelector('#registrationForm [data-dirty="true"]')) return;
   const box = document.getElementById('activityDetail');
   if (!box) return;
+  const form = document.getElementById('registrationForm');
+  if (form && (form.dataset.dirty || form.contains(document.activeElement))) return;
   const id = qs('id');
   const a = Store.activities().find(x => x.id === id);
+  const detail = JSON.stringify([a, registrationStatus(a?.registration)]);
+  if (box.dataset.activityDetail === detail) return;
+  box.dataset.activityDetail = detail;
 
   if (!a) {
     box.innerHTML = `<div class="empty"><p class="empty__title">找不到这条活动</p><p class="empty__desc">它可能已被删除。<br><a href="activities.html" style="color:var(--green)">返回活动列表</a></p></div>`;
@@ -453,11 +474,10 @@ function renderActivityDetail() {
   document.title = a.title + ' · 学习小站';
 
   const d = fmtDate(a.date);
-  const poster = renderPromotionalMedia(a.poster, true);
+  const poster = a.poster ? renderPromotionalMedia(a.poster, true) : '';
 
   box.innerHTML = `
     <article class="post">
-      ${poster}
       <div class="post__body">
         <div class="post__head">
           <span class="post__date">${d.full}</span>
@@ -476,8 +496,9 @@ function renderActivityDetail() {
           </div>` : ''}
         </div>
 
-        <div class="post__content">${nl2br(a.content)}</div>
         <div id="registrationArea"></div>
+        ${poster}
+        <div class="post__content">${nl2br(a.content)}</div>
 
         ${a.videoUrl ? `
           <a class="post__video" href="${esc(a.videoUrl)}" target="_blank" rel="noopener">
@@ -935,14 +956,93 @@ function renderPromotionalMedia(url,detail){
   return `<section style="padding:18px">${/\.pdf(?:[?#]|$)/i.test(url)?`<iframe title="宣传资料 PDF" src="${esc(url)}" style="width:100%;height:65vh;border:0" loading="lazy"></iframe>`:''}<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">阅读 / 下载宣传资料</a></section>`;
 }
 
-function mountRegistration(activity){
-  const area=document.getElementById('registrationArea'),c=activity.registration;
-  if(!area||!c?.enabled)return;
-  const closed=c.deadline&&Date.now()>=Date.parse(c.deadline+( /Z|[+-]\d\d:\d\d$/.test(c.deadline)?'':'+08:00'));
-  area.innerHTML=`<section style="padding:20px 0;border-top:1px solid #dde5df"><h2>活动报名</h2><p>报名信息仅供活动组织者使用，不公开展示。${c.capacity?'名额上限：'+Number(c.capacity):''}${c.deadline?' · 截止：'+esc(c.deadline.replace('T',' ')):''}</p><button class="btn btn--primary" id="openRegistration" ${closed?'disabled':''}>${closed?'报名已截止':'立即报名'}</button><form id="registrationForm" hidden style="margin-top:16px">${c.fields.map(f=>`<label style="display:block;margin:12px 0">${esc(f.label)}${f.required?' *':''}${f.type==='select'?`<select class="input" name="${esc(f.key)}" ${f.required?'required':''}><option value="">请选择</option>${(f.options||[]).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:f.type==='textarea'?`<textarea class="input" maxlength="2000" name="${esc(f.key)}" ${f.required?'required':''}></textarea>`:`<input class="input" type="${esc(f.type||'text')}" name="${esc(f.key)}" maxlength="2000" ${f.required?'required':''}>`}</label>`).join('')}<button class="btn btn--primary" type="submit">提交报名</button></form><p id="registrationMessage" role="status"></p></section>`;
-  const form=document.getElementById('registrationForm');
-  document.getElementById('openRegistration').onclick=()=>{form.hidden=false;form.querySelector('input,select,textarea')?.focus();};
-  form.addEventListener('input',e=>{e.target.dataset.dirty='true';});
-  const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);const requestId=[...bytes].map(v=>v.toString(16).padStart(2,'0')).join('');
-  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('button'),msg=document.getElementById('registrationMessage');b.disabled=true;try{const r=await fetch('api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({activity:activity.id,formVersion:c.version,requestId,answers:Object.fromEntries(new FormData(form))})});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'报名失败');msg.textContent=j.message;form.hidden=true;document.getElementById('openRegistration').hidden=true;}catch(e){msg.textContent=e.message;b.disabled=false;}};
+function registrationField(field) {
+  const isStudentId = String(field.label).includes('学号');
+  const type = isStudentId && field.type === 'number' ? 'text' : field.type;
+  const attrs = `class="input" name="${esc(field.key)}" ${field.required ? 'required' : ''}`;
+  let control;
+  if (type === 'select') {
+    const options = (field.options || []).map(option => `<option>${esc(option)}</option>`).join('');
+    control = `<select ${attrs}><option value="">请选择</option>${options}</select>`;
+  } else if (type === 'textarea') {
+    control = `<textarea ${attrs} maxlength="2000"></textarea>`;
+  } else {
+    const inputType = ['tel', 'email', 'number'].includes(type) ? type : 'text';
+    const autocomplete = isStudentId ? 'off' : field.label === '姓名' ? 'name' : ['tel', 'email'].includes(type) ? type : 'off';
+    const inputMode = isStudentId && field.type === 'number' ? ' inputmode="numeric"' : '';
+    control = `<input ${attrs} type="${inputType}" autocomplete="${autocomplete}" maxlength="2000"${inputMode}>`;
+  }
+  return `<label class="registration__field ${type === 'textarea' ? 'registration__field--wide' : ''}">
+    <span>${esc(field.label)}${field.required ? '' : '（选填）'}</span>
+    ${control}
+  </label>`;
+}
+
+function mountRegistration(activity) {
+  const area = document.getElementById('registrationArea');
+  const config = activity.registration;
+  const status = registrationStatus(config);
+  if (!area || status === 'disabled') return;
+  const details = [
+    config.deadline ? '截止 ' + config.deadline.replace('T', ' ') : '',
+    config.capacity ? '限 ' + Number(config.capacity) + ' 人' : ''
+  ].filter(Boolean).join(' · ');
+  area.className = 'registration';
+  area.innerHTML = `
+    <h2>活动报名</h2>
+    ${details ? `<p class="registration__meta">${esc(details)}</p>` : ''}
+    ${status === 'closed' ? '<p class="registration__meta">报名已截止</p>' : `
+      <form id="registrationForm">
+        <div class="registration__fields">${config.fields.map(registrationField).join('')}</div>
+        <button class="btn btn--primary" type="submit">提交报名</button>
+        <p class="registration__privacy">报名信息仅供活动组织者使用。</p>
+      </form>
+      <p class="registration__message" id="registrationMessage" role="status" aria-live="polite"></p>
+    `}
+  `;
+  if (location.hash === '#registrationArea') area.scrollIntoView({block: 'start'});
+  if (status === 'closed') return;
+
+  const form = document.getElementById('registrationForm');
+  const button = form.querySelector('button[type="submit"]');
+  const message = document.getElementById('registrationMessage');
+  let requestId;
+  form.addEventListener('input', () => { form.dataset.dirty = 'true'; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled || form.hidden) return;
+    form.dataset.dirty = 'true';
+    button.disabled = true;
+    button.textContent = '正在提交…';
+    message.textContent = '';
+    delete message.dataset.status;
+
+    try {
+      if (!requestId) {
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        requestId = [...bytes].map(value => value.toString(16).padStart(2, '0')).join('');
+      }
+      const response = await fetch('api/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          activity: activity.id,
+          formVersion: config.version,
+          requestId,
+          answers: Object.fromEntries(new FormData(form))
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || '暂时无法提交报名，请稍后重试。');
+      form.reset();
+      form.hidden = true;
+      message.dataset.status = 'success';
+      message.textContent = result.message || '报名成功';
+    } catch (error) {
+      message.dataset.status = 'error';
+      message.textContent = error instanceof TypeError ? '网络连接失败，请重试。' : error.message;
+      button.disabled = false;
+      button.textContent = '提交报名';
+    }
+  });
 }

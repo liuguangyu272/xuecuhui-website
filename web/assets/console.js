@@ -4,11 +4,14 @@
 
 let DATA = null;
 let modalSaveHandler = null;
+let activitySavePending = false;
 
 /* ---------- 弹窗 ---------- */
 
 function buildModal(opts) {
   const mask = document.getElementById('modalMask');
+  mask.classList.toggle('modal-mask--activity', !!opts.activity);
+  document.getElementById('modalActivityStatus').textContent = '';
   document.getElementById('modalTitle').textContent = opts.title || '';
   document.getElementById('modalSub').textContent = opts.sub || '';
 
@@ -119,11 +122,12 @@ function bindImagePickers(root) {
       if (!f) return;
       const origin = btn.textContent;
       btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
       btn.textContent = '上传中…';
       try {
         const url = await uploadImage(f);
         textInput.value = url;
-        updatePreview(prev, url);
+        textInput.dispatchEvent(new Event('input', { bubbles: true }));
         btn.textContent = '已上传';
         setTimeout(() => { btn.textContent = origin; btn.disabled = false; }, 1400);
       } catch (e) {
@@ -131,6 +135,8 @@ function bindImagePickers(root) {
           '\n\n可以手动填写图片地址，或确认服务器的上传服务是否在运行。');
         btn.textContent = origin;
         btn.disabled = false;
+      } finally {
+        btn.removeAttribute('aria-busy');
       }
       fileInput.value = '';
     });
@@ -146,6 +152,7 @@ function readModal() {
 }
 
 function closeModal() {
+  if (activitySavePending) return;
   document.getElementById('modalMask').classList.remove('is-open');
   modalSaveHandler = null;
 }
@@ -198,7 +205,7 @@ function renderActTable() {
       <td class="cell-dim" data-label="海报">${a.poster ? '有' : '—'}</td>
       <td class="cell-dim" data-label="回放">${a.videoUrl ? '有' : '—'}</td>
       <td class="table__actions">
-        <button class="btn btn--sm" data-signups="${esc(a.id)}">报名名单 / Excel</button>
+        <button class="btn btn--sm" data-signups="${esc(a.id)}">报名与签到</button>
         <button class="btn btn--sm" data-act-edit="${esc(a.id)}">编辑</button>
         <button class="btn btn--sm btn--danger" data-act-del="${esc(a.id)}">删除</button>
       </td>
@@ -445,7 +452,7 @@ function setSaveState(state, msg) {
   el.style.color = pair[1];
 }
 
-function save() {
+function save(onError) {
   refreshStats();
   setSaveState('saving');
   saveQueue = saveQueue
@@ -453,7 +460,8 @@ function save() {
     .then(() => { setSaveState('saved'); return true; })
     .catch(e => {
       setSaveState('error');
-      alert('保存失败：' + e.message + '\n\n可能是网络中断或服务器接口异常。你的修改还在当前页面，刷新会丢失。');
+      if (onError) onError(e);
+      else alert('保存失败：' + e.message + '\n\n可能是网络中断或服务器接口异常。你的修改还在当前页面，刷新会丢失。');
       return false;
     });
   return saveQueue;
@@ -682,16 +690,163 @@ function editAnnouncement(id) {
 
 /* ---------- 活动 ---------- */
 
+const defaultSignupFields = [
+  { key: 'name', label: '姓名', type: 'text', required: true },
+  { key: 'student', label: '学号', type: 'text', required: true }
+];
+
+const signupFieldTypes = {
+  text: '单行文字', tel: '电话', email: '邮箱',
+  number: '数字', textarea: '多行文字', select: '下拉选择'
+};
+
+function signupFieldRow(field) {
+  return `<div class="activity-signup-row" data-signup-key="${esc(field.key)}">
+    <label>字段名<input class="input" data-signup-label maxlength="60" value="${esc(field.label)}" placeholder="例如：班级"></label>
+    <label>类型<select class="input" data-signup-type>
+      ${Object.entries(signupFieldTypes).map(([type, name]) =>
+        `<option value="${type}" ${(field.type || 'text') === type ? 'selected' : ''}>${name}</option>`
+      ).join('')}
+    </select></label>
+    <label class="activity-signup-required"><input type="checkbox" data-signup-required ${field.required ? 'checked' : ''}>必填</label>
+    <button class="btn btn--sm" type="button" data-signup-remove aria-label="移除此字段">移除</button>
+    <label class="activity-signup-options" ${field.type === 'select' ? '' : 'hidden'}>选项（每行一个）
+      <textarea class="input" data-signup-options rows="2">${esc((field.options || []).join('\n'))}</textarea>
+    </label>
+  </div>`;
+}
+
+function readSignupFields(root) {
+  return Array.from(root.querySelectorAll('[data-signup-key]'), row => {
+    const label = row.querySelector('[data-signup-label]').value.trim();
+    const type = row.querySelector('[data-signup-type]').value;
+    const required = row.querySelector('[data-signup-required]').checked;
+    const field = { key: row.dataset.signupKey, label, type, required };
+    if (type === 'select') {
+      field.options = row.querySelector('[data-signup-options]').value.split('\n')
+        .map(option => option.trim()).filter(Boolean);
+    }
+    return field;
+  });
+}
+
+function activityPreview(values, fields) {
+  const details = [values.date, values.timePlace, values.reward].filter(Boolean);
+  const poster = values.poster;
+  const allowedPoster = /^(https?:\/\/|\/?assets\/)/i.test(poster);
+  const isImage = allowedPoster && /\.(png|jpe?g|gif|webp)(?:[?#]|$)/i.test(poster);
+  const media = isImage ? `<img class="activity-preview-poster" alt="活动海报" src="${esc(poster)}">`
+    : allowedPoster ? '<p class="activity-preview-meta">已附宣传资料</p>' : '';
+  const fieldMarkup = fields.map(field => {
+    if (!field.label) return '';
+    let control = '<input class="input" disabled>';
+    if (field.type === 'textarea') control = '<textarea class="input" rows="2" disabled></textarea>';
+    if (field.type === 'select') control = `<select class="input" disabled>
+      <option>请选择</option>${field.options.map(option => `<option>${esc(option)}</option>`).join('')}
+    </select>`;
+    return `<label>${esc(field.label)}${field.required ? '（必填）' : ''}${control}</label>`;
+  }).join('');
+  return `<article class="activity-preview">
+    ${media}
+    <h4>${esc(values.title || '活动标题')}</h4>
+    ${details.length ? `<p class="activity-preview-meta">${details.map(esc).join(' · ')}</p>` : ''}
+    ${values.excerpt ? `<p>${nl2br(values.excerpt)}</p>` : ''}
+    ${values.signupEnabled ? `<div class="activity-preview-signup">
+      <strong>活动报名</strong>
+      <p class="activity-preview-meta">${values.signupDeadline ? `截止 ${esc(values.signupDeadline.replace('T', ' '))}` : ''}
+        ${Number(values.signupCapacity) ? `名额 ${Number(values.signupCapacity)} 人` : ''}</p>
+      ${fieldMarkup}<button class="btn btn--primary" type="button" disabled>提交报名</button>
+    </div>` : ''}
+    ${values.content ? `<p class="activity-preview-content">${nl2br(values.content)}</p>` : ''}
+  </article>`;
+}
+
+function setupActivityEditor(fields) {
+  const container = document.getElementById('modalFields');
+  const controls = document.createElement('div');
+  controls.className = 'activity-editor-controls';
+  controls.append(...container.children);
+  const signup = document.createElement('section');
+  signup.className = 'activity-signup-editor';
+  signup.innerHTML = `<h4>在线报名</h4>
+    <div class="activity-signup-settings"></div>
+    <div class="activity-signup-fields" data-signup-fields>
+      <div class="activity-signup-head"><strong>报名字段</strong>
+        <button class="btn btn--sm" type="button" data-signup-add>添加字段</button></div>
+      <div data-signup-rows>${fields.map(signupFieldRow).join('')}</div>
+    </div>
+    <p class="activity-editor-error" role="alert" data-activity-error hidden></p>`;
+  controls.append(signup);
+  const settings = signup.querySelector('.activity-signup-settings');
+  for (const key of ['signupEnabled', 'signupDeadline', 'signupCapacity']) {
+    settings.append(controls.querySelector('#f_' + key).closest('.field'));
+  }
+
+  const tabs = document.createElement('div');
+  tabs.className = 'activity-editor-tabs';
+  tabs.innerHTML = `<button type="button" class="btn btn--sm" data-activity-view="edit" aria-pressed="true">编辑</button>
+    <button type="button" class="btn btn--sm" data-activity-view="preview" aria-pressed="false">预览</button>`;
+  const preview = document.createElement('aside');
+  preview.className = 'activity-editor-preview';
+  preview.innerHTML = '<h4>活动预览</h4><div data-activity-preview></div>';
+  container.append(tabs, controls, preview);
+
+  const panel = signup.querySelector('[data-signup-fields]');
+  const rows = signup.querySelector('[data-signup-rows]');
+  const previewBody = preview.querySelector('[data-activity-preview]');
+  const enabled = settings.querySelector('#f_signupEnabled');
+  let serial = 0;
+  function refresh() {
+    panel.hidden = !enabled.checked;
+    signup.querySelector('[data-signup-add]').disabled = rows.children.length >= 30;
+    previewBody.innerHTML = activityPreview(readModal(), readSignupFields(rows));
+  }
+  function setView(view) {
+    container.classList.toggle('activity-editor-show-preview', view === 'preview');
+    tabs.querySelectorAll('[data-activity-view]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.activityView === view));
+    });
+  }
+  controls.addEventListener('input', refresh);
+  // Modal fields are replaced on every open. Keep listeners on the new controls.
+  controls.addEventListener('input', event => {
+    if (!event.target.matches('[data-signup-type]')) return;
+    event.target.closest('[data-signup-key]').querySelector('.activity-signup-options').hidden =
+      event.target.value !== 'select';
+  });
+  signup.addEventListener('click', event => {
+    if (event.target.matches('[data-signup-add]') && rows.children.length < 30) {
+      const added = { key: 'field_' + Date.now() + '_' + serial++, label: '', type: 'text', required: false };
+      rows.insertAdjacentHTML('beforeend', signupFieldRow(added));
+      rows.lastElementChild.querySelector('[data-signup-label]').focus();
+      refresh();
+    }
+    if (event.target.matches('[data-signup-remove]')) {
+      event.target.closest('[data-signup-key]').remove();
+      signup.querySelector('[data-signup-add]').focus();
+      refresh();
+    }
+  });
+  tabs.addEventListener('click', event => {
+    if (event.target.matches('[data-activity-view]')) setView(event.target.dataset.activityView);
+  });
+  setView('edit');
+  refresh();
+  return { rows, setView, error: signup.querySelector('[data-activity-error]') };
+}
+
 function editActivity(id) {
   const isNew = !id;
   const item = isNew
     ? { id: '', title: '', date: new Date().toISOString().slice(0, 10), timePlace: '', reward: '', poster: '', excerpt: '', content: '', videoUrl: '', tags: [] }
     : DATA.activities.find(a => a.id === id);
   if (!item) return;
+  const priorFields = item.registration?.fields || defaultSignupFields;
+  let editor;
 
   buildModal({
     title: isNew ? '新建活动' : '编辑活动',
-    sub: '海报与回放链接可留空，前台会自动处理。',
+    activity: true,
     fields: [
       { key: 'title', label: '活动标题', value: item.title, placeholder: '例：小课堂 03 · 药剂学计算专题' },
       { key: 'date', label: '日期', type: 'date', value: item.date },
@@ -701,30 +856,52 @@ function editActivity(id) {
       { key: 'content', label: '正文', type: 'textarea', tall: true, value: item.content, placeholder: '支持换行，前台按段落显示' },
       { key: 'poster', label: '海报 / 宣传资料', type: 'image', value: item.poster, placeholder: '点右侧按钮上传，或粘贴图片地址' },
       { key: 'videoUrl', label: '视频回放链接', value: item.videoUrl, placeholder: 'https://www.bilibili.com/video/…' },
-      { key: 'signupEnabled', label: '开放在线报名', type: 'checkbox', value: !!item.registration?.enabled },
+      { key: 'signupEnabled', label: '开放在线报名', type: 'checkbox', value: isNew || !!item.registration?.enabled },
       { key: 'signupDeadline', label: '报名截止时间（可留空）', type: 'datetime-local', value: item.registration?.deadline || '' },
       { key: 'signupCapacity', label: '人数上限（0 表示不限）', type: 'number', value: item.registration?.capacity || 0 },
-      { key: 'signupFields', label: '报名字段：每行 名称 | 类型 | 必填/选填 | 选项（逗号分隔）。类型支持 text、tel、email、number、textarea、select', type: 'textarea', tall: true, value: (item.registration?.fields || [{key:'name',label:'姓名',required:true},{key:'student',label:'学号',required:true},{key:'class',label:'班级',required:true}]).map(f=>[f.label,f.type||'text',f.required?'必填':'选填',(f.options||[]).join(',')].join(' | ')).join('\n') },
       { key: 'tags', label: '标签（逗号分隔）', value: (item.tags || []).join(','), placeholder: '药化,期中' }
     ],
-    onSave() {
+    async onSave() {
+      if (activitySavePending) return;
       const v = readModal();
-      if (!v.title) { alert('活动标题不能为空'); return; }
-      let fields;
-      try {
-        fields = v.signupFields.split('\n').filter(x=>x.trim()).map((line,i)=>{
-          const [label,type='text',required='必填',options=''] = line.split('|').map(x=>x.trim());
-          if(!label || !['text','tel','email','number','textarea','select'].includes(type)) throw Error('请检查第 '+(i+1)+' 行字段名称和类型');
-          const old=item.registration?.fields?.find(f=>f.label===label);
-          return {key:old?.key || 'f'+Date.now()+'_'+i,label,type,required:required==='必填',...(type==='select'?{options:options.split(/[,，]/).map(x=>x.trim()).filter(Boolean)}:{})};
-        });
-        if(!fields.length || new Set(fields.map(f=>f.label)).size!==fields.length) throw Error('报名字段不能为空或重名');
-        if(!Number.isInteger(Number(v.signupCapacity)) || Number(v.signupCapacity)<0) throw Error('人数上限需要非负整数');
-      } catch(e){alert(e.message);return;}
+      const saveButton = document.getElementById('modalSave');
+      const message = document.getElementById('modalActivityStatus');
+      message.textContent = '';
+      editor.error.hidden = true;
+      if (!v.title) {
+        message.textContent = '请填写活动标题';
+        editor.setView('edit');
+        document.getElementById('f_title').focus();
+        return;
+      }
+      if (document.getElementById('modalFields').querySelector('[data-pick][aria-busy="true"]')) {
+        message.textContent = '附件正在上传，请上传完成后保存';
+        return;
+      }
+      const fields = v.signupEnabled ? readSignupFields(editor.rows) : priorFields;
+      const capacity = Number(v.signupCapacity);
+      let fieldError = '';
+      if (!fields.length || fields.some(field => !field.label) || new Set(fields.map(field => field.label)).size !== fields.length) {
+        fieldError = '请添加至少一个报名字段，并填写各不相同的字段名';
+      } else if (fields.some(field => field.type === 'select' &&
+        (!field.options?.length || field.options.length > 50 || field.options.some(option => option.length > 100)))) {
+        fieldError = '下拉选择需要 1–50 个选项，每项最多 100 字';
+      } else if (!Number.isInteger(capacity) || capacity < 0 || capacity > 10000) {
+        fieldError = '人数上限请填写 0–10000 的整数';
+      }
+      if (fieldError) {
+        editor.setView('edit');
+        editor.error.textContent = fieldError;
+        editor.error.hidden = false;
+        editor.error.scrollIntoView({ block: 'nearest' });
+        return;
+      }
 
       const payload = {
+        ...item,
+        id: isNew ? 'e' + Date.now() : item.id,
         title: v.title,
-        registration: {enabled:!!v.signupEnabled,deadline:v.signupDeadline,capacity:Number(v.signupCapacity)||0,fields},
+        registration: { ...item.registration, enabled: !!v.signupEnabled, deadline: v.signupDeadline, capacity, fields },
         date: v.date || item.date,
         timePlace: v.timePlace,
         reward: v.reward,
@@ -734,11 +911,25 @@ function editActivity(id) {
         videoUrl: v.videoUrl,
         tags: (v.tags || '').split(/[,，]/).map(x => x.trim()).filter(Boolean)
       };
-      if (isNew) DATA.activities.push(Object.assign({ id: 'e' + Date.now() }, payload));
-      else Object.assign(item, payload);
-      save(); renderActTable(); closeModal();
+      activitySavePending = true;
+      saveButton.disabled = true;
+      document.getElementById('modalCancel').disabled = true;
+      const previous = DATA.activities;
+      DATA.activities = isNew ? [...previous, payload] : previous.map(activity => activity === item ? payload : activity);
+      const saved = await save(error => { message.textContent = '保存失败：' + error.message; });
+      activitySavePending = false;
+      saveButton.disabled = false;
+      document.getElementById('modalCancel').disabled = false;
+      if (saved) {
+        renderActTable();
+        closeModal();
+      } else {
+        DATA.activities = previous;
+        refreshStats();
+      }
     }
   });
+  editor = setupActivityEditor(priorFields);
 }
 
 /* ---------- 部门 ---------- */

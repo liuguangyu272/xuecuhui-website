@@ -1271,6 +1271,7 @@ select.input { appearance: none; background-image: none; }
 }
 
 .act-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: #fff;
@@ -1351,6 +1352,29 @@ select.input { appearance: none; background-image: none; }
   margin: 0;
   line-height: 1.5;
   letter-spacing: 0.3px;
+}
+
+.act-card__details::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.act-card__details:focus-visible::after {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+.act-card__register {
+  position: relative;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 6px;
+}
+
+.act-card__registration-closed {
+  color: var(--ink-2);
+  font-size: 12.5px;
 }
 
 .act-card__excerpt {
@@ -1491,6 +1515,51 @@ select.input { appearance: none; background-image: none; }
   color: var(--ink);
   letter-spacing: 0.2px;
 }
+
+.post__body > .post__poster { margin-bottom: 20px; }
+
+.registration {
+  scroll-margin-top: 78px;
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.registration h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.registration__meta,
+.registration__privacy {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.registration__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.registration__field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.registration__field--wide { grid-column: 1 / -1; }
+.registration__field .input { width: 100%; min-height: 44px; }
+.registration .btn { min-height: 44px; }
+.registration .btn:disabled { opacity: 0.65; cursor: wait; }
+.registration__message:empty { margin: 0; }
+.registration__message[data-status="success"] { color: var(--green); }
+.registration__message[data-status="error"] { color: var(--clay); }
 
 .post__video {
   display: flex;
@@ -1864,12 +1933,18 @@ a.social:hover { border-color: var(--green); background: #fff; }
   .act-card--large .act-card__poster { aspect-ratio: 16 / 10; }
   .act-card__title { font-size: 15.5px; }
   .act-card__body { padding: 15px 16px 17px; }
+  .act-card__poster { aspect-ratio: 4 / 3; }
+  .act-card__register { align-self: stretch; }
   .post-wrap { padding: 18px 0 40px; }
   .post__body { padding: 20px 20px 26px; }
   .post__title { font-size: 19px; }
   .post__content { font-size: 14px; line-height: 1.9; }
   .post__info-row { font-size: 13px; }
   .post__info-label { flex: 0 0 56px; font-size: 12px; }
+  .registration { padding: 14px; }
+  .registration__fields { grid-template-columns: minmax(0, 1fr); }
+  .registration__field .input { font-size: 16px; }
+  .registration .btn { width: 100%; }
   .join-hero { padding: 26px 0 22px; }
   .join-hero h1 { font-size: 21px; }
   .join-hero p { font-size: 12.5px; }

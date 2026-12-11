@@ -489,7 +489,7 @@ const server = http.createServer(async (req, res) => {
     if (user.role !== 'admin') return json(res,403,{ok:false,error:'只有网站管理员可以查看和维护报名名单'});
     const secret = process.env.REGISTRATION_ADMIN_SECRET;
     if (!secret) return json(res, 503, {ok:false,error:'报名管理未配置'});
-    const allowed = new Set(['/api/registrations/list','/api/registrations/export','/api/registrations/import']);
+    const allowed = new Set(['/api/registrations/list','/api/registrations/export','/api/registrations/import','/api/registrations/check-in']);
     if (!allowed.has(p)) return json(res,404,{ok:false,error:'未知操作'});
     const upstream = http.request({hostname:'127.0.0.1',port:8788,path:p.replace('/api/registrations/','/api/registration-admin/'),method:'POST',headers:{'Content-Type':'application/json','Content-Length':req.headers['content-length'] || '0','X-Registration-Admin':secret,'Cookie':String(req.headers.cookie || '')}}, reply => {
       res.writeHead(reply.statusCode, {'Content-Type':'application/json','Cache-Control':'no-store'}); reply.pipe(res);

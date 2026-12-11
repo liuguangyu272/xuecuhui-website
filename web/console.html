@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/console-workspace.css?v=20261119-audit1">
 <link rel="stylesheet" href="assets/console-login.css?v=20261119b">
 <link rel="stylesheet" href="assets/console-mobile.css?v=20261119-audit1">
+<link rel="stylesheet" href="assets/activity-editor.css?v=20261211">
 </head>
 <body class="workspace-console">
 
@@ -158,10 +159,6 @@
 
     <!-- 活动 -->
     <section class="panel" id="panel-act">
-      <div class="notice-tip">
-        <div><strong>海报规格：</strong>竖版长图，比例约 <b>3:4</b>（建议 1080×1440 或 720×1037），与讲课系列海报一致。
-          填图片地址即可，留空时前台显示「海报待上传」占位块。正文支持换行，前台按段落显示。</div>
-      </div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:14px">
         <button class="btn btn--primary btn--sm" id="btnAddAct">＋ 新建活动</button>
       </div>
@@ -426,6 +423,7 @@
     <p class="modal__sub" id="modalSub"></p>
     <div id="modalFields"></div>
     <div class="modal__foot">
+      <span class="activity-editor-status" id="modalActivityStatus" role="status"></span>
       <button class="btn btn--sm" id="modalCancel">取消</button>
       <button class="btn btn--primary btn--sm" id="modalSave">保存</button>
     </div>
@@ -444,7 +442,7 @@
 <script src="assets/app.js?v=20261119-login2"></script>
 <script src="assets/vendor/reader/engine.min.js?v=20261112a"></script>
 <script src="assets/reader-console.js?v=20261111a"></script>
-<script src="assets/console.js?v=20261119-login2"></script>
+<script src="assets/console.js?v=20261211-activity"></script>
 <script src="assets/materials-console.js?v=20261119-preview1"></script>
 <script src="assets/identity-console.js?v=20261119-audit1"></script>
 <script src="assets/console-mobile.js?v=20261119-preview1"></script>

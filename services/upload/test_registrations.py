@@ -51,6 +51,51 @@ class RegistrationTests(unittest.TestCase):
         exported=r.export(self.activity)
         from openpyxl import load_workbook
         w=load_workbook(io.BytesIO(exported));self.assertIn('学号（历史字段）',[c.value for c in w.active[1]]);w.close()
+
+    def test_attendance_is_scoped_and_exports_only_checked_rows(self):
+        from openpyxl import load_workbook
+        checked = r.submit(self.activity, self.payload('001'), 'ip')['id']
+        other = r.submit(self.activity, self.payload('002'), 'ip')['id']
+        self.assertIsNone(r.rows('lesson')[0]['checkedAt'])
+        with self.assertRaises(ValueError):
+            r.set_attendance('other-activity', checked, True)
+        with self.assertRaises(ValueError):
+            r.set_attendance('lesson', checked, 'true')
+        before, stamp = r.set_attendance('lesson', checked, True)
+        self.assertIsNone(before)
+        self.assertIsNotNone(stamp)
+        self.assertEqual(r.set_attendance('lesson', checked, True), (stamp, stamp))
+        records = {row['id']: row for row in r.rows('lesson')}
+        self.assertEqual(records[checked]['checkedAt'], stamp)
+        self.assertIsNone(records[other]['checkedAt'])
+
+        exported = load_workbook(io.BytesIO(r.export(self.activity, attendance_only=True)))
+        self.assertEqual(exported.active.title, '到课名单')
+        self.assertEqual(list(exported.active.values), [
+            ('姓名', '学号', '场次', '签到时间'), ('张同学', '001', 'A', stamp)
+        ])
+        exported.close()
+        self.assertEqual(r.set_attendance('lesson', checked, False), (stamp, None))
+        self.assertEqual(len(r.rows('lesson')), 2)
+
+    def test_attendance_requires_admin_secret(self):
+        class Handler:
+            headers = {}
+            def _json(self, code, result):
+                self.code = code
+
+        handler = Handler()
+        with patch.dict(os.environ, {'REGISTRATION_ADMIN_SECRET': 'private-test-secret'}):
+            self.assertTrue(r.route(handler, '/api/registration-admin/check-in'))
+        self.assertEqual(handler.code, 403)
+
+    def test_classroom_can_register_through_a_shared_proxy(self):
+        self.activity['registration']['capacity'] = 50
+        for number in range(50):
+            r.submit(self.activity, self.payload(str(number)), '127.0.0.1')
+        self.assertEqual(len(r.rows('lesson')), 50)
+        with self.assertRaisesRegex(ValueError, '报名人数已满'):
+            r.submit(self.activity, self.payload('51'), '127.0.0.1')
     def test_admin_secret_not_legacy_public_token(self):
         class Handler:
             headers={'X-Token':'public-old-token'}

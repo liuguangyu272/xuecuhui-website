@@ -161,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _json(self, code, obj):
         if 200 <= code < 300 and self.command == 'POST' and not self.path.startswith('/api/auth/') and identity.current_user(self):
-            actions = {'/api/data':'保存网站内容','/api/upload':'上传图片或附件','/api/upload-doc':'上传学习资料','/api/upload-issue':'上传刊物','/api/registration-admin/import':'导入活动报名名单'}
+            actions = {'/api/data':'保存网站内容','/api/upload':'上传图片或附件','/api/upload-doc':'上传学习资料','/api/upload-issue':'上传刊物','/api/registration-admin/import':'导入活动报名名单','/api/registration-admin/check-in':'修改活动签到'}
             if self.path.startswith('/api/materials') or self.path.split('?')[0] in actions or self.path.endswith('/import'):
                 try:
                     identity.audit(self, getattr(self, '_audit_action', actions.get(self.path, '修改材料内容')),
