@@ -8,9 +8,57 @@
       "sha256": "dc900737d73d51d85873a781f6976c5e944881c30e5099a6d3bfe5bfb017951f",
       "bytes": 20304459
     },
+    "resources/assets/posters/0af7d58222442136.png": {
+      "sha256": "501286d02b0ea19f83f3054544c33ffe54dd512573bd6873ad8511aab570b087",
+      "bytes": 1487524
+    },
+    "resources/assets/posters/2980c42f5d36a5bf.png": {
+      "sha256": "d2e3afbbdb637ab6bce9ca2457b14b9d2f96198299257e3b09a3276628650de4",
+      "bytes": 1041671
+    },
+    "resources/assets/posters/47f5ba6a785438b6.png": {
+      "sha256": "a7e06a95352722ac3a8d39f0575ae297c44fc57e728020d23bda6c07f9044a37",
+      "bytes": 1502602
+    },
+    "resources/assets/posters/56c23084bd563a13.png": {
+      "sha256": "c9c49668e22e1f5a83d558494431da35fbb5a97d3d40fcb1375e73835d40f231",
+      "bytes": 315177
+    },
+    "resources/assets/posters/718f8820ab138abe.png": {
+      "sha256": "392ef1001780fc85fd10a0ebc16c14a730d3bce8a624227f90886535c027af0a",
+      "bytes": 1350219
+    },
+    "resources/assets/posters/7db24ebb96f53b1a.png": {
+      "sha256": "844ad968d4f52a0af757cbf7aadf3dacc77530b10be7c82c2114e69e78263646",
+      "bytes": 544326
+    },
+    "resources/assets/posters/87eaf29de08e09e8.png": {
+      "sha256": "bb31f2dd2fb3fc1a7ccf8b23d9476dcde7ab3233f28fca7fafeda41873d24c9b",
+      "bytes": 1351579
+    },
+    "resources/assets/posters/8acaf19a190ec0b9.png": {
+      "sha256": "50cc8c0d13d85db77050a5371e2b4a209a879d07fc58ae180feea0b09d98a54b",
+      "bytes": 529571
+    },
+    "resources/assets/posters/8d846da637c256ef.png": {
+      "sha256": "283c9522416cfd7dab33a2d1498947c56c2f75680c0f97ac79e0456ee65bcb5f",
+      "bytes": 6501113
+    },
+    "resources/assets/posters/91d7385a2af6fde3.png": {
+      "sha256": "4adffd57476d10cf058a6d632286dddcb1746931ba6961ba309df677002d7b29",
+      "bytes": 1367533
+    },
+    "resources/assets/posters/af462070e1e88f19.png": {
+      "sha256": "04b0984db3485fea9e4c8b93ac2f8cf31d03376d678555f0cf5a3020872cc68f",
+      "bytes": 126653
+    },
+    "resources/assets/posters/f5f5f8838d807c47.png": {
+      "sha256": "4c14ad94eecfc489c7ac43ad43a87e3e0bc23bdaa9382d4a6c7d2c8746a3dca1",
+      "bytes": 1041941
+    },
     "resources/content.json": {
-      "sha256": "03c7db49ff35845ff9283fbe8fee840f9b2f8d354a603099ed26b25ad419fe5c",
-      "bytes": 23825
+      "sha256": "222c3293c5a94dcb047899aa454c9facc606afb585daf8385792907402969c4b",
+      "bytes": 29443
     },
     "resources/editor/content_data.js": {
       "sha256": "9f4715ab0496ebc75afff7542d2bc1dc18d0ff967c384c6b6212877045ff5f10",
