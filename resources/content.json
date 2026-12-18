@@ -113,6 +113,356 @@
    "poster": "",
    "videoUrl": "",
    "tags": []
+  },
+  {
+   "title": "仪器分析 · 光学分析与紫外–可见分光光度法",
+   "id": "e20261031203",
+   "date": "2026-10-31",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "一束光穿过溶液，能告诉我们什么？",
+   "tags": [
+    "往期课程",
+    "仪器分析"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　晁暄然\n\n从光学分析的基本原理入手，梳理紫外–可见分光光度法中入射光、透射光与吸光度的关系，理解如何利用吸光度研究溶液浓度。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "高等数学 · 数列极限与函数极限",
+   "id": "e20261101203",
+   "date": "2026-11-01",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "从数列到函数，梳理极限的存在条件与运算法则。",
+   "tags": [
+    "往期课程",
+    "高等数学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　贾仲钰\n\n课程围绕第二章“极限与连续”展开。先比较数列极限和函数极限，再结合习题辨析极限何时存在、何时可以拆分运算，以及两个重要极限的适用形式。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "基础化学 · 气体定律与稀溶液的依数性",
+   "id": "e20261107203",
+   "date": "2026-11-07",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "从气体的压强和体积，讲到溶液的蒸气压与沸点。",
+   "tags": [
+    "往期课程",
+    "基础化学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　李晶婕\n\n气体部分串联低压气体经验定律、理想气体状态方程、分压与分体积定律。溶液部分从浓度的表示方法出发，用拉乌尔定律理解稀溶液的依数性。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "高等数学 · 极限与连续专题习题课",
+   "id": "e20261108203",
+   "date": "2026-11-08",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "面对一道极限题，如何选择合适的运算法则？",
+   "tags": [
+    "往期课程",
+    "高等数学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　贾仲钰\n\n本期继续围绕数列与函数的极限，通过例题讨论极限存在的判断方法，练习识别两个重要极限及其变形，并拓展相关题型。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "基础化学 · 配位化合物与期中复习",
+   "id": "e20261114302",
+   "date": "2026-11-14",
+   "timePlace": "18:30–21:00 · 教学楼 E302",
+   "poster": "",
+   "excerpt": "从配合物的组成和命名入手，用两种理论解释其性质。",
+   "tags": [
+    "往期课程",
+    "基础化学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　张桐\n\n专题部分介绍配位化合物的定义、组成与命名，并比较价键理论和晶体场理论。期中复习部分串联原子结构与分子结构，配合典型习题梳理解题思路。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "仪器分析 · 色谱分析方法比较",
+   "id": "e20261115304",
+   "date": "2026-11-15",
+   "timePlace": "18:30–20:30 · 教学楼 E304",
+   "poster": "",
+   "excerpt": "经典液相色谱、气相色谱和高效液相色谱有何异同？",
+   "tags": [
+    "往期课程",
+    "仪器分析"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　张格\n\n从色谱分离的基本特点出发，依次梳理经典液相色谱法、气相色谱法与高效液相色谱法，比较不同方法的流动相和分离条件。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "高等数学 · 导数与微分",
+   "id": "e20261115303",
+   "date": "2026-11-15",
+   "timePlace": "18:30–20:30 · 教学楼 E303",
+   "poster": "",
+   "excerpt": "从导数定义出发，理解链式法则和参数方程求导。",
+   "tags": [
+    "往期课程",
+    "高等数学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　贾仲钰\n\n课程以“以直代曲”为线索，联系导数的几何意义与微分的局部近似。习题部分围绕复合函数和参数方程，讨论求导时如何确定变量之间的关系。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "大学物理 · 矢量运算与运动定律",
+   "id": "e20261128203",
+   "date": "2026-11-28",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "把高数中的矢量运算用到物理模型和作业题中。",
+   "tags": [
+    "往期课程",
+    "大学物理"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　吕天一\n\n从矢量的数学表示和运算方法入手，梳理运动定律涉及的物理量，再结合典型模型和作业题，分析如何把受力与运动联系起来。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "高等数学 · 中值定理与洛必达法则",
+   "id": "e20261129203",
+   "date": "2026-11-29",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "证明题如何构造辅助函数，求极限时又何时能用洛必达法则？",
+   "tags": [
+    "往期课程",
+    "高等数学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　冯子灵\n\n对照罗尔、拉格朗日和柯西中值定理的条件与结论，梳理证明题中构造辅助函数的思路。极限部分按不定式分类，辨析洛必达法则的适用条件与常见误区。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "title": "基础化学 · 反应热与化学反应的自发性",
+   "id": "e20261212203",
+   "date": "2026-12-12",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "poster": "",
+   "excerpt": "放热反应一定能自发进行吗？",
+   "tags": [
+    "往期课程",
+    "基础化学"
+   ],
+   "videoUrl": "",
+   "reward": "",
+   "content": "主讲人　宋子贤\n\n本期从热力学基本概念出发，梳理反应热的含义与计算方法，进一步讨论判断化学反应自发性时需要考虑的条件。",
+   "registration": {
+    "capacity": 0,
+    "enabled": false,
+    "deadline": "",
+    "fields": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": "姓名",
+      "required": true
+     },
+     {
+      "key": "student",
+      "type": "text",
+      "label": "学号",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
   }
  ],
  "departments": [
@@ -248,5 +598,5 @@
    "href": "#"
   }
  ],
- "updatedAt": "2026-11-18T13:21:43.586147"
+ "updatedAt": "2026-12-18T13:59:56.202992"
 }
