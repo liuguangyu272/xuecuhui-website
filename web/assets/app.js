@@ -235,7 +235,9 @@ const SEED = {
       status: 'soon',
       href: '#'
     }
-  ]
+  ],
+  exams: [],
+  examAliases: []
 };
 
 /* ---------- 存储层（服务器 JSON，公开读 / 凭密令写） ---------- */
@@ -317,6 +319,10 @@ const Store = {
 
   library() {
     return this.read().library;
+  },
+
+  exams() {
+    return this.read().exams || [];
   }
 };
 
@@ -781,6 +787,62 @@ function renderLibrary() {
     </a>`).join('');
 }
 
+/* ---------- 历年真题页 ---------- */
+
+const examFilter = { subject: '全部', term: '全部', year: '全部' };
+
+function renderExams() {
+  const grid = document.getElementById('examGrid');
+  if (!grid) return;
+
+  const storeExams = Store.exams();
+  const bank = storeExams.length ? storeExams : (window.EXAM_BANK || []);
+  const uniq = key => [...new Set(bank.map(x => x[key]).filter(Boolean))];
+
+  // 数据刷新后，若之前选中的筛选项已不存在，回到「全部」
+  for (const key of ['subject', 'term', 'year']) {
+    if (examFilter[key] !== '全部' && !uniq(key).includes(examFilter[key])) examFilter[key] = '全部';
+  }
+
+  function chips(box, values, key, allLabel) {
+    if (!box) return;
+    box.innerHTML = '';
+    ['全部', ...values].forEach(v => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (examFilter[key] === v ? ' is-on' : '');
+      b.textContent = v === '全部' ? allLabel : v;
+      b.addEventListener('click', () => { examFilter[key] = v; renderExams(); });
+      box.appendChild(b);
+    });
+  }
+
+  chips(document.getElementById('examSubjects'), uniq('subject'), 'subject', '全部科目');
+  chips(document.getElementById('examTerms'), uniq('term'), 'term', '全部');
+  chips(document.getElementById('examYears'), uniq('year'), 'year', '全部年份');
+
+  const list = bank.filter(x =>
+    (examFilter.subject === '全部' || x.subject === examFilter.subject) &&
+    (examFilter.term === '全部' || x.term === examFilter.term) &&
+    (examFilter.year === '全部' || x.year === examFilter.year)
+  );
+
+  const count = document.getElementById('examCount');
+  if (count) count.innerHTML = `共 <b>${list.length}</b> 套`;
+
+  grid.innerHTML = list.length
+    ? list.map(x => `
+      <article class="exam-card">
+        <h3 class="exam-card__title">${esc(x.title)}</h3>
+        <p class="exam-card__meta">${esc(x.subject)} · ${esc(x.term)} · ${esc(x.year)} 学年</p>
+        <div class="exam-card__actions">
+          <a class="btn" href="${esc(x.file)}" target="_blank" rel="noopener">在线预览</a>
+          <a class="exam-btn-ghost" href="${esc(x.file)}" download>下载</a>
+        </div>
+      </article>`).join('')
+    : '<p class="exam-empty">真题正在整理中，敬请期待。</p>';
+}
+
 /** 联系方式条目：优先用 items 数组，老数据（qq/email/wechat/person）自动转换 */
 function contactItems(con) {
   if (Array.isArray(con.items)) return con.items;
@@ -903,6 +965,7 @@ function renderPublicContent() {
   renderActivityList();
   renderActivityDetail();
   renderLibrary();
+  renderExams();
 }
 
 function initMobileNavigation() {

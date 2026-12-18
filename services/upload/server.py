@@ -53,7 +53,7 @@ MAX_DOC = 50 * 1024 * 1024
 MAX_JSON = 8 * 1024 * 1024
 MAX_FORM = 512 * 1024
 
-LIST_KEYS = ('announcements', 'activities', 'departments', 'tools')
+LIST_KEYS = ('announcements', 'activities', 'departments', 'tools', 'exams', 'examAliases')
 DICT_KEYS = ('site', 'library')
 CONTENT_LOCK = threading.RLock()
 

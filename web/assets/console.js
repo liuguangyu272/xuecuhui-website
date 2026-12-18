@@ -283,6 +283,75 @@ function renderCatChips() {
     `<span class="chip">${esc(x)} <b class="chip-x" data-drop-subject="${esc(x)}">×</b></span>`).join('');
 }
 
+/* ---------- 历年真题 ---------- */
+
+function renderExamTable() {
+  const tb = document.getElementById('examTable');
+  const cnt = document.getElementById('examCount');
+  if (!tb) return;
+  const exams = (DATA && DATA.exams) || [];
+  if (cnt) cnt.textContent = `（共 ${exams.length} 份）`;
+  if (!exams.length) {
+    tb.innerHTML = '<tr><td colspan="5" class="empty-cell">还没有真题。在上方上传 PDF。</td></tr>';
+    fillExamSubjectOptions();
+    return;
+  }
+  tb.innerHTML = exams.map(x => `
+    <tr>
+      <td><div class="cell-title">${esc(x.title || '未命名')}</div>
+          <div class="cell-link">${esc(x.file || '')}</div></td>
+      <td class="cell-dim">${esc(x.subject || '—')}</td>
+      <td class="cell-dim">${esc(x.term || '—')}</td>
+      <td class="cell-dim">${esc(x.year || '—')}</td>
+      <td class="table__actions">
+        <button class="btn btn--sm" data-exam-open="${esc(x.id)}">预览</button>
+        <button class="btn btn--sm" data-exam-edit="${esc(x.id)}">编辑</button>
+        <button class="btn btn--sm btn--danger" data-exam-del="${esc(x.id)}">删除</button>
+      </td>
+    </tr>`).join('');
+  fillExamSubjectOptions();
+}
+
+function editExam(id) {
+  const isNew = !id;
+  const item = isNew
+    ? { id: '', subject: '', term: '期末', year: '', title: '', file: '' }
+    : (DATA.exams || []).find(x => x.id === id);
+  if (!item) return;
+  buildModal({
+    title: isNew ? '新增真题' : '编辑真题',
+    sub: '文件地址由上传后自动填写，也可以直接粘贴地址。',
+    fields: [
+      { key: 'subject', label: '科目', value: item.subject, placeholder: '如：高等数学' },
+      { key: 'term', label: '期中 / 期末', type: 'select', options: ['期末', '期中'], value: item.term },
+      { key: 'year', label: '年份', value: item.year, placeholder: '如：2024-2025' },
+      { key: 'title', label: '标题', value: item.title, placeholder: '如：高等数学（上）期末试题及答案' },
+      { key: 'file', label: '文件地址', value: item.file, placeholder: 'assets/docs/xxx.pdf 或完整 URL' }
+    ],
+    onSave() {
+      const v = readModal();
+      if (!v.subject) { alert('科目不能为空'); return; }
+      if (!v.year) { alert('年份不能为空'); return; }
+      if (!v.title) { alert('标题不能为空'); return; }
+      if (!v.file) { alert('文件地址不能为空'); return; }
+      const payload = { subject: v.subject, term: v.term, year: v.year, title: v.title, file: v.file };
+      DATA.exams = DATA.exams || [];
+      const added = isNew ? Object.assign({ id: 'x' + Date.now() }, payload) : null;
+      const backup = isNew ? null : JSON.parse(JSON.stringify(item));
+      if (isNew) DATA.exams.push(added);
+      else Object.assign(item, payload);
+      save().then(ok => {
+        if (ok) { renderExamTable(); closeModal(); }
+        else {
+          if (isNew) DATA.exams = DATA.exams.filter(x => x !== added);
+          else Object.assign(item, backup);
+          alert('保存失败，请重试');
+        }
+      });
+    }
+  });
+}
+
 /** 联系方式编辑表：每行 = 名称 + 内容 */
 function renderContactTable(items) {
   const tb = document.getElementById('contactTable');
@@ -479,6 +548,7 @@ function refreshAll() {
   fillHomeForm();
   fillDocSelects();
   renderDocTable();
+  renderExamTable();
   fillSiteForm();
 }
 
@@ -650,6 +720,257 @@ function initDocUpload() {
     }
   };
   initReaderConsole();
+}
+
+/* ---------- 历年真题：上传与保存 ---------- */
+
+let pendingExam = null;
+
+/* 动态科目池：资料库学科 + 已上传真题出现过的科目 + 别名对应的科目（不使用固定科目表） */
+function examSubjectPool() {
+  const pool = new Set();
+  const lib = (DATA && DATA.library && DATA.library.subjects) || [];
+  lib.forEach(s => { if (s && s !== '其他') pool.add(String(s)); });
+  ((DATA && DATA.exams) || []).forEach(e => { if (e && e.subject) pool.add(String(e.subject)); });
+  ((DATA && DATA.examAliases) || []).forEach(a => { if (a && a.subject) pool.add(String(a.subject)); });
+  return [...pool];
+}
+
+function fillExamSubjectOptions() {
+  const list = document.getElementById('examSubjectList');
+  const box = document.getElementById('examSubjectPool');
+  const pool = examSubjectPool();
+  if (list) list.innerHTML = pool.map(s => `<option value="${esc(s)}"></option>`).join('');
+  if (box) box.textContent = pool.length ? pool.join('、') : '（暂无，上传时填写科目并保存后会自动加入）';
+  renderExamAliasTable();
+}
+
+function renderExamAliasTable() {
+  const tb = document.getElementById('examAliasTable');
+  if (!tb) return;
+  const list = (DATA && DATA.examAliases) || [];
+  if (!list.length) {
+    tb.innerHTML = '<tr><td colspan="3" class="empty-cell">还没有别名。可在上方添加，如「高数」→「高等数学」。</td></tr>';
+    return;
+  }
+  tb.innerHTML = list.map(a => `
+    <tr>
+      <td>${esc(a.alias)}</td>
+      <td>${esc(a.subject)}</td>
+      <td class="table__actions"><button class="btn btn--sm btn--danger" data-alias-del="${esc(a.alias)}">删除</button></td>
+    </tr>`).join('');
+}
+
+/* 常见科目别名（内置写死，不用手动添加）：别名 → 规范科目 */
+const BUILTIN_EXAM_ALIASES = {
+  '高等数学': '高等数学', '高数': '高等数学',
+  '药物化学': '药物化学', '药化': '药物化学',
+  '药物分析': '药物分析', '药分': '药物分析',
+  '药剂学': '药剂学', '药剂': '药剂学',
+  '药理学': '药理学', '药理': '药理学',
+  '生药学': '生药学', '生药': '生药学',
+  '药事管理': '药事管理', '药事': '药事管理',
+  '有机化学': '有机化学', '有机': '有机化学',
+  '分析化学': '分析化学', '分化': '分析化学',
+  '物理化学': '物理化学', '物化': '物理化学',
+  '生物化学': '生物化学', '生化': '生物化学',
+  '大学英语': '大学英语', '大英': '大学英语',
+  '大学物理': '大学物理', '大物': '大学物理',
+  '基础化学': '基础化学', '基化': '基础化学'
+};
+
+/* 按文件名自动解析：科目 / 期中期末 / 年份 / 标题
+   科目匹配来源：动态科目池 + 内置常见别名 + 内容台添加的动态别名 */
+function parseExamFilename(filename, subjects, aliases) {
+  const base = String(filename || '').replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').trim();
+  let subject = '';
+  const pairs = [];
+  (subjects || []).forEach(s => { if (s) pairs.push([String(s), String(s)]); });
+  Object.entries(BUILTIN_EXAM_ALIASES).forEach(([k, v]) => pairs.push([k, v]));
+  (aliases || []).forEach(a => { if (a && a.alias && a.subject) pairs.push([String(a.alias), String(a.subject)]); });
+  pairs.sort((a, b) => b[0].length - a[0].length);
+  for (const [word, subj] of pairs) {
+    if (word && base.includes(word)) { subject = subj; break; }
+  }
+  let term = '';
+  if (base.includes('期中')) term = '期中';
+  else if (base.includes('期末')) term = '期末';
+
+  let year = '';
+  const range = base.match(/(20\d{2})\s*[-–—~至]\s*(\d{2,4})/);
+  if (range) {
+    const y1 = range[1];
+    let y2 = range[2];
+    if (y2.length === 2) y2 = String(Number(y1) + 1);
+    year = y1 + '-' + y2;
+  } else {
+    const two = base.match(/(?:^|[^\d])(\d{2})\s*[-–—~至]\s*(\d{2})(?:[^\d]|$)/);
+    if (two) {
+      const y1 = Number(two[1]), y2 = Number(two[2]);
+      year = (y1 < 90 ? 2000 + y1 : 1900 + y1) + '-' + (y2 < 90 ? 2000 + y2 : 1900 + y2);
+    } else {
+      const one = base.match(/(20\d{2})\s*(?:学年|年)?/);
+      if (one) year = one[1];
+    }
+  }
+  return { subject, term, year, title: base };
+}
+
+function initExamUpload() {
+  const fileInput = document.getElementById('examFile');
+  const btnPick = document.getElementById('btnPickExam');
+  const btnUp = document.getElementById('btnExamUpload');
+  const btnSave = document.getElementById('btnExamSave');
+  const pickEl = document.getElementById('examPickName');
+  const stateEl = document.getElementById('examUploadState');
+  if (!fileInput || !btnPick) return;
+
+  btnPick.onclick = () => fileInput.click();
+
+  fileInput.onchange = () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    pickEl.textContent = f.name + '　' + fmtSize(f.size);
+    btnUp.disabled = false;
+    btnSave.disabled = true;
+    stateEl.textContent = '';
+    pendingExam = null;
+  };
+
+  btnUp.onclick = async () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    btnUp.disabled = true; btnUp.textContent = '上传中…';
+    stateEl.style.color = 'var(--ink-3)'; stateEl.textContent = '';
+    try {
+      const r = await uploadDoc(f);
+      pendingExam = r;
+      const origName = String(r.original || f.name);
+      const parsed = parseExamFilename(origName, examSubjectPool(), DATA.examAliases || []);
+      document.getElementById('examTitle').value = parsed.title || origName.replace(/\.[^.]+$/, '');
+      const auto = document.getElementById('examAutoClassify');
+      if (auto && auto.checked) {
+        document.getElementById('examSubject').value = parsed.subject;
+        document.getElementById('examTerm').value = parsed.term || '期末';
+        document.getElementById('examYear').value = parsed.year;
+        const missing = [];
+        if (!parsed.subject) missing.push('科目（请手动填写）');
+        if (!parsed.term) missing.push('期中/期末（已默认期末）');
+        if (!parsed.year) missing.push('年份（请手动填写）');
+        if (missing.length) {
+          stateEl.style.color = 'var(--clay)';
+          stateEl.textContent = '已上传，但文件名未识别出：' + missing.join('、');
+        } else {
+          stateEl.style.color = 'var(--green)';
+          stateEl.textContent = '已上传并按文件名自动归类，请核对后点「保存到真题库」';
+        }
+      } else {
+        stateEl.style.color = 'var(--green)';
+        stateEl.textContent = '已上传，请手动填写科目 / 期中期末 / 年份后点「保存到真题库」';
+      }
+      btnSave.disabled = false;
+    } catch (e) {
+      stateEl.style.color = 'var(--clay)'; stateEl.textContent = e.message;
+    }
+    btnUp.disabled = false; btnUp.textContent = '上传';
+  };
+
+  btnSave.onclick = async () => {
+    if (!pendingExam) return;
+    const subject = document.getElementById('examSubject').value.trim();
+    const term = document.getElementById('examTerm').value;
+    const year = document.getElementById('examYear').value.trim();
+    const title = document.getElementById('examTitle').value.trim();
+    if (!subject) { alert('科目不能为空'); return; }
+    if (!year) { alert('年份不能为空'); return; }
+    if (!title) { alert('标题不能为空'); return; }
+    const record = {
+      id: 'x' + Date.now(),
+      subject, term, year, title,
+      file: pendingExam.url,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    DATA.exams = DATA.exams || [];
+    DATA.exams.push(record);
+    btnSave.disabled = true;
+    const saved = await save();
+    if (!saved) {
+      DATA.exams = DATA.exams.filter(x => x !== record);
+      stateEl.textContent = '保存未完成，请重试；已上传的文件仍保留。';
+      btnSave.disabled = false;
+      return;
+    }
+    renderExamTable();
+    pendingExam = null;
+    fileInput.value = '';
+    pickEl.textContent = '未选择文件';
+    stateEl.textContent = '已保存到真题库';
+    document.getElementById('examSubject').value = '';
+    document.getElementById('examYear').value = '';
+    document.getElementById('examTitle').value = '';
+    btnSave.disabled = true;
+  };
+
+  document.getElementById('examTable').onclick = async e => {
+    const oid = e.target.dataset.examOpen;
+    const eid = e.target.dataset.examEdit;
+    const did = e.target.dataset.examDel;
+    const exams = DATA.exams || [];
+    if (oid) {
+      const x = exams.find(i => i.id === oid);
+      if (x && x.file) window.open(x.file, '_blank', 'noopener');
+    }
+    if (eid) editExam(eid);
+    if (did) {
+      const x = exams.find(i => i.id === did);
+      if (x && confirm('从真题库删除「' + (x.title || '') + '」？\n（服务器上的 PDF 文件不会被删除）')) {
+        const prev = exams.slice();
+        DATA.exams = exams.filter(i => i.id !== did);
+        renderExamTable();
+        const ok = await save();
+        if (!ok) {
+          DATA.exams = prev;
+          renderExamTable();
+          alert('删除失败，请重试');
+        }
+      }
+    }
+  };
+
+  /* 动态科目别名：添加 / 删除 */
+  const aliasInput = document.getElementById('examAliasInput');
+  const aliasSubject = document.getElementById('examAliasSubject');
+  const btnAliasAdd = document.getElementById('btnAddExamAlias');
+  if (btnAliasAdd) {
+    btnAliasAdd.addEventListener('click', async () => {
+      const alias = (aliasInput.value || '').trim();
+      const subject = (aliasSubject.value || '').trim();
+      if (!alias || !subject) { alert('请填写别名和对应科目'); return; }
+      if (alias === subject) { alert('别名不能和科目名相同'); return; }
+      DATA.examAliases = DATA.examAliases || [];
+      if (DATA.examAliases.some(a => a.alias === alias)) { alert('这个别名已存在'); return; }
+      DATA.examAliases.push({ alias, subject });
+      aliasInput.value = '';
+      const ok = await save();
+      if (!ok) { DATA.examAliases.pop(); alert('保存失败，请重试'); return; }
+      fillExamSubjectOptions();
+    });
+  }
+  const aliasTable = document.getElementById('examAliasTable');
+  if (aliasTable) {
+    aliasTable.addEventListener('click', async e => {
+      const alias = e.target.dataset.aliasDel;
+      if (!alias) return;
+      const list = DATA.examAliases || [];
+      const idx = list.findIndex(a => a.alias === alias);
+      if (idx < 0) return;
+      if (!confirm('删除别名「' + alias + '」？')) return;
+      const removed = list.splice(idx, 1);
+      fillExamSubjectOptions();
+      const ok = await save();
+      if (!ok) { list.splice(idx, 0, ...removed); alert('删除失败，请重试'); fillExamSubjectOptions(); }
+    });
+  }
 }
 
 /* ---------- 公告 ---------- */
@@ -1172,6 +1493,7 @@ async function initConsole() {
 
   initDocUpload();
   initIssueUpload();
+  initExamUpload();
   bindContactTable();
   document.getElementById('btnSaveJoin').addEventListener('click', saveJoinForm);
   document.getElementById('btnSaveHome').addEventListener('click', saveHomeForm);

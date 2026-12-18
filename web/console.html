@@ -99,6 +99,7 @@
       <button class="tab" data-tab="dept">部门</button>
       <button class="tab" data-tab="site">站点信息</button>
       <button class="tab" data-tab="lib">资料分类</button>
+      <button class="tab" data-tab="exam">真题</button>
       <button class="tab" data-tab="tool">小帮手模块</button>
       <span class="workspace-nav-label">材料协作</span>
       <button class="tab" data-tab="materials">任务与审核</button>
@@ -391,6 +392,89 @@
           </div>
         </div>
       </div>
+      </div>
+    </section>
+
+    <!-- 真题 -->
+    <section class="panel" id="panel-exam">
+      <div class="site-block" style="padding-top:6px">
+        <h3 class="site-block__title">上传真题</h3>
+        <p class="site-block__sub">上传 PDF，填科目、期中/期末、年份和标题，保存后出现在「历年真题」页。单文件不超过 50MB。可勾选「上传后按文件名自动归类」自动填好；也可以取消勾选后手动填写。</p>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+          <input type="file" id="examFile" accept=".pdf" style="display:none">
+          <button class="btn btn--sm" id="btnPickExam" type="button">选择 PDF</button>
+          <span id="examPickName" style="font-size:12.5px;color:var(--ink-3)">未选择文件</span>
+          <button class="btn btn--primary btn--sm" id="btnExamUpload" type="button" disabled>上传</button>
+          <span id="examUploadState" style="font-size:12.5px;color:var(--ink-3)"></span>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--ink-2)">
+          <input type="checkbox" id="examAutoClassify" checked style="width:15px;height:15px;accent-color:#14564a">
+          上传后按文件名自动归类（如「2024-2025学年药物分析期末试卷.pdf」→ 科目 / 期中期末 / 年份 / 标题）
+        </label>
+
+        <div style="border-left:3px solid #c9a227;background:#fffaf0;padding:10px 14px;font-size:12.5px;line-height:1.9;color:var(--ink-2);border-radius:6px;margin-bottom:16px">
+          <b>自动归类说明：</b>科目识别不使用固定列表，会从「资料库学科」和「已上传真题里出现过的科目」中匹配文件名。<br>
+          <b>文件名里没有这些科目名时，科目会留空，需要上传者手动填写；手动填写并保存后，该科目以后就会被自动识别。</b><br>
+          当前可识别科目：<span id="examSubjectPool">加载中…</span><br>
+          也可以在下方「科目别名（动态）」里给科目添加短写（如「高数」→「高等数学」），文件名出现短写也能识别。常见短写（高数、药化、药分、药剂、药理、生药、药事、有机、分化、物化、生化、大英、大物、基化）已内置，不用手动添加。<br>
+          期中/期末：文件名里含「期中」或「期末」才能识别，否则默认「期末」。<br>
+          年份：支持 2024-2025、2024-25、10-11（→2010-2011）、2024年 等写法；认不出会留空，需手动填写。
+        </div>
+
+        <div class="site-grid">
+          <div class="field"><label>科目</label><input class="input" id="examSubject" list="examSubjectList" placeholder="如：高等数学"></div>
+          <div class="field"><label>期中 / 期末</label><select class="input" id="examTerm"><option>期末</option><option>期中</option></select></div>
+          <div class="field"><label>年份</label><input class="input" id="examYear" list="examYearList" placeholder="如：2024-2025"></div>
+          <div class="field" style="grid-column:1/-1"><label>标题</label><input class="input" id="examTitle" placeholder="如：高等数学（上）2024-2025 学年期末试题及答案"></div>
+        </div>
+        <datalist id="examSubjectList"></datalist>
+        <datalist id="examYearList">
+          <option value="2025-2026"></option>
+          <option value="2024-2025"></option>
+          <option value="2023-2024"></option>
+          <option value="2022-2023"></option>
+          <option value="2021-2022"></option>
+          <option value="2020-2021"></option>
+        </datalist>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:16px">
+          <button class="btn btn--primary" id="btnExamSave" type="button" disabled>保存到真题库</button>
+        </div>
+      </div>
+
+      <div class="site-block">
+        <h3 class="site-block__title">科目别名（动态）</h3>
+        <p class="site-block__sub">给科目加常用短写（如「高数」→「高等数学」），上传时文件名里出现短写也能自动归类。可随时增删，保存后生效。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <input class="input" id="examAliasInput" placeholder="别名，如：高数" style="max-width:180px">
+          <span>→</span>
+          <input class="input" id="examAliasSubject" list="examSubjectList" placeholder="科目，如：高等数学" style="max-width:200px">
+          <button class="btn btn--sm btn--primary" id="btnAddExamAlias" type="button">添加别名</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr><th>别名</th><th>对应科目</th><th style="width:80px"></th></tr>
+          </thead>
+          <tbody id="examAliasTable"></tbody>
+        </table>
+      </div>
+
+      <div class="site-block">
+        <h3 class="site-block__title">已上传真题 <span id="examCount" style="font-size:13px;color:var(--ink-3);font-weight:400"></span></h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th style="width:110px">科目</th>
+              <th style="width:70px">期中/期末</th>
+              <th style="width:110px">年份</th>
+              <th style="width:120px"></th>
+            </tr>
+          </thead>
+          <tbody id="examTable"></tbody>
+        </table>
       </div>
     </section>
 
