@@ -157,7 +157,7 @@ const SEED = {
       id: 'd2',
       name: '材料部',
       duty: '资料整理 · 讲义编纂',
-      desc: '整理课程笔记、历年真题与复习提纲，编小课堂讲义。资料库里绝大部分内容出自这里，是学促会最实在的产出。',
+      desc: '整理课程笔记、考后回忆与复习提纲，编小课堂讲义。资料库里绝大部分内容出自这里，是学促会最实在的产出。',
       contact: ''
     },
     {
@@ -542,7 +542,7 @@ function renderDepartments() {
       <div class="dept__no">${String(i + 1).padStart(2, '0')}</div>
       <h3 class="dept__name">${esc(d.name)}</h3>
       <div class="dept__duty">${esc(d.duty)}</div>
-      <p class="dept__desc">${esc(d.desc)}</p>
+      <p class="dept__desc">${esc(d.name === '材料部' ? String(d.desc || '').replace('课程笔记、历年真题与复习提纲', '课程笔记、考后回忆与复习提纲') : d.desc)}</p>
       ${d.contact ? `<div class="dept__contact">${esc(d.contact)}</div>` : ''}
     </div>`).join('');
 }
@@ -769,7 +769,7 @@ function renderLibrary() {
         <p class="empty__title">资料正在整理中</p>
         <p class="empty__desc">
           首批资料将于近期上传，目前按「${esc(libGrade)} / ${esc(libSubject)}」筛选。<br>
-          如果你有愿意共享的笔记或真题，欢迎联系学促会。
+          如果你有愿意共享的笔记或考后回忆，欢迎联系学促会。
         </p>
       </div>`;
     return;
@@ -787,7 +787,7 @@ function renderLibrary() {
     </a>`).join('');
 }
 
-/* ---------- 历年真题页 ---------- */
+/* ---------- 真题回忆录页 ---------- */
 
 const examFilter = { subject: '全部', term: '全部', year: '全部' };
 
@@ -827,7 +827,7 @@ function renderExams() {
   );
 
   const count = document.getElementById('examCount');
-  if (count) count.innerHTML = `共 <b>${list.length}</b> 套`;
+  if (count) count.innerHTML = `共 <b>${list.length}</b> 篇`;
 
   grid.innerHTML = list.length
     ? list.map(x => `
@@ -839,7 +839,7 @@ function renderExams() {
           <a class="exam-btn-ghost" href="${esc(x.file)}" download>下载</a>
         </div>
       </article>`).join('')
-    : '<p class="exam-empty">真题正在整理中，敬请期待。</p>';
+    : '<p class="exam-empty">暂无符合条件的回忆录。</p>';
 }
 
 /** 联系方式条目：优先用 items 数组，老数据（qq/email/wechat/person）自动转换 */

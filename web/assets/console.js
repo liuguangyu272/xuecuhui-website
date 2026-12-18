@@ -283,7 +283,7 @@ function renderCatChips() {
     `<span class="chip">${esc(x)} <b class="chip-x" data-drop-subject="${esc(x)}">×</b></span>`).join('');
 }
 
-/* ---------- 历年真题 ---------- */
+/* ---------- 真题回忆录 ---------- */
 
 function renderExamTable() {
   const tb = document.getElementById('examTable');
@@ -292,7 +292,7 @@ function renderExamTable() {
   const exams = (DATA && DATA.exams) || [];
   if (cnt) cnt.textContent = `（共 ${exams.length} 份）`;
   if (!exams.length) {
-    tb.innerHTML = '<tr><td colspan="5" class="empty-cell">还没有真题。在上方上传 PDF。</td></tr>';
+    tb.innerHTML = '<tr><td colspan="5" class="empty-cell">还没有回忆录。在上方上传 PDF。</td></tr>';
     fillExamSubjectOptions();
     return;
   }
@@ -319,7 +319,7 @@ function editExam(id) {
     : (DATA.exams || []).find(x => x.id === id);
   if (!item) return;
   buildModal({
-    title: isNew ? '新增真题' : '编辑真题',
+    title: isNew ? '新增回忆录' : '编辑回忆录',
     sub: '文件地址由上传后自动填写，也可以直接粘贴地址。',
     fields: [
       { key: 'subject', label: '科目', value: item.subject, placeholder: '如：高等数学' },
@@ -722,11 +722,11 @@ function initDocUpload() {
   initReaderConsole();
 }
 
-/* ---------- 历年真题：上传与保存 ---------- */
+/* ---------- 真题回忆录：上传与保存 ---------- */
 
 let pendingExam = null;
 
-/* 动态科目池：资料库学科 + 已上传真题出现过的科目 + 别名对应的科目（不使用固定科目表） */
+/* 动态科目池：资料库学科 + 已上传回忆录出现过的科目 + 别名对应的科目（不使用固定科目表） */
 function examSubjectPool() {
   const pool = new Set();
   const lib = (DATA && DATA.library && DATA.library.subjects) || [];
@@ -840,6 +840,7 @@ function initExamUpload() {
   btnUp.onclick = async () => {
     const f = fileInput.files && fileInput.files[0];
     if (!f) return;
+    if (!confirm('确认这份考后回忆可以公开分享，且不含原卷、保密内容或个人信息？上传后文件可通过链接访问。')) return;
     btnPick.disabled = fileInput.disabled = btnSave.disabled = true;
     pendingExam = null;
     btnUp.disabled = true; btnUp.textContent = '上传中…';
@@ -864,11 +865,11 @@ function initExamUpload() {
           stateEl.textContent = '已上传，但文件名未识别出：' + missing.join('、');
         } else {
           stateEl.style.color = 'var(--green)';
-          stateEl.textContent = '已上传并按文件名自动归类，请核对后点「保存到真题库」';
+          stateEl.textContent = '已上传并按文件名自动归类，请核对后点「保存到回忆录列表」';
         }
       } else {
         stateEl.style.color = 'var(--green)';
-        stateEl.textContent = '已上传，请手动填写科目 / 期中期末 / 年份后点「保存到真题库」';
+        stateEl.textContent = '已上传，请手动填写科目 / 期中期末 / 年份后点「保存到回忆录列表」';
       }
       btnSave.disabled = false;
     } catch (e) {
@@ -909,7 +910,7 @@ function initExamUpload() {
     pendingExam = null;
     fileInput.value = '';
     pickEl.textContent = '未选择文件';
-    stateEl.textContent = '已保存到真题库';
+    stateEl.textContent = '已保存到回忆录列表';
     document.getElementById('examSubject').value = '';
     document.getElementById('examYear').value = '';
     document.getElementById('examTitle').value = '';
@@ -928,7 +929,7 @@ function initExamUpload() {
     if (eid) editExam(eid);
     if (did) {
       const x = exams.find(i => i.id === did);
-      if (x && confirm('从真题库删除「' + (x.title || '') + '」？\n（服务器上的 PDF 文件不会被删除）')) {
+      if (x && confirm('从回忆录列表删除「' + (x.title || '') + '」？\n（服务器上的 PDF 文件不会被删除）')) {
         const prev = exams.slice();
         DATA.exams = exams.filter(i => i.id !== did);
         renderExamTable();
