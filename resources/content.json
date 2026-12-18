@@ -463,6 +463,216 @@
     ],
     "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
    }
+  },
+  {
+   "tags": [
+    "往期课程",
+    "有机化学"
+   ],
+   "title": "有机化学 · 羧酸衍生物的结构与反应",
+   "date": "2026-10-24",
+   "poster": "",
+   "content": "主讲人　乔凯璇\n\n课程以羧酸衍生物的结构为起点，梳理命名规则、物理性质和化学性质，并结合反应机理辨析不同衍生物之间的转化关系，延伸到碳酸衍生物。",
+   "excerpt": "从结构与命名出发，比较不同羧酸衍生物的性质。",
+   "reward": "",
+   "id": "e20261024203",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "videoUrl": "",
+   "registration": {
+    "capacity": 0,
+    "fields": [
+     {
+      "required": true,
+      "label": "姓名",
+      "type": "text",
+      "key": "name"
+     },
+     {
+      "required": true,
+      "label": "学号",
+      "type": "text",
+      "key": "student"
+     }
+    ],
+    "deadline": "",
+    "enabled": false,
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "tags": [
+    "往期课程",
+    "仪器分析"
+   ],
+   "title": "仪器分析 · 直接电位法与电位滴定法",
+   "date": "2026-10-25",
+   "poster": "",
+   "content": "主讲人　晁暄然\n\n这节课面向具备高中化学基础的同学，从电化学基础切入，比较直接电位法与电位滴定法，梳理两种方法各自需要观察的量和判断依据。",
+   "excerpt": "同样测量电位，如何分别确定浓度和滴定终点？",
+   "reward": "",
+   "id": "e20261025203",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "videoUrl": "",
+   "registration": {
+    "capacity": 0,
+    "fields": [
+     {
+      "required": true,
+      "label": "姓名",
+      "type": "text",
+      "key": "name"
+     },
+     {
+      "required": true,
+      "label": "学号",
+      "type": "text",
+      "key": "student"
+     }
+    ],
+    "deadline": "",
+    "enabled": false,
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "tags": [
+    "往期课程",
+    "基础化学"
+   ],
+   "title": "基础化学 · 原子结构、分子结构与配合物",
+   "date": "2026-11-21",
+   "poster": "",
+   "content": "主讲人　张桐\n\n课程以结构与性质的联系为线索，梳理三个章节的关键概念，再通过期中习题区分相近概念，练习从题目条件判断需要用到的知识。",
+   "excerpt": "期中复习串联原子结构、分子结构和配合物三个主题。",
+   "reward": "",
+   "id": "e20261121203",
+   "timePlace": "18:30 · 教学楼 E203",
+   "videoUrl": "",
+   "registration": {
+    "capacity": 0,
+    "fields": [
+     {
+      "required": true,
+      "label": "姓名",
+      "type": "text",
+      "key": "name"
+     },
+     {
+      "required": true,
+      "label": "学号",
+      "type": "text",
+      "key": "student"
+     }
+    ],
+    "deadline": "",
+    "enabled": false,
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "tags": [
+    "往期课程",
+    "高等数学"
+   ],
+   "title": "高等数学 · 极限、连续与导数期中复习",
+   "date": "2026-11-22",
+   "poster": "",
+   "content": "主讲人　别小北\n\n本次期中复习按知识点回顾前半学期的内容，重点梳理函数在一点处的极限、连续性与可导性之间的关系，结合常见题型分析易错步骤。",
+   "excerpt": "围绕极限、连续与导数，辨析容易混淆的条件和结论。",
+   "reward": "",
+   "id": "e20261122203",
+   "timePlace": "19:00 · 教学楼 E203",
+   "videoUrl": "",
+   "registration": {
+    "capacity": 0,
+    "fields": [
+     {
+      "required": true,
+      "label": "姓名",
+      "type": "text",
+      "key": "name"
+     },
+     {
+      "required": true,
+      "label": "学号",
+      "type": "text",
+      "key": "student"
+     }
+    ],
+    "deadline": "",
+    "enabled": false,
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "tags": [
+    "往期课程",
+    "大学物理"
+   ],
+   "title": "大学物理 · 运动定律与典型模型",
+   "date": "2026-12-05",
+   "poster": "",
+   "content": "主讲人　吕天一\n\n本场围绕运动定律展开，先回顾矢量的运算方法，再结合典型模型和作业习题，梳理怎样选取研究对象、分析受力并列出运动方程。",
+   "excerpt": "从矢量运算出发，分析运动定律在作业题中的应用。",
+   "reward": "",
+   "id": "e20261205203",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "videoUrl": "",
+   "registration": {
+    "capacity": 0,
+    "fields": [
+     {
+      "required": true,
+      "label": "姓名",
+      "type": "text",
+      "key": "name"
+     },
+     {
+      "required": true,
+      "label": "学号",
+      "type": "text",
+      "key": "student"
+     }
+    ],
+    "deadline": "",
+    "enabled": false,
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
+  },
+  {
+   "tags": [
+    "往期课程",
+    "高等数学"
+   ],
+   "title": "高等数学 · 辅助函数构造与不定式求极限",
+   "date": "2026-12-06",
+   "poster": "",
+   "content": "主讲人　冯子灵\n\n证明题部分比较罗尔、拉格朗日和柯西中值定理，讨论如何根据待证结论构造辅助函数。计算题部分梳理不定式类型，以及使用洛必达法则前需要检查的条件。",
+   "excerpt": "从证明题和求极限两类问题入手，练习判断定理的适用条件。",
+   "reward": "",
+   "id": "e20261206203",
+   "timePlace": "18:30–20:30 · 教学楼 E203",
+   "videoUrl": "",
+   "registration": {
+    "capacity": 0,
+    "fields": [
+     {
+      "required": true,
+      "label": "姓名",
+      "type": "text",
+      "key": "name"
+     },
+     {
+      "required": true,
+      "label": "学号",
+      "type": "text",
+      "key": "student"
+     }
+    ],
+    "deadline": "",
+    "enabled": false,
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
   }
  ],
  "departments": [
@@ -598,5 +808,5 @@
    "href": "#"
   }
  ],
- "updatedAt": "2026-12-18T13:59:56.202992"
+ "updatedAt": "2026-12-18T14:02:35.110014"
 }
