@@ -15,7 +15,7 @@ let chromium;try{({chromium}=require('playwright'));}catch{({chromium}=require(p
   assert.equal(await page.locator('#consoleMobileNav').evaluate(el=>getComputedStyle(el).position),'fixed');
   await page.locator('[data-mobile-group="workflow"]').click();await page.locator('#panel-materials').waitFor();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile horizontal page overflow');
-  await page.locator('[data-mobile-group="library"]').click();await page.locator('[data-mobile-tab="requirements"]').click();await page.locator('#panel-requirements').waitFor();
+  await page.locator('[data-mobile-group="library"]').click();await page.locator('[data-mobile-tab="exam"]').click();await page.locator('#panel-exam').waitFor();await page.locator('[data-mobile-tab="requirements"]').click();await page.locator('#panel-requirements').waitFor();
   await page.locator('[data-mobile-group="settings"]').click();await page.locator('[data-mobile-tab="members"]').click();await page.locator('#identityMembers tr').first().waitFor();
   assert.equal(await page.locator('#identityMembers td').first().evaluate(el=>getComputedStyle(el).display),'table-cell');
   if(process.env.MATERIALS_QA_DIR)await page.screenshot({path:path.join(process.env.MATERIALS_QA_DIR,'console-mobile.png'),fullPage:true});

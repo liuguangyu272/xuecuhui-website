@@ -3,7 +3,7 @@
   'use strict';
   const groups = [
     {id:'content', label:'内容', tabs:[['ann','公告'],['act','活动']], icon:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/>'},
-    {id:'library', label:'资料', tabs:[['lib','学习资料'],['archives','正式归档'],['requirements','要求与模板']], icon:'<path d="M3 5h7l2 3h9v12H3zM3 8h9"/>'},
+    {id:'library', label:'资料', tabs:[['lib','学习资料'],['exam','真题'],['archives','正式归档'],['requirements','要求与模板']], icon:'<path d="M3 5h7l2 3h9v12H3zM3 8h9"/>'},
     {id:'workflow', label:'协作', tabs:[['materials','任务与审核']], icon:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8 11l2 2 5-5M8 17h8"/>'},
     {id:'settings', label:'管理', tabs:[['dept','部门'],['site','站点设置'],['tool','小帮手'],['members','成员名单'],['audit','修改记录']], icon:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>'}
   ];
