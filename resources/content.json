@@ -637,6 +637,38 @@
     "enabled": false,
     "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
    }
+  },
+  {
+   "id": "e1797604506395",
+   "title": "期末复习资料发放",
+   "date": "2026-12-18",
+   "timePlace": "12月23日16:00起 E205",
+   "reward": "成功领取可得院级操行一份",
+   "poster": "assets/posters/0e0ac21334f21d62.png",
+   "excerpt": "领取期末复习资料，助你期末复习一帆风顺",
+   "content": "亲爱的小药丸们！别人复习到头秃，你还在找复习资料？ 期末复习像开盲盒？别慌！学促会已替你打通任督二脉！\n\n请注意查收这份\"期末通关秘籍\"\n\n【时间】：12月23日（周三）16:00起\n\n【地点】：E205\n\n【包含资料】：\n\n《人体解剖生理学》—70份\n\n《微生物学》—50份\n\n《线性代数》—50份\n\n《仪器分析》—60份\n\n《基础化学》—60份\n\n《大学物理》—60份\n\n《高等数学》—60份\n\n转发说说，可到现场领取（如果没有在线下领取到纸质资料，也可以在资料三群领取电子版资料）",
+   "videoUrl": "",
+   "tags": [],
+   "registration": {
+    "enabled": false,
+    "deadline": "",
+    "capacity": 0,
+    "fields": [
+     {
+      "key": "name",
+      "label": "姓名",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "student",
+      "label": "学号",
+      "type": "text",
+      "required": true
+     }
+    ],
+    "version": "abf24d8b8d6f8be3c600cfab4f6ce870dd409ead0b67dc5fe806ec79df31f120"
+   }
   }
  ],
  "departments": [
@@ -772,5 +804,7 @@
    "href": "#"
   }
  ],
- "updatedAt": "2026-12-18T14:18:03.744177"
+ "updatedAt": "2026-12-18T22:35:06.540470",
+ "exams": [],
+ "examAliases": []
 }

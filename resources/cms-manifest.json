@@ -8,6 +8,10 @@
       "sha256": "dc900737d73d51d85873a781f6976c5e944881c30e5099a6d3bfe5bfb017951f",
       "bytes": 20304459
     },
+    "resources/assets/posters/0e0ac21334f21d62.png": {
+      "sha256": "733191cf4f15cb4190d1055b942c2b0bc6799206540d5d5c3644f4c2074909ab",
+      "bytes": 9280727
+    },
     "resources/assets/posters/264236a2c38245ec.png": {
       "sha256": "b5522f063a07883a47f4cd0e2a1ac26fc75c51ca4cb0274dba7d524f827ee9cc",
       "bytes": 674628
@@ -73,8 +77,8 @@
       "bytes": 1041941
     },
     "resources/content.json": {
-      "sha256": "67fcf83352005f5649d3f3e38ff6f1cd16a6928a011c31a98e44d76bd4701501",
-      "bytes": 31280
+      "sha256": "83b591ed73228830c3554b9795fcdd2891f2540d00b9aad6e418b00cdad3430a",
+      "bytes": 32743
     },
     "resources/editor/content_data.js": {
       "sha256": "9f4715ab0496ebc75afff7542d2bc1dc18d0ff967c384c6b6212877045ff5f10",
