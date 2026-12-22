@@ -28,6 +28,10 @@
       "sha256": "c7966318553595820f11eb895d4095f8cd5f73aa498799ff68a7f71998d93913",
       "bytes": 169871
     },
+    "resources/assets/docs/da45f2cdff3b5890.pdf": {
+      "sha256": "233a1c6d2b37282ed74a6c1ff2409fa21b68150c856027408220518690e0f42b",
+      "bytes": 229338
+    },
     "resources/assets/issue/issue-b3584a99f8d01f94.pdf": {
       "sha256": "dc900737d73d51d85873a781f6976c5e944881c30e5099a6d3bfe5bfb017951f",
       "bytes": 20304459
@@ -101,8 +105,8 @@
       "bytes": 1041941
     },
     "resources/content.json": {
-      "sha256": "5916c1523e3f1c8f6104a49855b401e041e5fea42dfaf220c2917c0fad35378a",
-      "bytes": 34295
+      "sha256": "ececac25a33ce475c4ee9572b31519d784a61f712f51511ffccefb65eddf2b9b",
+      "bytes": 34547
     },
     "resources/editor/content_data.js": {
       "sha256": "9f4715ab0496ebc75afff7542d2bc1dc18d0ff967c384c6b6212877045ff5f10",
