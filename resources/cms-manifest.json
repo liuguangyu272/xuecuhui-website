@@ -1,5 +1,9 @@
 {
   "files": {
+    "resources/assets/docs/1723588cf4ba4e3c.pdf": {
+      "sha256": "2be3ae32c545fed944d6f4e0ef800dd00e11d1424dc459093227230264d5e889",
+      "bytes": 77350
+    },
     "resources/assets/docs/477e841f37722e16.md": {
       "sha256": "840d2d4cbe8b210f1f607e2b6bb19ff4789f0e3bad7aa2f21b4abb5acd06cb03",
       "bytes": 13998
@@ -77,8 +81,8 @@
       "bytes": 1041941
     },
     "resources/content.json": {
-      "sha256": "52a20b6060cfc455dff19e2961c0a586a7c9143a47470763a671bfb5b5ec61cd",
-      "bytes": 32743
+      "sha256": "8bc21dbea968c04a1eec8374deed5ca483d161787eeab746ba30bc58a7e594a5",
+      "bytes": 32999
     },
     "resources/editor/content_data.js": {
       "sha256": "9f4715ab0496ebc75afff7542d2bc1dc18d0ff967c384c6b6212877045ff5f10",
