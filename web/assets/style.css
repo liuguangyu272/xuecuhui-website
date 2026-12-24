@@ -2265,3 +2265,57 @@ a.social:hover { border-color: var(--green); background: #fff; }
   .mobile-shortcuts a:focus-visible, .mobile-nav-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
   .section[id] { scroll-margin-top: 80px; }
 }
+
+/* ---------- 资料整理与群引导提示条 ---------- */
+.sync-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  margin: 0 0 18px;
+  background: var(--green-wash);
+  border: 1px solid #cfe0da;
+  border-left: 3px solid var(--green);
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.sync-notice--page {
+  margin: 18px 0 6px;
+}
+.sync-notice__text b {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--green);
+}
+.sync-notice__btn {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.sync-notice__btn:hover,
+.sync-notice__btn:focus-visible {
+  background: var(--green);
+  color: #fff;
+  outline: none;
+}
+.sync-notice__btn.is-copied {
+  background: var(--green);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .sync-notice {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

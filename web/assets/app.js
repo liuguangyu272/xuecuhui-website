@@ -27,7 +27,7 @@ const SEED = {
       person: ''
     },
     home: {
-      eyebrow: 'Study Center · 2026 秋',
+      eyebrow: '中国药科大学药学院 · 学生学习促进协会',
       title: '该看的公告、要听的课、要找的资料，放在**一个地方**。',
       text: '药学院学促会的学习入口。公告、小课堂、资料库与小帮手工具，都从这里进。'
     },
@@ -615,13 +615,15 @@ const ANATOMY_TOOL = {
 };
 
 function homeTools() {
-  const tools = Store.tools();
-  if (tools.some(tool => tool.id === ANATOMY_TOOL.id || /^(?:\.?\/)?anatomy(?:\/index\.html|\/)?$/.test(tool.href))) {
-    return tools;
+  const raw = Store.tools() || [];
+  const isHiddenOnHome = tool =>
+    !tool ||
+    tool.status === 'soon' ||
+    /^(?:\.?\/)?console3(?:\/index\.html|\/)?$/i.test(String(tool.href || '').trim());
+  const list = raw.filter(tool => !isHiddenOnHome(tool));
+  if (!list.some(tool => tool.id === ANATOMY_TOOL.id || /^(?:\.?\/)?anatomy(?:\/index\.html|\/)?$/.test(tool.href))) {
+    list.push(ANATOMY_TOOL);
   }
-  const position = tools.findIndex(tool => tool.href === 'console3/' || tool.status === 'soon');
-  const list = tools.slice();
-  list.splice(position < 0 ? list.length : position, 0, ANATOMY_TOOL);
   return list;
 }
 
@@ -766,10 +768,10 @@ function renderLibrary() {
   if (!docs.length) {
     grid.innerHTML = `
       <div class="empty" style="grid-column:1/-1">
-        <p class="empty__title">资料正在整理中</p>
+        <p class="empty__title">该分类资料正在整理上传中</p>
         <p class="empty__desc">
-          首批资料将于近期上传，目前按「${esc(libGrade)} / ${esc(libSubject)}」筛选。<br>
-          如果你有愿意共享的笔记或考后回忆，欢迎联系学促会。
+          当前筛选条件为「${esc(libGrade)} / ${esc(libSubject)}」，课程资料正陆续排版归档。<br>
+          急需复习资料的同学，可先加入学促会 QQ 资料分享 3 群（<b>1087375176</b>）下载。
         </p>
       </div>`;
     return;
@@ -789,7 +791,25 @@ function renderLibrary() {
 
 /* ---------- 真题回忆录页 ---------- */
 
-const examFilter = { subject: '全部', term: '全部', year: '全部' };
+const examFilter = { subject: '全部', term: '全部' };
+
+function examDownloadName(item) {
+  const raw = String((item && item.title) || '复习模拟卷')
+    .replace(/[\\/:*?"<>|\r\n]+/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return /\.pdf$/i.test(raw) ? raw : raw + '.pdf';
+}
+
+function renderHomeExamSubjects() {
+  const box = document.getElementById('homeExamSubjects');
+  if (!box) return;
+  const subjects = [...new Set(Store.exams().map(x => x && x.subject).filter(Boolean))];
+  const list = subjects.length ? subjects : ['高等数学', '线性代数', '有机化学（二）', '物理化学', '人体解剖生理学'];
+  const shown = list.slice(0, 6);
+  box.innerHTML = shown.map(s => `<span class="chip">${esc(s)}</span>`).join('') +
+    (list.length > 6 ? '<span class="chip chip--ghost">更多</span>' : '');
+}
 
 function renderExams() {
   const grid = document.getElementById('examGrid');
@@ -799,7 +819,7 @@ function renderExams() {
   const uniq = key => [...new Set(bank.map(x => x[key]).filter(Boolean))];
 
   // 数据刷新后，若之前选中的筛选项已不存在，回到「全部」
-  for (const key of ['subject', 'term', 'year']) {
+  for (const key of ['subject', 'term']) {
     if (examFilter[key] !== '全部' && !uniq(key).includes(examFilter[key])) examFilter[key] = '全部';
   }
 
@@ -818,28 +838,31 @@ function renderExams() {
 
   chips(document.getElementById('examSubjects'), uniq('subject'), 'subject', '全部科目');
   chips(document.getElementById('examTerms'), uniq('term'), 'term', '全部');
-  chips(document.getElementById('examYears'), uniq('year'), 'year', '全部年份');
 
   const list = bank.filter(x =>
     (examFilter.subject === '全部' || x.subject === examFilter.subject) &&
-    (examFilter.term === '全部' || x.term === examFilter.term) &&
-    (examFilter.year === '全部' || x.year === examFilter.year)
+    (examFilter.term === '全部' || x.term === examFilter.term)
   );
 
   const count = document.getElementById('examCount');
-  if (count) count.innerHTML = `共 <b>${list.length}</b> 篇`;
+  if (count) count.innerHTML = `共 <b>${list.length}</b> 份`;
 
   grid.innerHTML = list.length
-    ? list.map(x => `
+    ? list.map(x => {
+      const hasAns = Boolean(x.hasAnswer || /含.*答案/.test(String(x.title || '')));
+      const metaParts = [x.subject, x.term, hasAns ? '含参考答案' : ''].filter(Boolean);
+      const dlName = examDownloadName(x);
+      return `
       <article class="exam-card">
         <h3 class="exam-card__title">${esc(x.title)}</h3>
-        <p class="exam-card__meta">${esc(x.subject)} · ${esc(x.term)} · ${esc(x.year)} 学年</p>
+        <p class="exam-card__meta">${esc(metaParts.join(' · '))}</p>
         <div class="exam-card__actions">
           <a class="btn" href="${esc(x.file)}" target="_blank" rel="noopener">在线预览</a>
-          <a class="exam-btn-ghost" href="${esc(x.file)}" download>下载</a>
+          <a class="exam-btn-ghost" href="${esc(x.file)}" download="${esc(dlName)}">下载 PDF</a>
         </div>
-      </article>`).join('')
-    : '<p class="exam-empty">暂无符合条件的回忆录。</p>';
+      </article>`;
+    }).join('')
+    : '<p class="exam-empty">暂无符合筛选条件的练习卷。</p>';
 }
 
 /** 联系方式条目：优先用 items 数组，老数据（qq/email/wechat/person）自动转换 */
@@ -956,6 +979,7 @@ function renderPublicContent() {
   renderHomeNotices(4);
   renderHomeActivities();
   renderHomeTools();
+  renderHomeExamSubjects();
   renderFooter();
   renderDepartments();
   renderJoinPage();
@@ -965,6 +989,48 @@ function renderPublicContent() {
   renderActivityDetail();
   renderLibrary();
   renderExams();
+}
+
+function copyPlainText(text) {
+  if (typeof navigator !== 'undefined' && navigator.clipboard && typeof window !== 'undefined' && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true, () => legacyCopyText(text));
+  }
+  return Promise.resolve(legacyCopyText(text));
+}
+
+function legacyCopyText(text) {
+  if (!document.createElement || !document.body) return false;
+  const ta = document.createElement('textarea');
+  let ok = false;
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function initCopyButtons() {
+  document.addEventListener('click', event => {
+    const btn = event.target && event.target.closest ? event.target.closest('[data-copy-qq]') : null;
+    if (!btn) return;
+    const qq = btn.getAttribute('data-copy-qq') || '';
+    if (!qq) return;
+    const original = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = original;
+    copyPlainText(qq).then(ok => {
+      btn.textContent = ok ? '已复制 ' + qq : '群号 ' + qq;
+      btn.classList.add('is-copied');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
 }
 
 function initMobileNavigation() {
@@ -984,6 +1050,7 @@ function initMobileNavigation() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   initMobileNavigation();
+  initCopyButtons();
   await Store.load();
   renderPublicContent();
   initAnnouncementFilters();
