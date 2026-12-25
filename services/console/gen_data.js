@@ -6,7 +6,7 @@ const P3 = '/www/wwwroot/xuecuhui/yaoji';
 const ROOT = __dirname;
 
 const YF_FILES = ['data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js'];
-const YJ_FILES = ['data_term.js', 'data_choice.js', 'data_blank.js', 'data_qa.js', 'data_rx.js'];
+const YJ_FILES = ['data_term.js', 'data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js', 'data_rx.js'];
 
 function readQB(dir, files) {
   const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
@@ -17,12 +17,17 @@ function readQB(dir, files) {
   }
   return (ctx.window.QB || []).map(q => {
     const o = { id: q.id, type: q.type, chap: q.chap, q: q.q };
+    if (q.oldId) o.oldId = q.oldId;      // 迁移前的旧编号（2026-12-25），内容台原样保留
     if (q.no) o.no = String(q.no);
     if (q.ch) o.ch = q.ch;
     if (q.opts) o.opts = q.opts;
     if (q.ans) o.ans = q.ans;
     if (q.a) o.a = q.a;
     if (q.exp) o.exp = q.exp;
+    if (q.pr) o.pr = q.pr;
+    if (q.keys && q.keys.length) o.keys = q.keys;
+    if (q.note) o.note = q.note;
+    if (q.loc) o.loc = q.loc;
     return o;
   });
 }
@@ -38,8 +43,8 @@ const CARDS = c2.MOLECULES.map(m => ({ id: m.id, cn: m.cn, en: m.en, group: m.gr
 const CHAPS = JSON.parse(fs.readFileSync(path.join(P2, 'chaps.json'), 'utf8'));
 const MCHAPS = c2.CHAPTERS;
 
-// 药剂学章节（与 yaoji/index.html 的 CHAPS 保持一致）
-const YJ_CHAPS = [
+// 药剂学章节：优先读线上 yaoji/chaps.json（2026-12-25 起唯一源），缺失时回退到下面这份副本
+const YJ_CHAPS_FALLBACK = [
   { id: 'c1',  no: 1,  wk: '1',     name: '绪论',                 btn: '绪论',        short: '绪论' },
   { id: 'c2',  no: 2,  wk: '2',     name: '药物制剂的设计',       btn: '制剂设计',    short: '药物制剂的设计' },
   { id: 'c3',  no: 3,  wk: '3',     name: '药物制剂的稳定性',     btn: '稳定性',      short: '药物制剂的稳定性' },
@@ -53,6 +58,11 @@ const YJ_CHAPS = [
   { id: 'c12', no: 12, wk: '15–16', name: '缓释与控释制剂',       btn: '缓控释',      short: '缓释与控释制剂' },
   { id: 'c13', no: 13, wk: '17',    name: '靶向制剂与经皮制剂',   btn: '靶向·经皮',   short: '靶向与经皮制剂' },
 ];
+let YJ_CHAPS = YJ_CHAPS_FALLBACK;
+try {
+  const p = path.join(P3, 'chaps.json');
+  if (fs.existsSync(p)) YJ_CHAPS = JSON.parse(fs.readFileSync(p, 'utf8'));
+} catch (e) { /* 回退到内置副本 */ }
 
 const out = {
   pharm: QB,

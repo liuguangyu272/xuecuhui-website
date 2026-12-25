@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f4f6f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="药分脑袋">
-<title>药分脑袋 · 药物分析刷题</title>
+<meta name="apple-mobile-web-app-title" content="济群·药分">
+<meta name="description" content="济群-药分学习平台 · 药物分析题库（作者：杨曦博；版权所有，侵权必究）">
+<meta name="copyright" content="© 2025-2026 杨曦博 · 版权所有 侵权必究">
+<title>济群-药分学习平台</title>
 <style>
   :root{
     --bg:#f4f6f9; --card:#ffffff; --ink:#1b2430; --sub:#5d6773; --line:#e4e9ef;
@@ -236,18 +238,42 @@
   .statsline{width:100%; display:flex; justify-content:space-between; color:var(--sub); font-size:14px; padding:0 2px}
   .done-list{width:100%; max-height:34vh; overflow-y:auto; display:flex; flex-direction:column; gap:6px}
   .done-item{background:#fff7f6; border:1px solid #f3d7d3; color:#8c2f23; border-radius:10px; padding:8px 11px; font-size:13px; line-height:1.5}
+  /* ---------- 2026-12-25 迁移新增：工具入口 / 顺序开关 / 教学要求 ---------- */
+  .toolrow{display:flex; gap:8px; width:100%}
+  .toolbtn{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+    border:1px solid var(--line); background:#fff; color:var(--blue-d);
+    border-radius:11px; padding:9px 10px; font-size:13px; font-weight:700;
+    cursor:pointer; font-family:inherit; box-shadow:var(--shadow);
+  }
+  .toolbtn:active{transform:scale(.98)}
+  .card.scr{gap:10px; overflow-y:auto}
+  .syl-meta{font-size:12.5px; color:var(--sub); line-height:1.7; margin:0}
+  .syl-row{border:1px solid var(--line); border-radius:11px; padding:10px 12px; background:#fbfcfe; display:flex; flex-direction:column; gap:6px}
+  .syl-head{display:flex; align-items:baseline; gap:6px 10px; flex-wrap:wrap}
+  .syl-wk{font-size:11.5px; font-weight:800; color:var(--blue-d); background:#eef3f9; border-radius:6px; padding:1px 6px}
+  .syl-ch{font-size:13.5px; font-weight:700; color:#22303f}
+  .syl-cnt{font-size:11.5px; color:var(--sub)}
+  .syl-chgo{border:none; background:none; color:var(--blue); font-size:12px; font-weight:800; cursor:pointer; font-family:inherit; padding:0}
+  .syl-item{display:flex; gap:7px; align-items:flex-start; font-size:13.2px; line-height:1.62; color:#2a3745}
+  .lvchip{flex:0 0 auto; font-size:10.5px; font-weight:800; border-radius:5px; padding:1px 5px; margin-top:2px}
+  .lv-master{background:#fdeceb; color:#b03a2e}
+  .lv-familiar{background:#fdf3dd; color:#8a5a00}
+  .lv-know{background:#eaf1f9; color:#3c5f8a}
+  .syl-extra .syl-ch{color:var(--sub)}
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <button class="backbtn" id="backBtn">← 返回</button>
-  <div class="topinfo" id="topInfo">药分脑袋</div>
+  <div class="topinfo" id="topInfo">济群-药分</div>
   <button class="topbtn empty" id="mbBtn">错题本 <span class="badge" id="mbCount">0</span></button>
 </div>
 
 <div class="stage" id="stage"></div>
 
+<script src="syllabus.js"></script>
 <script src="data_choice.js"></script>
 <script src="data_blank.js"></script>
 <script src="data_qa.js"></script>
@@ -273,6 +299,9 @@ const LS = {
   }
 };
 const K_MISTAKE = "yf_mistakes";
+const K_ORDER = "yf_order";          // 出题顺序：rand 乱序 / seq 顺序
+const K_PROG = "yf_qb_";             // 每题型进度：yf_qb_<type>
+const BUILD = "2026-12-25";           // 页面版本（内容变更时同步改，页脚可见）
 const mistakeIds = () => LS.get(K_MISTAKE, []);
 const hasMistake = id => mistakeIds().includes(id);
 function addMistake(id){
@@ -330,6 +359,21 @@ const chapOf = q => CHAP_BY_ID[q.chap] || {no:0, wk:"—", name:"未分类", sho
 const chapLabel = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.short}` : c.short; };
 const chapFull = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.name}` : c.name; };
 
+/* ---------- 旧 id → 新 id（2026-12-25 迁移；错题本里存的是旧编号） ---------- */
+const ID_MAP = (() => { const m = {}; QB.forEach(q => { if (q.oldId) m[q.oldId] = q.id }); return m; })();
+const ID_SET = (() => { const s = {}; QB.forEach(q => { s[q.id] = 1 }); return s; })();
+(function migrateStoredIds(){
+  const a = LS.get(K_MISTAKE, []);
+  if (!Array.isArray(a) || !a.length) return;
+  const next = []; let changed = false;
+  a.forEach(x => {
+    const v = ID_MAP[x] || x;
+    if (v !== x || !ID_SET[v]) changed = true;
+    if (ID_SET[v] && !next.includes(v)) next.push(v);
+  });
+  changed && LS.set(K_MISTAKE, next);
+})();
+
 let S = null;   // 会话状态
 
 function shuffle(a){
@@ -351,7 +395,8 @@ const HOME = {
     const a = LS.get(K_CHAPS, []);
     return Array.isArray(a) ? a.filter(id => CHAP_BY_ID[id]) : [];
   })(),
-  deck: "all", open: false
+  deck: "all", open: false,
+  order: (() => { const v = LS.get(K_ORDER, "rand"); return v === "seq" ? "seq" : "rand" })()
 };
 
 function deckFor(type, chaps, from){
@@ -365,7 +410,7 @@ function goHome(keepScroll){
   const prevCard = $(".card.home");
   const keepTop = keepScroll && prevCard ? prevCard.scrollTop : 0;
   S = null;
-  topInfo.textContent = "药分脑袋";
+  topInfo.textContent = "济群-药分";
   const total = QB.length, mb = mistakeIds().length;
   const scopeN = deckFor(null, HOME.chaps, HOME.deck).length;
   const picked = HOME.chaps.map(id => CHAP_BY_ID[id]);
@@ -418,13 +463,20 @@ function goHome(keepScroll){
 
   stage.innerHTML = `
     <div class="card home">
-      <h1 class="title">药分脑袋 💊</h1>
+      <h1 class="title">🧪 济群-药分学习平台</h1>
       <p class="sub">《药物分析》第 9 版 · 共 ${total} 题 · 错题本 ${mb} 题</p>
+      <div class="toolrow"><button class="toolbtn" id="sylBtn">📋 教学要求（教学日历）</button></div>
 
       <div class="grp-label">范围</div>
       <div class="seg" id="deckSeg">
         <button class="${HOME.deck === "all" ? "on" : ""}" data-deck="all">全部题库</button>
         <button class="${HOME.deck === "mistakes" ? "on" : ""}" data-deck="mistakes">只练错题本</button>
+      </div>
+
+      <div class="grp-label">出题顺序</div>
+      <div class="seg" id="orderSeg">
+        <button class="${HOME.order === "rand" ? "on" : ""}" data-order="rand">随机乱序</button>
+        <button class="${HOME.order === "seq" ? "on" : ""}" data-order="seq">顺序练习</button>
       </div>
 
       <div class="grp-label">章节（可多选，按教学日历）</div>
@@ -440,12 +492,16 @@ function goHome(keepScroll){
 
       <div class="grp-label">选择题型开始</div>
       ${cards}
-      <div class="footer-note">章节按《药物分析》教学日历（2024 级 2026-2027 第一学期 · 杭太俊 第 9 版）归并<br>题库仅供自测，答案以教材与现行药典为准</div>
+      <div class="footer-note">章节按《药物分析》教学日历（2024 级 2026-2027 第一学期 · 杭太俊 第 9 版）归并<br>题库仅供自测，答案以教材与现行药典为准<br>© 2025–2026 杨曦博 · 版权所有 · 侵权必究 · 版本 ${BUILD}</div>
     </div>`;
 
   stage.querySelectorAll("#deckSeg button").forEach(b => {
     b.onclick = () => { HOME.deck = b.dataset.deck; goHome(true) };
   });
+  stage.querySelectorAll("#orderSeg button").forEach(b => {
+    b.onclick = () => { HOME.order = b.dataset.order; LS.set(K_ORDER, HOME.order); goHome(true) };
+  });
+  $("#sylBtn").onclick = syllabusView;
   $("#chapBtn").onclick = () => { HOME.open = !HOME.open; goHome(true) };
   stage.querySelectorAll(".chp").forEach(b => {
     b.onclick = () => {
@@ -474,13 +530,37 @@ function goHome(keepScroll){
 }
 
 /* ---------- 开始一轮 ---------- */
+const scopeOf = (type, chaps, deckSel) => [type, (chaps || []).join("+") || "all", deckSel].join("|");
+function saveProgress(){
+  if (!S || !TYPES[S.type] || !S.scope) return;
+  LS.set(K_PROG + S.type, { scope: S.scope, ids: S.deck.map(q => q.id), idx: S.idx,
+    right: S.right, wrong: S.wrong, from: S.from, chaps: S.chaps });
+}
 function startSession(type, chaps, deckSel){
   const deck = deckFor(type, chaps, deckSel);
   if (!deck.length){
     alert(deckSel === "mistakes" ? "该范围暂无错题" : "该章节暂无此类题目");
     return;
   }
-  S = { type, chaps, from: deckSel, deck: shuffle(deck), idx: 0, right: 0, wrong: 0, wrongList: [], picked: [], revealed: false };
+  const scope = scopeOf(type, chaps, deckSel);
+  const saved = LS.get(K_PROG + type, null);
+  if (saved && saved.scope === scope && Array.isArray(saved.ids) && saved.idx > 0 && saved.idx < saved.ids.length){
+    const byId = {}; deck.forEach(q => byId[q.id] = q);
+    const d = saved.ids.map(id => byId[id]).filter(Boolean);
+    if (d.length === saved.ids.length){
+      const goOn = confirm(`上次《${TYPES[type].name}》做到第 ${saved.idx + 1} / ${d.length} 题，接着做吗？\n\n确定＝接着上次　　取消＝从头开始`);
+      if (goOn){
+        S = { type, chaps, from: deckSel, scope, deck: d, idx: saved.idx,
+              right: saved.right || 0, wrong: saved.wrong || 0, wrongList: [], picked: [], revealed: false };
+        showQuestion();
+        return;
+      }
+      LS.set(K_PROG + type, null);
+    }
+  }
+  const ordered = HOME.order === "seq" ? deck.slice() : shuffle(deck);
+  S = { type, chaps, from: deckSel, scope, deck: ordered, idx: 0, right: 0, wrong: 0,
+        wrongList: [], picked: [], revealed: false };
   showQuestion();
 }
 
@@ -489,6 +569,7 @@ function showQuestion(){
   const q = S.deck[S.idx], t = typeOf(q);
   S.picked = []; S.revealed = false;
   topInfo.textContent = `${S.idx + 1} / ${S.deck.length} · ${t.name}`;
+  saveProgress();
 
   let body, actions = "";
   if (isChoice(q)){
@@ -577,6 +658,7 @@ function reveal(correct, selfEval){
     if (!wasMistake) addMistake(q.id);   // 选错 / 答「不会」→ 自动加入错题本
   }
   showAnswer(correct, selfEval);
+  saveProgress();
 }
 
 function showAnswer(correct, selfEval){
@@ -672,6 +754,7 @@ function next(){
 
 /* ---------- 完成页 ---------- */
 function finish(){
+  if (S && TYPES[S.type]) LS.set(K_PROG + S.type, null);   // 本轮结束，清掉该题型进度
   topInfo.textContent = "本轮完成";
   const total = S.deck.length;
   const list = S.wrongList.length
@@ -780,6 +863,63 @@ function openOne(q){
     mb.textContent = now ? "✓ 已在错题本" : "加入错题本";
     updateBadge();
   };
+}
+
+
+/* ---------- 教学要求（教学日历） ---------- */
+const LV_NAME = { master: "掌握", familiar: "熟悉", know: "了解" };
+function syllabusView(){
+  S = null;
+  topInfo.textContent = "教学要求";
+  const chapCount = id => QB.filter(q => q.chap === id).length;
+  const rows = (typeof SYLLABUS !== "undefined" && SYLLABUS.rows) || [];
+  let nM = 0, nF = 0, nK = 0;
+  rows.forEach(r => r.items.forEach(it => { if (it.lv === "master") nM++; else if (it.lv === "familiar") nF++; else nK++ }));
+
+  const rowHTML = rows.map(r => {
+    const chs = r.chapters.map(c => {
+      const n = chapCount(c.id);
+      const go = n ? `<button class="syl-chgo" data-chap="${c.id}">练本章 ${n} 题 →</button>` : `<span class="syl-cnt">本平台暂未收录题目</span>`;
+      return `<span class="syl-ch">${c.no ? `第${c.no}章 ` : ""}${c.name}</span>${go}`;
+    }).join("　");
+    const items = r.items.map(it => `<div class="syl-item"><span class="lvchip lv-${it.lv}">${LV_NAME[it.lv]}</span><span>${it.text}</span></div>`).join("");
+    return `<div class="syl-row">
+      <div class="syl-head"><span class="syl-wk">第 ${r.wk} 周${r.date ? ` · ${r.date}` : ""}</span></div>
+      <div class="syl-head">${chs}</div>
+      ${items}
+    </div>`;
+  }).join("");
+
+  const extras = CHAPS.filter(c => c.extra);
+  const extraHTML = extras.length ? `
+    <div class="grp-label">教材未单列章 / 教学日历未安排</div>
+    ${extras.map(c => `<div class="syl-row syl-extra">
+      <div class="syl-head"><span class="syl-ch">${c.name}</span>
+        <span class="syl-cnt">${chapCount(c.id)} 题 · 无教学日历要求</span>
+        <button class="syl-chgo" data-chap="${c.id}">练本章 ${chapCount(c.id)} 题 →</button></div>
+    </div>`).join("")}` : "";
+
+  stage.innerHTML = `
+    <div class="card scr">
+      <h1 class="title">教学要求</h1>
+      <p class="sub">${(typeof SYLLABUS !== "undefined" && SYLLABUS.source) || ""}</p>
+      <p class="syl-meta">掌握 ${nM} 条 · 熟悉 ${nF} 条 · 了解 ${nK} 条。点「练本章」按该章筛选后回到首页。<br>条目按教学日历原文录入，只订正个别笔误；同一周次覆盖多章时合并在同一行。</p>
+      ${rowHTML}
+      ${extraHTML}
+      <div class="answers" style="flex-wrap:wrap">
+        <button class="btn btn-plain" id="sylHome">回到首页</button>
+      </div>
+      <div class="footer-note">教学要求摘自课程教学日历，仅供复习参考</div>
+    </div>`;
+
+  $("#sylHome").onclick = () => goHome();
+  stage.querySelectorAll(".syl-chgo").forEach(b => {
+    b.onclick = () => {
+      HOME.chaps = [b.dataset.chap]; LS.set(K_CHAPS, HOME.chaps);
+      HOME.open = false; HOME.deck = "all";
+      goHome();
+    };
+  });
 }
 
 /* ---------- 顶部按钮 ---------- */

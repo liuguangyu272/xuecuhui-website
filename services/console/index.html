@@ -448,7 +448,9 @@ const TYPES = {
   rx:    {name:"处方分析", cls:"rx",   letter:false},
 };
 const LETTER = ["A","B","C","D","E","F"];
-const PREFIX = { single:"c", multi:"c", blank:"b", qa:"q", calc:"n" };
+/* 编号规则（2026-12-25 起）：{题型字母}{章号}-{序号}，章号取 chap（c7→7，x1→X1） */
+const LETTERS = { single:"S", multi:"M", blank:"B", qa:"Q", calc:"N", term:"T", rx:"R" };
+const chCodeOf = chap => String(chap || "").charAt(0) === "c" ? String(chap).slice(1) : String(chap || "").toUpperCase();
 
 /* ---------- 状态 ---------- */
 function load(key, init){ try{ const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : init }catch(e){ return init } }
@@ -474,10 +476,12 @@ const chapOf = id => CHAPS.find(c => c.id === id) || {no:0, name:"未分类", sh
 const chapName = id => { const c = chapOf(id); return c.no ? `第${c.no}章 ${c.short}` : c.short };
 const chapFull = id => { const c = chapOf(id); return c.no ? `第${c.no}章 ${c.name}` : c.name };
 
-function nextId(type){
-  const p = PREFIX[type];
-  const nums = PHARM.filter(x => x.id && x.id[0] === p).map(x => parseInt(x.id.slice(1), 10)).filter(n => !isNaN(n));
-  return p + (Math.max(0, ...nums) + 1);
+function nextId(type, chap){
+  const L = LETTERS[type], code = chCodeOf(chap || F.chap);
+  const re = new RegExp("^" + L + code + "-(\\d+)$");
+  let mx = 0;
+  PHARM.forEach(x => { const m = x.id && String(x.id).match(re); if (m) mx = Math.max(mx, Number(m[1])); });
+  return L + code + "-" + String(mx + 1).padStart(2, "0");
 }
 function nextCardId(){ return Math.max(0, ...CARDS.map(c => Number(c.id) || 0)) + 1 }
 
@@ -519,6 +523,7 @@ function switchSubject(s){
     $("#fChap").innerHTML = chapOptions("all", true);
     L.chap = "all"; L.page = 0;
     $("#pChap").innerHTML = chapOptions("", false);
+    loadForm(null);          // 切科目即清空表单，避免上一科目的 F.id 残留（两科同号会误改）
   } catch(e){ console.warn(e) }
 }
 function showTab(t){
@@ -637,14 +642,18 @@ function savePharm(){
   const err = validatePharm();
   if (err){ $("#pMsg").className = "msg err"; $("#pMsg").textContent = "✗ " + err; return }
 
-  const isEdit = !!F.id;                       // 进入表单时是不是在改老题
+  const prev = F.id ? PHARM.find(x => x.id === F.id) : null;
+  const isEdit = !!prev;                       // 进入表单时是不是在改老题（以题库里找得到为准）
   const isChoice = F.type === "single" || F.type === "multi";
+  let newId = (prev ? F.id : null) || nextId(F.type, F.chap);
+  if (prev && prev.type !== F.type) newId = nextId(F.type, F.chap);   // 题型变了，编号字母跟着换
   const item = {
-    id: F.id || nextId(F.type),
+    id: newId,
     type: F.type,
     chap: F.chap,
     q: F.q.trim(),
   };
+  if (prev && prev.oldId) item.oldId = prev.oldId;   // 迁移前的旧编号随题保留
   if (F.no.trim()) item.no = F.no.trim();
   if (isChoice){
     const keep = F.opts.map((o, i) => ({ o: o.trim(), i })).filter(x => x.o);
@@ -657,7 +666,7 @@ function savePharm(){
   if (F.exp.trim()) item.exp = F.exp.trim();
 
   if (isEdit){
-    const idx = PHARM.findIndex(x => x.id === item.id);
+    const idx = prev ? PHARM.findIndex(x => x.id === prev.id) : -1;
     if (idx >= 0) PHARM[idx] = item; else PHARM.push(item);
     save(PHARM_KEYS, PHARM);
     $("#pMsg").className = "msg ok";
@@ -825,7 +834,9 @@ function renderCardList(){
 /* ---------- 导出 ---------- */
 function jsStr(s){ return JSON.stringify(String(s)) }
 function pharmToJS(q){
-  const parts = [`id:${jsStr(q.id)}`, `type:${jsStr(q.type)}`, `chap:${jsStr(q.chap)}`];
+  const parts = [`id:${jsStr(q.id)}`];
+  if (q.oldId) parts.push(`oldId:${jsStr(q.oldId)}`);
+  parts.push(`type:${jsStr(q.type)}`, `chap:${jsStr(q.chap)}`);
   if (q.ch) parts.push(`ch:${jsStr(q.ch)}`);
   if (q.no) parts.push(`no:${jsStr(q.no)}`);
   parts.push(`q:${jsStr(q.q)}`);
@@ -833,6 +844,10 @@ function pharmToJS(q){
   if (q.ans) parts.push(`ans:[${q.ans.join(",")}]`);
   if (q.a) parts.push(`a:${jsStr(q.a)}`);
   if (q.exp) parts.push(`exp:${jsStr(q.exp)}`);
+  if (q.pr) parts.push(`pr:${jsStr(q.pr)}`);
+  if (q.keys && q.keys.length) parts.push(`keys:[${q.keys.map(jsStr).join(",")}]`);
+  if (q.note) parts.push(`note:${jsStr(q.note)}`);
+  if (q.loc) parts.push(`loc:${jsStr(q.loc)}`);
   return "{" + parts.join(",\n ") + "}";
 }
 function buildFile(list, title){
@@ -856,7 +871,8 @@ const GROUPS_YJ = [
   { file:"data_term.js",   types:["term"],           title:"药剂学复习题 · 名词解释" },
   { file:"data_choice.js", types:["single","multi"], title:"药剂学复习题 · 选择题" },
   { file:"data_blank.js",  types:["blank"],          title:"药剂学复习题 · 填空题" },
-  { file:"data_qa.js",     types:["qa","calc"],      title:"药剂学复习题 · 问答题" },
+  { file:"data_qa.js",     types:["qa"],             title:"药剂学复习题 · 问答题" },
+  { file:"data_calc.js",   types:["calc"],           title:"药剂学复习题 · 计算题" },
   { file:"data_rx.js",     types:["rx"],             title:"药剂学复习题 · 处方分析" },
 ];
 let GROUPS = GROUPS_YF;
@@ -950,7 +966,7 @@ async function doPublish(){
     const list = PHARM.filter(q => g.types.includes(q.type));
     files[SUBJ + "/" + g.file] = buildFile(list, g.title);
   });
-  ["single","multi","blank","qa","calc"].forEach(t => counts[t] = PHARM.filter(q => q.type === t).length);
+  ["term","single","multi","blank","qa","calc","rx"].forEach(t => counts[t] = PHARM.filter(q => q.type === t).length);
 
   const changed = changedCards(), removed = removedCards();
   btn.disabled = true; btn.textContent = "写入中…";

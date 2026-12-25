@@ -34,7 +34,7 @@ const TOKEN = process.env.CONSOLE_TOKEN;
 const PORT = parseInt(process.env.CONSOLE_PORT || '8789', 10);
 
 const YF_NEED = ['data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js'];
-const YJ_NEED = ['data_term.js', 'data_choice.js', 'data_blank.js', 'data_qa.js', 'data_rx.js'];
+const YJ_NEED = ['data_term.js', 'data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js', 'data_rx.js'];
 
 const ARCHIVE = [
   { key: 'data_choice.js', abs: () => path.join(P2, 'data_choice.js') },
@@ -49,6 +49,7 @@ const ARCHIVE = [
   { key: 'yj_data_choice.js', abs: () => path.join(P3, 'data_choice.js') },
   { key: 'yj_data_blank.js', abs: () => path.join(P3, 'data_blank.js') },
   { key: 'yj_data_qa.js', abs: () => path.join(P3, 'data_qa.js') },
+  { key: 'yj_data_calc.js', abs: () => path.join(P3, 'data_calc.js') },
   { key: 'yj_data_rx.js', abs: () => path.join(P3, 'data_rx.js') },
 ];
 
