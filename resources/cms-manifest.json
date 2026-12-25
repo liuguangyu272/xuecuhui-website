@@ -277,8 +277,8 @@
       "bytes": 44879
     },
     "resources/editor/content_data.js": {
-      "sha256": "9f4715ab0496ebc75afff7542d2bc1dc18d0ff967c384c6b6212877045ff5f10",
-      "bytes": 532086
+      "sha256": "114d5ddf158c5b07475dbc01342319596424e008d5c0cb0773d1c577ed9b34ba",
+      "bytes": 591017
     },
     "resources/editor/yaohua/img/useful/alfentanil.png": {
       "sha256": "c62fa7815c84e701072bba2fb636bad79a288053a79ea13596b9c588333719de",
@@ -537,44 +537,48 @@
       "bytes": 793102
     },
     "resources/question-banks/yaofen/data_blank.js": {
-      "sha256": "4dcd45b49d18bd9bb9634a02f06f0fc190b31e0624138887d91a6d823248881b",
-      "bytes": 13926
+      "sha256": "41b283f7dcdaa2df6c4b710856cc0308db8eec1ec7e22e63119f25b88539a98a",
+      "bytes": 14398
     },
     "resources/question-banks/yaofen/data_calc.js": {
-      "sha256": "8f976b3802d43c1560b27991af86945a84d34eb86513d8f598738497d9ad6929",
-      "bytes": 21172
+      "sha256": "09e6515e7eca9089e15fe2e8b287574f32ba20e091f30c4e69853c57a68d17de",
+      "bytes": 21679
     },
     "resources/question-banks/yaofen/data_choice.js": {
-      "sha256": "1e52217347b7686d1380f484637046dc571ddcf3cb658521e74a119fbb187178",
-      "bytes": 27467
+      "sha256": "6c64f79169cca049739e18ad9a4b8860dee97d15171a4b8fec0e93a8ee229e28",
+      "bytes": 28187
     },
     "resources/question-banks/yaofen/data_qa.js": {
-      "sha256": "a3b0d825fc528e6049973087e78b3a9c7b377d210808c830d15ee089503e8381",
-      "bytes": 33970
+      "sha256": "67ce8c133f23c396fde76173ca00bc3d1a017ac0a8c84f41c48391cac780174d",
+      "bytes": 34562
     },
     "resources/question-banks/yaohua/molecules.js": {
       "sha256": "ce0c944f59ebd5b8bb758cd5abc61c7ed4774c8997c4448d38944f5c83d85976",
       "bytes": 130200
     },
     "resources/question-banks/yaoji/data_blank.js": {
-      "sha256": "2d47243bff169f350c15267142a0014f245a884b1060af51b9da6b767b80060f",
-      "bytes": 63569
+      "sha256": "daa14dbe35caf2eda7486e5e7e1300a008fdf2de51e5241e0c284b8eae0b5739",
+      "bytes": 65878
+    },
+    "resources/question-banks/yaoji/data_calc.js": {
+      "sha256": "6a367addd38391d1a71f4d29c7e39e5b2f6d38d31c8361268074741ed263646c",
+      "bytes": 2833
     },
     "resources/question-banks/yaoji/data_choice.js": {
-      "sha256": "7b45eee678b5fe8fac8bdb4d184bef2f6c2ad2a25e88a66e4f01859aeb327011",
-      "bytes": 204923
+      "sha256": "77c0f9ed14a00f632061973dcc9a7a9041a8d4b2d5b702bbc9311ba8dfda67f8",
+      "bytes": 211101
     },
     "resources/question-banks/yaoji/data_qa.js": {
-      "sha256": "b9f32af70249d6fce9550eb1ced1f9835e85a85f8fb720863d673e1e7aa427b7",
-      "bytes": 84957
+      "sha256": "524da9c97a6c00f7cfc0bb754e273a51d3154b760278839fe18b67a06a29270d",
+      "bytes": 83426
     },
     "resources/question-banks/yaoji/data_rx.js": {
-      "sha256": "ac6cd4807be10986e8f352943a254edbd974b481fea06de55bbe4d6d0edac05c",
-      "bytes": 26043
+      "sha256": "330644bcc3b5d0af656e9d0f1ae7b3fb3d5492b25724104795a1f6b241e5d85b",
+      "bytes": 26540
     },
     "resources/question-banks/yaoji/data_term.js": {
-      "sha256": "b45033aa3ce7fbf0b79b2e3ce145efbbb2b73344745e02260e722a03f3a1b41f",
-      "bytes": 22274
+      "sha256": "fb9b526f73d9739ae58cce75646cb6ee831b68c5c7d3418bf73ca32440c7330d",
+      "bytes": 23172
     }
   }
 }
