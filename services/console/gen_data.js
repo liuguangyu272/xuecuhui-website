@@ -18,6 +18,7 @@ function readQB(dir, files) {
   return (ctx.window.QB || []).map(q => {
     const o = { id: q.id, type: q.type, chap: q.chap, q: q.q };
     if (q.oldId) o.oldId = q.oldId;      // 迁移前的旧编号（2026-12-25），内容台原样保留
+    if (q.wasId) o.wasId = q.wasId;      // 审计改号前旧号（2026-12-26），同样保留
     if (q.no) o.no = String(q.no);
     if (q.ch) o.ch = q.ch;
     if (q.opts) o.opts = q.opts;

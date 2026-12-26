@@ -654,6 +654,7 @@ function savePharm(){
     q: F.q.trim(),
   };
   if (prev && prev.oldId) item.oldId = prev.oldId;   // 迁移前的旧编号随题保留
+  if (prev && prev.wasId) item.wasId = prev.wasId;   // 审计改号前旧号随题保留
   if (F.no.trim()) item.no = F.no.trim();
   if (isChoice){
     const keep = F.opts.map((o, i) => ({ o: o.trim(), i })).filter(x => x.o);
@@ -836,6 +837,7 @@ function jsStr(s){ return JSON.stringify(String(s)) }
 function pharmToJS(q){
   const parts = [`id:${jsStr(q.id)}`];
   if (q.oldId) parts.push(`oldId:${jsStr(q.oldId)}`);
+  if (q.wasId) parts.push(`wasId:${jsStr(q.wasId)}`);
   parts.push(`type:${jsStr(q.type)}`, `chap:${jsStr(q.chap)}`);
   if (q.ch) parts.push(`ch:${jsStr(q.ch)}`);
   if (q.no) parts.push(`no:${jsStr(q.no)}`);
