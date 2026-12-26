@@ -67,3 +67,14 @@
   - 首次改写前把原数组备份到 `{prefix}_mistakes_bak`（`yf_mistakes_bak` / `yj_mistakes_bak`），只写一次，便于人工回滚；
   - 徽标、首页统计、错题本列表与「只练错题本」只用 `liveMistakeIds()`（题库里查得到的题号）计数，遗留号不再虚增数字。
 - 回归测试：`_fenji/test/e2e_mistake_migration.py`（阻断 `data_calc.js` 模拟加载失败、恢复后再迁移、未知号保留、备份只写一次）。
+
+## 9. 2026-12-26 返回分级与一键回首页（吸收药化导航做法）
+
+- 药化侧依据：`index.html` 的 `NAV_DEPTH` / `setBack()` / `navPad()` / `popstate`（2026-12-11 起按层级返回，history 垫 root + 2 条 pad，双侧边手势一次只退一级）与顶栏独立「首页」按钮。
+- 药分 / 药剂落地（`web/yaofen/index.html`、`web/yaoji/index.html`）：
+  - 层级：0 首页 → 1 错题本 / 教学要求 / 答题 → 2 错题回顾（错题本点开单题）· 只练错题本；
+  - 顶部「← 返回」与浏览器左滑 / 后退键都按 `BACK` 退一级：错题回顾回错题本、错题本回首页，不再一退到底，也不会从站内被滑出站点；
+  - 答题中返回保留二次确认，取消后自动补回 `BACK`；history 垫 root + 2 pad，`NAV_LOCK` 300ms 吞掉同一次手势连发的 pop；
+  - 顶栏新增「首页」按钮（`#homeBtn`），任何层级一键回首页；药剂在首页点「返回」仍回学习小站（`../`）；
+  - 窄屏（≤350px）压缩顶栏间距，标题不再被截断。
+- 测试：`_fenji/test/e2e_nav_back.py`（两站各 10 组：按钮返回分级 / popstate 单级 / 连发 pop / 首页按钮 / 答题确认 / 只练错题本回错题本）。

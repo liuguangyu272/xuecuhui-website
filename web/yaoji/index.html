@@ -39,7 +39,8 @@
     cursor:pointer; flex:0 0 auto;
   }
   .backbtn:active{transform:scale(.96)}
-  .topinfo{flex:1; text-align:center; color:var(--sub); font-size:13.5px; font-variant-numeric:tabular-nums; font-weight:600}
+  .backbtn.homebtn{padding:7px 9px; font-size:13px}
+  .topinfo{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:var(--sub); font-size:13.5px; font-variant-numeric:tabular-nums; font-weight:600}
   .topbtn{
     border:1px solid var(--line); background:#fff; color:var(--red);
     font-size:13px; font-weight:700; padding:7px 9px; border-radius:10px;
@@ -52,6 +53,13 @@
   }
   .topbtn.empty{color:var(--sub)}
   .topbtn.empty .badge{background:#b9c2cc}
+  @media (max-width: 350px){
+    .topbar{gap:4px; padding-left:8px; padding-right:8px}
+    .backbtn{padding:7px 8px; font-size:13px}
+    .backbtn.homebtn{padding:7px 7px}
+    .topbtn{padding:7px 7px; font-size:12.5px}
+    .topinfo{font-size:12.5px}
+  }
 
   /* ---------- layout ---------- */
   .stage{flex:1; display:flex; flex-direction:column; padding:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom)); max-width:600px; width:100%; margin:0 auto; min-height:0}
@@ -269,6 +277,7 @@
 
 <div class="topbar">
   <button class="backbtn" id="backBtn">← 返回</button>
+  <button class="backbtn homebtn" id="homeBtn" aria-label="回到首页" title="一键回到首页">首页</button>
   <div class="topinfo" id="topInfo">济群-药剂</div>
   <button class="topbtn empty" id="mbBtn">错题本 <span class="badge" id="mbCount">0</span></button>
 </div>
@@ -391,6 +400,69 @@ function liveMistakeIds(){
 
 let S = null;   // 会话状态
 
+/* ---------- 返回分级 + 一键回首页（吸收药化 2026-12 做法） ----------
+   层级：0 首页 → 1 错题本 / 教学要求 / 答题 → 2 错题回顾（从错题本点开的单题）
+   - 每个视图入口自己声明「上一层」：setBack(fn) + navEnter(层级)；
+   - 顶部「← 返回」与浏览器左滑 / 后退键都按 BACK 退一级，不再一退到底；
+   - history 里垫 root + 2 条 pad：站内换页不碰 history，手机左滑手势由 popstate 接住，
+     一次手势只退一级（NAV_LOCK 300ms 吞掉连发的 pop，并补回 pad）；
+   - 回到首页（层级 0）后再后退才放行离站；
+   - 「首页」按钮不受层级影响，一键回到首页。 */
+let NAV_DEPTH = 0;        // 0 首页 / 1 列表页·答题 / 2 错题回顾
+let BACK = null;          // 上一层动作
+let NAV_LOCK = 0;         // 上次处理 popstate 的时刻
+const NAV_NS = "yj", NAV_PAD_MIN = 2;
+
+function navPad(n){
+  for (let i = 0; i < n; i++){
+    const cur = history.state;
+    const base = (cur && cur[NAV_NS] === "pad") ? (cur.n || 0) : 0;
+    try { history.pushState({ [NAV_NS]: "pad", n: base + 1 }, ""); } catch(e){}
+  }
+}
+function navPadHave(){
+  const s = history.state;
+  return (s && s[NAV_NS] === "pad") ? (s.n || 0) : 0;
+}
+function navEnsure(min){
+  const have = navPadHave();
+  if (have < min) navPad(min - have);
+}
+function navInstall(){
+  const st = history.state;
+  if (st && (st[NAV_NS] === "root" || st[NAV_NS] === "pad")) return;
+  try { history.replaceState({ [NAV_NS]: "root", n: 0 }, ""); navPad(NAV_PAD_MIN); } catch(e){}
+}
+function navRepair(){ if (NAV_DEPTH > 0) navEnsure(NAV_PAD_MIN); }
+function navEnter(lv){ NAV_DEPTH = lv; if (lv > 0) navEnsure(NAV_PAD_MIN); }
+function navReset(){ NAV_DEPTH = 0; }
+function setBack(fn){ BACK = fn || null; }
+/* 练习中返回要二次确认；取消时把 BACK 挂回去，下一次返回仍会问 */
+function guarded(fn){
+  const g = () => {
+    if (S && S.from !== "book" && S.idx < S.deck.length && !confirm("退出本次练习，回到上一层？")){ setBack(g); return; }
+    fn();
+  };
+  return g;
+}
+function navBack(){
+  const f = BACK;
+  if (!f){ goHome(); return; }
+  BACK = null;
+  f();
+}
+window.addEventListener("popstate", () => {
+  const t = Date.now();
+  const warm = (t - NAV_LOCK) < 300;
+  NAV_LOCK = t;
+  if (warm){ navRepair(); return; }
+  if (NAV_DEPTH <= 0 && !BACK) return;       // 已在首页：放行，允许离站
+  try { navBack(); } catch(err){ console.error("[nav]", err); }
+  navRepair();
+});
+navInstall();
+
+
 function shuffle(a){
   a = a.slice();
   for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] }
@@ -425,6 +497,7 @@ function goHome(keepScroll){
   const prevCard = $(".card.home");
   const keepTop = keepScroll && prevCard ? prevCard.scrollTop : 0;
   S = null;
+  navReset(); setBack(null);
   topInfo.textContent = "济群-药剂";
   const total = QB.length, mb = liveMistakeIds().length;
   const scopeN = deckFor(null, HOME.chaps, HOME.deck).length;
@@ -568,6 +641,7 @@ function startSession(type, chaps, deckSel){
       if (goOn){
         S = { type, chaps, from: deckSel, scope, deck: d, idx: saved.idx,
               right: saved.right || 0, wrong: saved.wrong || 0, wrongList: [], picked: [], revealed: false };
+        setBack(guarded(goHome)); navEnter(1);
         showQuestion();
         return;
       }
@@ -577,6 +651,7 @@ function startSession(type, chaps, deckSel){
   const ordered = HOME.order === "seq" ? deck.slice() : shuffle(deck);
   S = { type, chaps, from: deckSel, scope, deck: ordered, idx: 0, right: 0, wrong: 0,
         wrongList: [], picked: [], revealed: false };
+  setBack(guarded(goHome)); navEnter(1);
   showQuestion();
 }
 
@@ -770,6 +845,7 @@ function next(){
 
 /* ---------- 完成页 ---------- */
 function finish(){
+  setBack(() => goHome()); navEnter(1);
   if (S && TYPES[S.type]) LS.set(K_PROG + S.type, null);   // 本轮结束，清掉该题型进度
   topInfo.textContent = "本轮完成";
   const total = S.deck.length;
@@ -800,6 +876,7 @@ function finish(){
 
 /* ---------- 错题本 ---------- */
 function wrongBook(){
+  setBack(() => goHome()); navEnter(1);
   topInfo.textContent = "错题本";
   updateBadge();
   const items = liveMistakeIds().map(id => QB.find(q => q.id === id)).filter(Boolean);
@@ -833,6 +910,7 @@ function wrongBook(){
   if (p) p.onclick = () => {
     S = { type: "mixed", ch: "all", from: "mistakes", deck: shuffle(items.slice()), idx: 0,
           right: 0, wrong: 0, wrongList: [], picked: [], revealed: false };
+    setBack(guarded(wrongBook)); navEnter(2);
     showQuestion();
   };
   const c = $("#mbClear");
@@ -843,6 +921,7 @@ function wrongBook(){
 /* 从错题本点条目：直接看这一题的界面二 */
 function openOne(q){
   if (!q) return;
+  setBack(() => wrongBook()); navEnter(2);
   S = { type: q.type, chap: q.chap, from: "book", deck: [q], idx: 0, right: 0, wrong: 0,
         wrongList: [], picked: [], revealed: true };
   topInfo.textContent = "错题回顾";
@@ -885,6 +964,7 @@ function openOne(q){
 /* ---------- 教学要求（教学日历） ---------- */
 const LV_NAME = { master: "掌握", familiar: "熟悉", know: "了解" };
 function syllabusView(){
+  setBack(() => goHome()); navEnter(1);
   S = null;
   topInfo.textContent = "教学要求";
   const chapCount = id => QB.filter(q => q.chap === id).length;
@@ -940,14 +1020,17 @@ function syllabusView(){
 
 /* ---------- 顶部按钮 ---------- */
 $("#mbBtn").onclick = () => {
-  if (S && S.idx < S.deck.length && !confirm("退出本次练习，进入错题本？")) return;
+  if (S && S.from !== "book" && S.idx < S.deck.length && !confirm("退出本次练习，进入错题本？")) return;
   S = null; wrongBook();
 };
-backBtn.onclick = () => {
-  if (S && S.idx < S.deck.length){ if (confirm("退出本次练习，回到首页？")) goHome(); return; }
-  // 已在本页首页 → 回到学习小站
-  if (document.querySelector(".card.home")){ location.href = "../"; return; }
+$("#homeBtn").onclick = () => {
+  if (S && S.from !== "book" && S.idx < S.deck.length && NAV_DEPTH > 0 && !confirm("退出本次练习，回到首页？")) return;
   goHome();
+};
+backBtn.onclick = () => {
+  // 已在本页首页（层级 0）→ 回到学习小站；其余按分级退一层
+  if (NAV_DEPTH <= 0 && !BACK){ location.href = "../"; return; }
+  navBack();
 };
 document.addEventListener("keydown", e => {
   if (!S) return;
