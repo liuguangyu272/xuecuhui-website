@@ -1125,7 +1125,11 @@ $("#homeBtn").onclick = () => {
   goHome();
 };
 $("#tocBtn").onclick = openTocSheet;
-backBtn.onclick = () => navBack();
+backBtn.onclick = () => {
+  // 已在本页首页（层级 0）→ 回到小帮手页面；其余按分级退一层
+  if (NAV_DEPTH <= 0 && !BACK){ location.href = "../tools.html"; return; }
+  navBack();
+};
 document.addEventListener("keydown", e => {
   if (!S) return;
   if (e.key === "ArrowRight" && $("#bNext")) $("#bNext").click();
