@@ -788,9 +788,18 @@
    "tone": "b",
    "status": "online",
    "href": "jicai/"
+  },
+  {
+   "id": "t6",
+   "name": "校内资料共享站",
+   "desc": "按专业、年级与课程整理的校内学习资料共享平台，支持检索与上传；游客可浏览，学号登录后可上传资料。",
+   "mark": "共享",
+   "tone": "c",
+   "status": "online",
+   "href": "https://cpu-study.app.workbuddy.host/?sharecode=Y4U2CE6HO6"
   }
  ],
- "updatedAt": "2026-12-25T01:27:04.691038",
+ "updatedAt": "2026-12-26T09:17:17.733037",
  "exams": [
   {
    "id": "x1797947626178",
