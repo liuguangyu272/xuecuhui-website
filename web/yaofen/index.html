@@ -360,7 +360,7 @@ const chapLabel = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.s
 const chapFull = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.name}` : c.name; };
 
 /* ---------- 旧 id → 新 id（2026-12-25 迁移；错题本里存的是旧编号） ---------- */
-const ID_MAP = (() => { const m = {}; QB.forEach(q => { if (q.oldId) m[q.oldId] = q.id }); return m; })();
+const ID_MAP = (() => { const m = {}; QB.forEach(q => { if (q.oldId) m[q.oldId] = q.id; if (q.wasId) m[q.wasId] = q.id }); return m; })();
 const ID_SET = (() => { const s = {}; QB.forEach(q => { s[q.id] = 1 }); return s; })();
 (function migrateStoredIds(){
   const a = LS.get(K_MISTAKE, []);
