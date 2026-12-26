@@ -277,8 +277,8 @@
       "bytes": 45230
     },
     "resources/editor/content_data.js": {
-      "sha256": "7e36896de2ccdfa6a1bab6400e5f574221bb19d27a28d9d629a534ef5101665b",
-      "bytes": 591126
+      "sha256": "e8a7718b98584d8b55fdbf0816dd01b84c03b15e8d116fd0b59a8c46fd536a36",
+      "bytes": 589258
     },
     "resources/editor/yaohua/img/useful/alfentanil.png": {
       "sha256": "c62fa7815c84e701072bba2fb636bad79a288053a79ea13596b9c588333719de",
@@ -557,28 +557,28 @@
       "bytes": 130200
     },
     "resources/question-banks/yaoji/data_blank.js": {
-      "sha256": "daa14dbe35caf2eda7486e5e7e1300a008fdf2de51e5241e0c284b8eae0b5739",
-      "bytes": 65878
+      "sha256": "e79e78ea79a27f7b5e09fd2d2f6a8c635bb9dd729c9359ef9a593c7d67b05e62",
+      "bytes": 65761
     },
     "resources/question-banks/yaoji/data_calc.js": {
-      "sha256": "6a367addd38391d1a71f4d29c7e39e5b2f6d38d31c8361268074741ed263646c",
-      "bytes": 2833
+      "sha256": "bcb7cd8bdeffeb74088f101713720a452a1b5bfc45f9431ed679bbbf894b94c6",
+      "bytes": 2848
     },
     "resources/question-banks/yaoji/data_choice.js": {
-      "sha256": "77c0f9ed14a00f632061973dcc9a7a9041a8d4b2d5b702bbc9311ba8dfda67f8",
-      "bytes": 211101
+      "sha256": "bd775d49eed4e600067cad857628159a660e24bba637e05c1e93e010c1797a36",
+      "bytes": 205003
     },
     "resources/question-banks/yaoji/data_qa.js": {
-      "sha256": "524da9c97a6c00f7cfc0bb754e273a51d3154b760278839fe18b67a06a29270d",
-      "bytes": 83426
+      "sha256": "a87b62f15b514c95acaa0d309d371908dc57a57c56b1abfc8ba2ca2780789db7",
+      "bytes": 82485
     },
     "resources/question-banks/yaoji/data_rx.js": {
-      "sha256": "330644bcc3b5d0af656e9d0f1ae7b3fb3d5492b25724104795a1f6b241e5d85b",
-      "bytes": 26540
+      "sha256": "22635ecd7cfe09ee9ddc2d1965e54fe64868f88dce3b537f8ec52f0d81393d95",
+      "bytes": 26919
     },
     "resources/question-banks/yaoji/data_term.js": {
-      "sha256": "fb9b526f73d9739ae58cce75646cb6ee831b68c5c7d3418bf73ca32440c7330d",
-      "bytes": 23172
+      "sha256": "2a3e0bfe907360586b098509a921fe75368f932a20717a53a0fcff34cfd947af",
+      "bytes": 21793
     }
   }
 }
