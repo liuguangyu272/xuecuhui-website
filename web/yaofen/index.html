@@ -53,12 +53,45 @@
   }
   .topbtn.empty{color:var(--sub)}
   .topbtn.empty .badge{background:#b9c2cc}
-  @media (max-width: 350px){
-    .topbar{gap:4px; padding-left:8px; padding-right:8px}
+  .topbtn .mbtxt{display:inline}
+  @media (max-width: 430px){
+    .topbar{gap:5px; padding-left:8px; padding-right:8px}
     .backbtn{padding:7px 8px; font-size:13px}
     .backbtn.homebtn{padding:7px 7px}
-    .topbtn{padding:7px 7px; font-size:12.5px}
-    .topinfo{font-size:12.5px}
+    .topbtn{padding:7px 7px}
+    .topbtn .mbtxt{display:none}
+  }
+  /* ---------- 总览抽屉（吸收药化答题页目录） ---------- */
+  .sheet-mask{position:fixed; inset:0; background:rgba(18,28,42,.38); z-index:50; opacity:0; transition:opacity .2s; -webkit-tap-highlight-color:transparent}
+  .sheet-mask.show{opacity:1}
+  .sheet{position:fixed; left:0; right:0; bottom:0; z-index:51; background:#fff; border-radius:18px 18px 0 0;
+    padding:14px 14px calc(14px + env(safe-area-inset-bottom)); transform:translateY(104%); transition:transform .24s ease;
+    max-width:600px; margin:0 auto; box-shadow:0 -8px 30px rgba(18,28,42,.18)}
+  .sheet.show{transform:translateY(0)}
+  .sheet-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
+  .sheet-head b{font-size:16px}
+  .sheet-head span{color:var(--sub); font-size:12.5px; font-variant-numeric:tabular-nums}
+  .toc-list{display:flex; flex-direction:column; gap:6px; overflow-y:auto; -webkit-overflow-scrolling:touch; max-height:56vh; padding:2px}
+  .toc-item{display:flex; align-items:center; gap:10px; width:100%; background:#f7f8fa; border:1px solid #e6e9ee;
+    border-radius:12px; padding:9px 10px; text-align:left; font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .toc-item:active{transform:scale(.99)}
+  .toc-item.on{background:#eaf2ff; border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue)}
+  .toc-idx{flex:0 0 26px; height:26px; border-radius:50%; background:#fff; border:1px solid #dfe4ea; display:grid; place-items:center; font-size:12px; color:var(--sub); font-variant-numeric:tabular-nums}
+  .toc-item.on .toc-idx{background:var(--blue); color:#fff; border-color:var(--blue)}
+  .toc-name{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.35; font-size:13.5px; font-weight:600}
+  .toc-name small{color:#8b949e; font-size:11px; font-weight:400; margin-top:1px}
+  .toc-badge{flex:0 0 auto; font-size:11px; border-radius:20px; padding:1px 8px; background:#eef1f4; color:#7b8694}
+  .toc-badge.ok{background:#e6f4ea; color:#137333}
+  .toc-badge.bad{background:#fce8e6; color:#c5221f}
+  .sheet-actions{display:flex; gap:10px; margin-top:10px}
+  .sheet-actions .btn{flex:1}
+  @media (max-width: 350px){
+    .topbar{gap:3px; padding-left:7px; padding-right:7px}
+    #tocBtn{padding:7px 5px; font-size:12.5px}
+    .backbtn{padding:7px 7px; font-size:12.5px}
+    .backbtn.homebtn{padding:7px 6px}
+    .topbtn{padding:7px 6px; font-size:12.5px}
+    .topinfo{font-size:12px}
   }
 
   /* ---------- layout ---------- */
@@ -276,8 +309,9 @@
 <div class="topbar">
   <button class="backbtn" id="backBtn">← 返回</button>
   <button class="backbtn homebtn" id="homeBtn" aria-label="回到首页" title="一键回到首页">首页</button>
+  <button class="backbtn" id="tocBtn" aria-label="总览" title="总览" style="display:none; padding:7px 8px; font-size:13px; font-weight:700; line-height:1.15">☰ 总览</button>
   <div class="topinfo" id="topInfo">济群-药分</div>
-  <button class="topbtn empty" id="mbBtn">错题本 <span class="badge" id="mbCount">0</span></button>
+  <button class="topbtn empty" id="mbBtn"><span class="mbtxt">错题本</span> <span class="badge" id="mbCount">0</span></button>
 </div>
 
 <div class="stage" id="stage"></div>
@@ -400,6 +434,58 @@ function liveMistakeIds(){
 
 let S = null;   // 会话状态
 
+/* ---------- 总览抽屉（吸收药化答题页目录做法） ---------- */
+function syncTocBtn(){
+  const b = $("#tocBtn");
+  if (!b) return;
+  b.style.display = (S && S.from !== "book" && S.idx < S.deck.length) ? "" : "none";
+}
+const escT = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function tocItemLabel(q, i){
+  const st = S.seen ? S.seen[i] : undefined;
+  const t = typeOf(q);
+  const txt = String(q.q || "").replace(/\s+/g, " ").trim();
+  const short = txt.length > 28 ? txt.slice(0, 28) + "…" : txt;
+  const badge = st === 1 ? '<span class="toc-badge ok">对</span>' : st === 0 ? '<span class="toc-badge bad">错</span>' : '<span class="toc-badge">未答</span>';
+  return `<button class="toc-item${i === S.idx ? " on" : ""}" data-i="${i}">
+      <span class="toc-idx">${i + 1}</span>
+      <span class="toc-name">${escT(short) || "（空）"}<small>${t.name} · ${escT(chapLabel(q))}</small></span>${badge}
+    </button>`;
+}
+function openTocSheet(){
+  if (!S || !S.deck || !S.deck.length) return;
+  const done = S.seen ? Object.keys(S.seen).length : 0;
+  const mask = document.createElement("div");
+  mask.className = "sheet-mask";
+  const sheet = document.createElement("div");
+  sheet.className = "sheet";
+  sheet.innerHTML = `
+    <div class="sheet-head"><b>总览</b><span>已作答 ${done} / ${S.deck.length} · 点任意一题跳转</span></div>
+    <div class="toc-list">${S.deck.map(tocItemLabel).join("")}</div>
+    <div class="sheet-actions"><button class="btn btn-plain" id="tocClose">关闭</button></div>`;
+  document.body.append(mask, sheet);
+  requestAnimationFrame(() => { mask.classList.add("show"); sheet.classList.add("show"); });
+  const cur = sheet.querySelector(".toc-item.on");
+  if (cur) cur.scrollIntoView({ block: "center" });
+  const close = () => {
+    mask.classList.remove("show"); sheet.classList.remove("show");
+    setTimeout(() => { mask.remove(); sheet.remove(); }, 240);
+  };
+  mask.onclick = close;
+  $("#tocClose").onclick = close;
+  sheet.querySelectorAll(".toc-item").forEach(b => {
+    b.onclick = () => {
+      const i = Number(b.dataset.i);
+      close();
+      if (i === S.idx) return;
+      const seenBefore = !!(S.seen && S.seen[i] !== undefined);   // 看过的题回看，不重复计数
+      if (S.idx < S.deck.length) saveProgress();
+      S.idx = i;
+      showQuestion(seenBefore);
+    };
+  });
+}
+
 /* ---------- 返回分级 + 一键回首页（吸收药化 2026-12 做法） ----------
    层级：0 首页 → 1 错题本 / 教学要求 / 答题 → 2 错题回顾（从错题本点开的单题）
    - 每个视图入口自己声明「上一层」：setBack(fn) + navEnter(层级)；
@@ -497,6 +583,7 @@ function goHome(keepScroll){
   const prevCard = $(".card.home");
   const keepTop = keepScroll && prevCard ? prevCard.scrollTop : 0;
   S = null;
+  syncTocBtn();
   navReset(); setBack(null);
   topInfo.textContent = "济群-药分";
   const total = QB.length, mb = liveMistakeIds().length;
@@ -623,7 +710,7 @@ const scopeOf = (type, chaps, deckSel) => [type, (chaps || []).join("+") || "all
 function saveProgress(){
   if (!S || !TYPES[S.type] || !S.scope) return;
   LS.set(K_PROG + S.type, { scope: S.scope, ids: S.deck.map(q => q.id), idx: S.idx,
-    right: S.right, wrong: S.wrong, from: S.from, chaps: S.chaps });
+    right: S.right, wrong: S.wrong, from: S.from, chaps: S.chaps, seen: S.seen || {} });
 }
 function startSession(type, chaps, deckSel){
   const deck = deckFor(type, chaps, deckSel);
@@ -640,7 +727,7 @@ function startSession(type, chaps, deckSel){
       const goOn = confirm(`上次《${TYPES[type].name}》做到第 ${saved.idx + 1} / ${d.length} 题，接着做吗？\n\n确定＝接着上次　　取消＝从头开始`);
       if (goOn){
         S = { type, chaps, from: deckSel, scope, deck: d, idx: saved.idx,
-              right: saved.right || 0, wrong: saved.wrong || 0, wrongList: [], picked: [], revealed: false };
+              right: saved.right || 0, wrong: saved.wrong || 0, wrongList: [], picked: [], revealed: false, seen: saved.seen || {} };
         setBack(guarded(goHome)); navEnter(1);
         showQuestion();
         return;
@@ -650,15 +737,17 @@ function startSession(type, chaps, deckSel){
   }
   const ordered = HOME.order === "seq" ? deck.slice() : shuffle(deck);
   S = { type, chaps, from: deckSel, scope, deck: ordered, idx: 0, right: 0, wrong: 0,
-        wrongList: [], picked: [], revealed: false };
+        wrongList: [], picked: [], revealed: false, seen: {} };
   setBack(guarded(goHome)); navEnter(1);
   showQuestion();
 }
 
 /* ---------- 界面一：题目 ---------- */
-function showQuestion(){
+function showQuestion(review){
   const q = S.deck[S.idx], t = typeOf(q);
+  S.review = !!review;
   S.picked = []; S.revealed = false;
+  syncTocBtn();
   topInfo.textContent = `${S.idx + 1} / ${S.deck.length} · ${t.name}`;
   saveProgress();
 
@@ -688,6 +777,7 @@ function showQuestion(){
         <span class="pill">${t.name}</span>
         <span class="pill ${q.type === "calc" ? "a" : ""}">${chapLabel(q)}</span>
         ${hasMistake(q.id) ? `<span class="pill r">错题本中</span>` : ""}
+        ${S.review ? `<span class="pill">回看 · 不重复计数</span>` : ""}
       </div>
       <div class="qbody">
         <div class="qtext">${q.q}</div>
@@ -739,6 +829,9 @@ function reveal(correct, selfEval){
   const q = S.deck[S.idx];
   S.revealed = true;
 
+  if (S.review){ showAnswer(correct, selfEval); return; }   // 回看：不计数、不改错题本
+  if (!S.seen) S.seen = {};
+  S.seen[S.idx] = correct ? 1 : 0;
   const wasMistake = hasMistake(q.id);
   if (correct){
     S.right++;
@@ -845,6 +938,7 @@ function next(){
 
 /* ---------- 完成页 ---------- */
 function finish(){
+  syncTocBtn();
   setBack(() => goHome()); navEnter(1);
   if (S && TYPES[S.type]) LS.set(K_PROG + S.type, null);   // 本轮结束，清掉该题型进度
   topInfo.textContent = "本轮完成";
@@ -876,6 +970,7 @@ function finish(){
 
 /* ---------- 错题本 ---------- */
 function wrongBook(){
+  syncTocBtn();
   setBack(() => goHome()); navEnter(1);
   topInfo.textContent = "错题本";
   updateBadge();
@@ -921,6 +1016,7 @@ function wrongBook(){
 /* 从错题本点条目：直接看这一题的界面二 */
 function openOne(q){
   if (!q) return;
+  syncTocBtn();
   setBack(() => wrongBook()); navEnter(2);
   S = { type: q.type, chap: q.chap, from: "book", deck: [q], idx: 0, right: 0, wrong: 0,
         wrongList: [], picked: [], revealed: true };
@@ -964,6 +1060,7 @@ function openOne(q){
 /* ---------- 教学要求（教学日历） ---------- */
 const LV_NAME = { master: "掌握", familiar: "熟悉", know: "了解" };
 function syllabusView(){
+  syncTocBtn();
   setBack(() => goHome()); navEnter(1);
   S = null;
   topInfo.textContent = "教学要求";
@@ -1027,6 +1124,7 @@ $("#homeBtn").onclick = () => {
   if (S && S.from !== "book" && S.idx < S.deck.length && NAV_DEPTH > 0 && !confirm("退出本次练习，回到首页？")) return;
   goHome();
 };
+$("#tocBtn").onclick = openTocSheet;
 backBtn.onclick = () => navBack();
 document.addEventListener("keydown", e => {
   if (!S) return;
