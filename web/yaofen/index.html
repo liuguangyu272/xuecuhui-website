@@ -279,6 +279,7 @@
 <script src="data_qa.js"></script>
 <script src="data_calc.js"></script>
 <script>
+window.QB = window.QB || [];
 const $ = (s, r) => (r || document).querySelector(s);
 const stage = $("#stage"), topInfo = $("#topInfo"), backBtn = $("#backBtn");
 
@@ -314,7 +315,7 @@ function removeMistake(id){
   updateBadge();
 }
 function updateBadge(){
-  const n = mistakeIds().length, b = $("#mbBtn"), c = $("#mbCount");
+  const n = liveMistakeIds().length, b = $("#mbBtn"), c = $("#mbCount");
   if (!b || !c) return;
   c.textContent = n;
   b.classList.toggle("empty", n === 0);
@@ -359,19 +360,33 @@ const chapOf = q => CHAP_BY_ID[q.chap] || {no:0, wk:"—", name:"未分类", sho
 const chapLabel = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.short}` : c.short; };
 const chapFull = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.name}` : c.name; };
 
-/* ---------- 旧 id → 新 id（2026-12-25 迁移；错题本里存的是旧编号） ---------- */
+/* ---------- 旧 id → 新 id（2026-12-25 迁移；错题本里存的是旧编号） ----------
+   2026-12-26 修正：迁移只在题库完整加载时做，且只换号 / 去重，不删除任何条目。
+   - 某份 data_*.js 没加载成功时 QB 会少题，此时整段跳过，等下次完整加载再迁；
+   - 映射不到的题号原样保留（可能是旧号，也可能是已删题目的遗留号），不丢；
+   - 首次改写前把原始数组另存到 K_BACKUP（{pfx}_mistakes_bak），可人工回滚。 */
+const QB_TOTAL = 196;   // data_*.js 全部加载后的题目数（题库增删后同步改）
+const K_BACKUP = K_MISTAKE + "_bak";
 const ID_MAP = (() => { const m = {}; QB.forEach(q => { if (q.oldId) m[q.oldId] = q.id; if (q.wasId) m[q.wasId] = q.id }); return m; })();
 const ID_SET = (() => { const s = {}; QB.forEach(q => { s[q.id] = 1 }); return s; })();
+function liveMistakeIds(){
+  const ids = mistakeIds().filter(x => typeof x === "string");
+  return ids.filter((id, i) => ids.indexOf(id) === i && QB.some(q => q.id === id));
+}
 (function migrateStoredIds(){
   const a = LS.get(K_MISTAKE, []);
   if (!Array.isArray(a) || !a.length) return;
+  if (QB.length < QB_TOTAL) return;          // 题库不完整：不碰本地错题本
   const next = []; let changed = false;
   a.forEach(x => {
-    const v = ID_MAP[x] || x;
-    if (v !== x || !ID_SET[v]) changed = true;
-    if (ID_SET[v] && !next.includes(v)) next.push(v);
+    if (typeof x !== "string" || !x){ changed = true; return; }
+    const v = ID_MAP[x] || x;                // 查不到映射就保留原号
+    if (v !== x) changed = true;
+    if (!next.includes(v)) next.push(v); else changed = true;
   });
-  changed && LS.set(K_MISTAKE, next);
+  if (!changed) return;
+  if (!LS.get(K_BACKUP, null)) LS.set(K_BACKUP, a);   // 迁移前快照，只写一次
+  LS.set(K_MISTAKE, next);
 })();
 
 let S = null;   // 会话状态
@@ -411,7 +426,7 @@ function goHome(keepScroll){
   const keepTop = keepScroll && prevCard ? prevCard.scrollTop : 0;
   S = null;
   topInfo.textContent = "济群-药分";
-  const total = QB.length, mb = mistakeIds().length;
+  const total = QB.length, mb = liveMistakeIds().length;
   const scopeN = deckFor(null, HOME.chaps, HOME.deck).length;
   const picked = HOME.chaps.map(id => CHAP_BY_ID[id]);
 
@@ -465,6 +480,7 @@ function goHome(keepScroll){
     <div class="card home">
       <h1 class="title">🧪 济群-药分学习平台</h1>
       <p class="sub">《药物分析》第 9 版 · 共 ${total} 题 · 错题本 ${mb} 题</p>
+      ${QB.length < QB_TOTAL ? `<div style="margin:0 0 12px;padding:10px 12px;border:1px solid #f0c36d;background:#fff8e8;color:#8a5a00;border-radius:10px;font-size:13px;line-height:1.6">⚠ 题库未加载完整（已载入 ${QB.length} / ${QB_TOTAL} 题）。请检查网络后刷新本页；此状态下错题本不会被改动。</div>` : ""}
       <div class="toolrow"><button class="toolbtn" id="sylBtn">📋 教学要求（教学日历）</button></div>
 
       <div class="grp-label">范围</div>
@@ -786,7 +802,7 @@ function finish(){
 function wrongBook(){
   topInfo.textContent = "错题本";
   updateBadge();
-  const items = mistakeIds().map(id => QB.find(q => q.id === id)).filter(Boolean);
+  const items = liveMistakeIds().map(id => QB.find(q => q.id === id)).filter(Boolean);
   const rows = items.length
     ? `<div class="mb-list">${items.map(q => `
         <div class="mb-item" data-id="${q.id}">
