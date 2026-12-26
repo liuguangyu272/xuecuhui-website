@@ -647,6 +647,8 @@ function renderHomeTools() {
   const box = document.getElementById('toolGrid');
   if (!box) return;
   const list = homeTools();
+  const countEl = document.getElementById('toolCount');
+  if (countEl) countEl.textContent = '共 ' + list.filter(t => t.status !== 'soon').length + ' 个已上线工具';
 
   box.innerHTML = list.map(t => `
     <a class="tool ${t.status === 'soon' ? 'tool--soon' : ''}" href="${esc(t.href || '#')}"
@@ -673,6 +675,22 @@ function renderHomeTools() {
       }
     });
   });
+}
+
+
+function renderToolsEntry() {
+  const online = homeTools().filter(t => t.status !== 'soon');
+  if (!online.length) return;
+  const desc = document.getElementById('toolsEntryDesc');
+  if (desc) desc.textContent = '已上线 ' + online.length + ' 个：' + online.map(t => t.name).join('、') + '。按使用频率排列，持续增加。';
+  const marks = document.getElementById('toolsEntryMarks');
+  if (marks) {
+    const tones = ['a', 'b', 'c', 'd'];
+    marks.innerHTML = online.slice(0, 5).map((t, i) => {
+      const tone = tones.includes(t.tone) ? t.tone : tones[i % tones.length];
+      return `<span class="tools-entry__mark tools-entry__mark--${tone}">${esc(t.mark || String(t.name || '').slice(0, 2))}</span>`;
+    }).join('');
+  }
 }
 
 /* ---------- 公告全览页 ---------- */
@@ -979,6 +997,7 @@ function renderPublicContent() {
   renderHomeNotices(4);
   renderHomeActivities();
   renderHomeTools();
+  renderToolsEntry();
   renderHomeExamSubjects();
   renderFooter();
   renderDepartments();
