@@ -277,8 +277,8 @@
       "bytes": 45230
     },
     "resources/editor/content_data.js": {
-      "sha256": "114d5ddf158c5b07475dbc01342319596424e008d5c0cb0773d1c577ed9b34ba",
-      "bytes": 591017
+      "sha256": "7e36896de2ccdfa6a1bab6400e5f574221bb19d27a28d9d629a534ef5101665b",
+      "bytes": 591126
     },
     "resources/editor/yaohua/img/useful/alfentanil.png": {
       "sha256": "c62fa7815c84e701072bba2fb636bad79a288053a79ea13596b9c588333719de",
@@ -537,20 +537,20 @@
       "bytes": 793102
     },
     "resources/question-banks/yaofen/data_blank.js": {
-      "sha256": "41b283f7dcdaa2df6c4b710856cc0308db8eec1ec7e22e63119f25b88539a98a",
-      "bytes": 14398
+      "sha256": "3eafd3aec75a6d24ec87f1b9bc987ded0a6af950fe9c67d5b4e2830cd858c290",
+      "bytes": 15038
     },
     "resources/question-banks/yaofen/data_calc.js": {
-      "sha256": "09e6515e7eca9089e15fe2e8b287574f32ba20e091f30c4e69853c57a68d17de",
-      "bytes": 21679
+      "sha256": "97de4aead42fb680a1c6ed4b2550214ee28c1a8d1dac39b7988bada6d19bef3f",
+      "bytes": 22354
     },
     "resources/question-banks/yaofen/data_choice.js": {
-      "sha256": "6c64f79169cca049739e18ad9a4b8860dee97d15171a4b8fec0e93a8ee229e28",
-      "bytes": 28187
+      "sha256": "9054bb3a5f320eb0700b463e6da8b21239ad17db1cfa34fceb882020da455ed7",
+      "bytes": 29504
     },
     "resources/question-banks/yaofen/data_qa.js": {
-      "sha256": "67ce8c133f23c396fde76173ca00bc3d1a017ac0a8c84f41c48391cac780174d",
-      "bytes": 34562
+      "sha256": "cc5ae232adcd5192cc623e1ccc763610e30e133867f9cdf0d0a14e1794d86f20",
+      "bytes": 35438
     },
     "resources/question-banks/yaohua/molecules.js": {
       "sha256": "ce0c944f59ebd5b8bb758cd5abc61c7ed4774c8997c4448d38944f5c83d85976",
