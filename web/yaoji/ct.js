@@ -575,7 +575,7 @@
     root.hidden = true;
     document.documentElement.classList.remove("ct-open");
     rebuildQB(published);
-    if (typeof goHome === "function"){ try { goHome(); } catch (e) {} }
+    if (typeof goHome === "function"){ try { goHome(false, true); } catch (e) {} }
   }
 
   document.addEventListener("click", function(e){

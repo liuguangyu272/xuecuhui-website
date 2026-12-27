@@ -604,9 +604,44 @@ function deckFor(type, chaps, from){
   return d;
 }
 
-function goHome(keepScroll){
+/* ---------- 回退位置记忆（参照药化：离开长列表再回来，停在原来位置） ---------- */
+const SCROLL_POS = { home: 0, book: 0, syl: 0 };
+let CUR_VIEW = "home";
+function curScrollEl(){
+  if (CUR_VIEW === "home" || CUR_VIEW === "book"){
+    const c = $(".card.home");
+    return c && !c.classList.contains("center") ? c : null;
+  }
+  if (CUR_VIEW === "syl") return $(".card.scr");
+  if (CUR_VIEW === "quiz") return $(".qbody");
+  return null;
+}
+function snapshotScroll(){
+  const el = curScrollEl();
+  if (el && Object.prototype.hasOwnProperty.call(SCROLL_POS, CUR_VIEW)) SCROLL_POS[CUR_VIEW] = el.scrollTop || 0;
+}
+function applyViewScroll(view, y){
+  const apply = () => {
+    let el = null;
+    if (view === "home" || view === "book"){
+      const c = $(".card.home");
+      el = c && !c.classList.contains("center") ? c : null;
+    } else if (view === "syl") el = $(".card.scr");
+    if (el) el.scrollTop = y || 0;
+  };
+  apply();
+  requestAnimationFrame(apply);
+  clearTimeout(applyViewScroll._t);
+  applyViewScroll._t = setTimeout(apply, 80);
+}
+function goHomeBack(){ goHome(false, true); }
+
+function goHome(keepScroll, restoreScroll){
   const prevCard = $(".card.home");
-  const keepTop = keepScroll && prevCard ? prevCard.scrollTop : 0;
+  const prevTop = prevCard ? prevCard.scrollTop : 0;
+  snapshotScroll();
+  const keepTop = keepScroll && prevCard ? prevTop : (restoreScroll ? (SCROLL_POS.home || 0) : 0);
+  CUR_VIEW = "home";
   S = null;
   syncTocBtn();
   navReset(); setBack(null);
@@ -727,6 +762,7 @@ function goHome(keepScroll){
 
   const card = $(".card.home");
   if (card) card.scrollTop = keepTop;
+  if (restoreScroll) applyViewScroll("home", keepTop);
   updateBadge();
 }
 
@@ -753,7 +789,7 @@ function startSession(type, chaps, deckSel){
       if (goOn){
         S = { type, chaps, from: deckSel, scope, deck: d, idx: saved.idx,
               right: saved.right || 0, wrong: saved.wrong || 0, wrongList: [], picked: [], revealed: false, seen: saved.seen || {} };
-        setBack(guarded(goHome)); navEnter(1);
+        setBack(guarded(goHomeBack)); navEnter(1);
         showQuestion();
         return;
       }
@@ -763,12 +799,14 @@ function startSession(type, chaps, deckSel){
   const ordered = HOME.order === "seq" ? deck.slice() : shuffle(deck);
   S = { type, chaps, from: deckSel, scope, deck: ordered, idx: 0, right: 0, wrong: 0,
         wrongList: [], picked: [], revealed: false, seen: {} };
-  setBack(guarded(goHome)); navEnter(1);
+  setBack(guarded(goHomeBack)); navEnter(1);
   showQuestion();
 }
 
 /* ---------- 界面一：题目 ---------- */
 function showQuestion(review){
+  snapshotScroll();
+  CUR_VIEW = "quiz";
   const q = S.deck[S.idx], t = typeOf(q);
   S.review = !!review;
   S.picked = []; S.revealed = false;
@@ -963,8 +1001,10 @@ function next(){
 
 /* ---------- 完成页 ---------- */
 function finish(){
+  snapshotScroll();
+  CUR_VIEW = "done";
   syncTocBtn();
-  setBack(() => goHome()); navEnter(1);
+  setBack(() => goHome(false, true)); navEnter(1);
   if (S && TYPES[S.type]) LS.set(K_PROG + S.type, null);   // 本轮结束，清掉该题型进度
   topInfo.textContent = "本轮完成";
   const total = S.deck.length;
@@ -984,7 +1024,7 @@ function finish(){
         <button class="btn btn-plain" id="bHome">回到首页</button>
       </div>
     </div>`;
-  $("#bHome").onclick = goHome;
+  $("#bHome").onclick = () => goHome(false, true);
   const r = $("#bRetry");
   if (r) r.onclick = () => {
     S.deck = shuffle(S.wrongList.slice());
@@ -994,9 +1034,11 @@ function finish(){
 }
 
 /* ---------- 错题本 ---------- */
-function wrongBook(){
+function wrongBook(restore){
+  snapshotScroll();
+  CUR_VIEW = "book";
   syncTocBtn();
-  setBack(() => goHome()); navEnter(1);
+  setBack(() => goHome(false, true)); navEnter(1);
   topInfo.textContent = "错题本";
   updateBadge();
   const items = liveMistakeIds().map(id => QB.find(q => q.id === id)).filter(Boolean);
@@ -1024,25 +1066,29 @@ function wrongBook(){
     el.onclick = () => openOne(QB.find(x => x.id === el.dataset.id));
   });
   stage.querySelectorAll(".rm").forEach(b => {
-    b.onclick = e => { e.stopPropagation(); removeMistake(b.dataset.id); wrongBook() };
+    b.onclick = e => { e.stopPropagation(); removeMistake(b.dataset.id); wrongBook(true) };
   });
   const p = $("#mbPractice");
   if (p) p.onclick = () => {
     S = { type: "mixed", ch: "all", from: "mistakes", deck: shuffle(items.slice()), idx: 0,
           right: 0, wrong: 0, wrongList: [], picked: [], revealed: false };
-    setBack(guarded(wrongBook)); navEnter(2);
+    setBack(guarded(() => wrongBook(true))); navEnter(2);
     showQuestion();
   };
   const c = $("#mbClear");
-  if (c) c.onclick = () => { if (confirm("清空错题本？")){ LS.set(K_MISTAKE, []); updateBadge(); wrongBook() } };
-  $("#mbHome").onclick = goHome;
+  if (c) c.onclick = () => { if (confirm("清空错题本？")){ LS.set(K_MISTAKE, []); updateBadge(); wrongBook(true) } };
+  $("#mbHome").onclick = () => goHome(false, true);
+  if (restore) applyViewScroll("book", SCROLL_POS.book);
+  else { const c0 = $(".card.home"); if (c0) c0.scrollTop = 0; }
 }
 
 /* 从错题本点条目：直接看这一题的界面二 */
 function openOne(q){
   if (!q) return;
+  snapshotScroll();
+  CUR_VIEW = "review";
   syncTocBtn();
-  setBack(() => wrongBook()); navEnter(2);
+  setBack(() => wrongBook(true)); navEnter(2);
   S = { type: q.type, chap: q.chap, from: "book", deck: [q], idx: 0, right: 0, wrong: 0,
         wrongList: [], picked: [], revealed: true };
   topInfo.textContent = "错题回顾";
@@ -1069,7 +1115,7 @@ function openOne(q){
         <button class="btn btn-next" id="bBack">返回错题本</button>
       </div>
     </div>`;
-  $("#bBack").onclick = wrongBook;
+  $("#bBack").onclick = () => navBack();
   $("#bMark").onclick = () => {
     const on = !hasMistake(q.id);
     if (on) addMistake(q.id); else removeMistake(q.id);
@@ -1085,8 +1131,10 @@ function openOne(q){
 /* ---------- 教学要求（教学日历） ---------- */
 const LV_NAME = { master: "掌握", familiar: "熟悉", know: "了解" };
 function syllabusView(){
+  snapshotScroll();
+  CUR_VIEW = "syl";
   syncTocBtn();
-  setBack(() => goHome()); navEnter(1);
+  setBack(() => goHome(false, true)); navEnter(1);
   S = null;
   topInfo.textContent = "教学要求";
   const chapCount = id => QB.filter(q => q.chap === id).length;
@@ -1130,7 +1178,7 @@ function syllabusView(){
       <div class="footer-note">教学要求摘自课程教学日历，仅供复习参考</div>
     </div>`;
 
-  $("#sylHome").onclick = () => goHome();
+  $("#sylHome").onclick = () => goHome(false, true);
   stage.querySelectorAll(".syl-chgo").forEach(b => {
     b.onclick = () => {
       HOME.chaps = [b.dataset.chap]; LS.set(K_CHAPS, HOME.chaps);
@@ -1147,7 +1195,7 @@ $("#mbBtn").onclick = () => {
 };
 $("#homeBtn").onclick = () => {
   if (S && S.from !== "book" && S.idx < S.deck.length && NAV_DEPTH > 0 && !confirm("退出本次练习，回到首页？")) return;
-  goHome();
+  goHome(false, true);
 };
 $("#tocBtn").onclick = openTocSheet;
 backBtn.onclick = () => {
