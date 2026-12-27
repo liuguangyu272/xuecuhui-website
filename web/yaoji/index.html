@@ -327,6 +327,7 @@
 <script src="data_calc.js"></script>
 <script src="data_rx.js"></script>
 <script src="patch.js"></script>
+<script src="picks.js"></script>
 <script>
 window.QB = window.QB || [];
 /* ---------- 内容台补丁层：patch.js（window.FJ_CT）覆盖在 data_*.js 之上 ---------- */
@@ -352,6 +353,8 @@ const QB_ORIG_COUNT = QB_ORIG_IDS.size;
   window.QB = out;
 })();
 window.FJ_BASE = QB_ORIG;
+/* 每章精选组（picks.js；文件缺失时为空集合） */
+const PICK_SET = new Set(Array.isArray(window.YJ_PICKS) ? window.YJ_PICKS : []);
 const $ = (s, r) => (r || document).querySelector(s);
 const stage = $("#stage"), topInfo = $("#topInfo"), backBtn = $("#backBtn");
 
@@ -601,6 +604,7 @@ function deckFor(type, chaps, from){
   let d = type ? byType(type) : QB.slice();
   if (chaps && chaps.length) d = d.filter(q => chaps.includes(q.chap));
   if (from === "mistakes") d = d.filter(q => hasMistake(q.id));
+  else if (from === "picks") d = d.filter(q => PICK_SET.has(q.id));
   return d;
 }
 
@@ -706,6 +710,7 @@ function goHome(keepScroll, restoreScroll){
       <div class="grp-label">范围</div>
       <div class="seg" id="deckSeg">
         <button class="${HOME.deck === "all" ? "on" : ""}" data-deck="all">全部题库</button>
+        <button class="${HOME.deck === "picks" ? "on" : ""}" data-deck="picks">精选组</button>
         <button class="${HOME.deck === "mistakes" ? "on" : ""}" data-deck="mistakes">只练错题本</button>
       </div>
 
@@ -776,7 +781,7 @@ function saveProgress(){
 function startSession(type, chaps, deckSel){
   const deck = deckFor(type, chaps, deckSel);
   if (!deck.length){
-    alert(deckSel === "mistakes" ? "该范围暂无错题" : "该章节暂无此类题目");
+    alert(deckSel === "mistakes" ? "该范围暂无错题" : deckSel === "picks" ? "该范围暂无精选题目" : "该章节暂无此类题目");
     return;
   }
   const scope = scopeOf(type, chaps, deckSel);
