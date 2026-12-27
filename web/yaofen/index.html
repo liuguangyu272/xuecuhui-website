@@ -303,6 +303,7 @@
   .lv-know{background:#eaf1f9; color:#3c5f8a}
   .syl-extra .syl-ch{color:var(--sub)}
 </style>
+<link rel="stylesheet" href="ct.css">
 </head>
 <body>
 
@@ -321,8 +322,32 @@
 <script src="data_blank.js"></script>
 <script src="data_qa.js"></script>
 <script src="data_calc.js"></script>
+<script src="patch.js"></script>
 <script>
 window.QB = window.QB || [];
+/* ---------- 内容台补丁层：patch.js（window.FJ_CT）覆盖在 data_*.js 之上 ---------- */
+const QB_ORIG = QB.slice();
+const QB_ORIG_IDS = new Set(QB_ORIG.map(q => q.id));
+const QB_ORIG_COUNT = QB_ORIG_IDS.size;
+(function applyFenjiPatch(){
+  const p = window.FJ_CT;
+  if (!p || typeof p !== "object" || !window.QB) return;
+  const up = (p.upsert && typeof p.upsert === "object") ? p.upsert : {};
+  const rm = new Set(Array.isArray(p.remove) ? p.remove : []);
+  const out = [], seen = new Set();
+  QB_ORIG.forEach(q => {
+    if (!q || !q.id || rm.has(q.id)) return;
+    if (Object.prototype.hasOwnProperty.call(up, q.id)){
+      out.push(Object.assign({}, q, up[q.id]));
+      seen.add(q.id);
+    } else out.push(q);
+  });
+  Object.keys(up).forEach(id => {
+    if (!seen.has(id) && !rm.has(id)) out.push(Object.assign({id: id}, up[id]));
+  });
+  window.QB = out;
+})();
+window.FJ_BASE = QB_ORIG;
 const $ = (s, r) => (r || document).querySelector(s);
 const stage = $("#stage"), topInfo = $("#topInfo"), backBtn = $("#backBtn");
 
@@ -345,7 +370,7 @@ const LS = {
 const K_MISTAKE = "yf_mistakes";
 const K_ORDER = "yf_order";          // 出题顺序：rand 乱序 / seq 顺序
 const K_PROG = "yf_qb_";             // 每题型进度：yf_qb_<type>
-const BUILD = "2026-12-25";           // 页面版本（内容变更时同步改，页脚可见）
+const BUILD = "2026-12-27";           // 页面版本（内容变更时同步改，页脚可见）
 const mistakeIds = () => LS.get(K_MISTAKE, []);
 const hasMistake = id => mistakeIds().includes(id);
 function addMistake(id){
@@ -419,7 +444,7 @@ function liveMistakeIds(){
 (function migrateStoredIds(){
   const a = LS.get(K_MISTAKE, []);
   if (!Array.isArray(a) || !a.length) return;
-  if (QB.length < QB_TOTAL) return;          // 题库不完整：不碰本地错题本
+  if (QB_ORIG_COUNT < QB_TOTAL) return;          // 题库不完整：不碰本地错题本
   const next = []; let changed = false;
   a.forEach(x => {
     if (typeof x !== "string" || !x){ changed = true; return; }
@@ -640,7 +665,7 @@ function goHome(keepScroll){
     <div class="card home">
       <h1 class="title">🧪 济群-药分学习平台</h1>
       <p class="sub">《药物分析》第 9 版 · 共 ${total} 题 · 错题本 ${mb} 题</p>
-      ${QB.length < QB_TOTAL ? `<div style="margin:0 0 12px;padding:10px 12px;border:1px solid #f0c36d;background:#fff8e8;color:#8a5a00;border-radius:10px;font-size:13px;line-height:1.6">⚠ 题库未加载完整（已载入 ${QB.length} / ${QB_TOTAL} 题）。请检查网络后刷新本页；此状态下错题本不会被改动。</div>` : ""}
+      ${QB_ORIG_COUNT < QB_TOTAL ? `<div style="margin:0 0 12px;padding:10px 12px;border:1px solid #f0c36d;background:#fff8e8;color:#8a5a00;border-radius:10px;font-size:13px;line-height:1.6">⚠ 题库未加载完整（已载入 ${QB_ORIG_COUNT} / ${QB_TOTAL} 题）。请检查网络后刷新本页；此状态下错题本不会被改动。</div>` : ""}
       <div class="toolrow"><button class="toolbtn" id="sylBtn">📋 教学要求（教学日历）</button></div>
 
       <div class="grp-label">范围</div>
@@ -668,7 +693,7 @@ function goHome(keepScroll){
 
       <div class="grp-label">选择题型开始</div>
       ${cards}
-      <div class="footer-note">章节按《药物分析》教学日历（2024 级 2026-2027 第一学期 · 杭太俊 第 9 版）归并<br>题库仅供自测，答案以教材与现行药典为准<br>© 2025–2026 杨曦博 · 版权所有 · 侵权必究 · 版本 ${BUILD}</div>
+      <div class="footer-note">章节按《药物分析》教学日历（2024 级 2026-2027 第一学期 · 杭太俊 第 9 版）归并<br>题库仅供自测，答案以教材与现行药典为准<br>© 2025–2026 杨曦博 · 版权所有 · 侵权必究 · 版本 ${BUILD} · <button class="ct-entry" id="ctOpen" type="button">内容台</button></div>
     </div>`;
 
   stage.querySelectorAll("#deckSeg button").forEach(b => {
@@ -1145,5 +1170,6 @@ document.addEventListener("keydown", e => {
 
 goHome();
 </script>
+<script src="ct.js"></script>
 </body>
 </html>
