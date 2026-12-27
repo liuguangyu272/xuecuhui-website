@@ -277,8 +277,8 @@
       "bytes": 45230
     },
     "resources/editor/content_data.js": {
-      "sha256": "8bb33b4779a6ac39ce33dcdca2d6957414564faa60d77d671ab536ae99de4776",
-      "bytes": 592770
+      "sha256": "2694bca5c59aec32d915a5034301e5a990bb9da21dc03b468999a79eb8639a18",
+      "bytes": 799227
     },
     "resources/editor/yaohua/img/useful/alfentanil.png": {
       "sha256": "c62fa7815c84e701072bba2fb636bad79a288053a79ea13596b9c588333719de",
@@ -565,8 +565,8 @@
       "bytes": 3021
     },
     "resources/question-banks/yaoji/data_choice.js": {
-      "sha256": "bd775d49eed4e600067cad857628159a660e24bba637e05c1e93e010c1797a36",
-      "bytes": 205003
+      "sha256": "ec9b9eebec42726347fe337e0c4f08a5315fbc164484d558fffe6f3eea01abe2",
+      "bytes": 411460
     },
     "resources/question-banks/yaoji/data_qa.js": {
       "sha256": "00b10d9b32ad6005b25c93ec306e3ad7a49dd6f528496f16b5219d92a90a43f0",
