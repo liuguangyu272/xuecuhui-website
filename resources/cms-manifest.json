@@ -537,40 +537,40 @@
       "bytes": 793102
     },
     "resources/question-banks/yaofen/data_blank.js": {
-      "sha256": "3eafd3aec75a6d24ec87f1b9bc987ded0a6af950fe9c67d5b4e2830cd858c290",
-      "bytes": 15038
+      "sha256": "4aa0bd89f1ed36c229e7da773e0fb06d8e436a176c7271f00fd494553a8c3705",
+      "bytes": 15271
     },
     "resources/question-banks/yaofen/data_calc.js": {
-      "sha256": "97de4aead42fb680a1c6ed4b2550214ee28c1a8d1dac39b7988bada6d19bef3f",
-      "bytes": 22354
+      "sha256": "c980cd1fe20163a824ce202a54991be8fdc524db1c1de7d718c69a7ad1c6d829",
+      "bytes": 22679
     },
     "resources/question-banks/yaofen/data_choice.js": {
-      "sha256": "9054bb3a5f320eb0700b463e6da8b21239ad17db1cfa34fceb882020da455ed7",
-      "bytes": 29504
+      "sha256": "eb94ea31a4e571080da876216695d7f56a7041cd87aa9880d5a39164315db3bf",
+      "bytes": 29640
     },
     "resources/question-banks/yaofen/data_qa.js": {
-      "sha256": "2acb9e90fbd68ffd8e362dc2adf1e8b92c14d9b25f1c3d6c52b229d23291f8cc",
-      "bytes": 35832
+      "sha256": "fb2b658e4e1a34ff8f27f559552962a95ebde5f9ae7b7464c6f4cfa69ccd1fc2",
+      "bytes": 36413
     },
     "resources/question-banks/yaohua/molecules.js": {
       "sha256": "ce0c944f59ebd5b8bb758cd5abc61c7ed4774c8997c4448d38944f5c83d85976",
       "bytes": 130200
     },
     "resources/question-banks/yaoji/data_blank.js": {
-      "sha256": "f9d2c98a577b7fd2b28db2f9f33d24f74c0d025e796dd2e876334392ebc0554c",
-      "bytes": 65762
+      "sha256": "1eabae4d6ab2fe358f3d8dc152091152dd5a83372240fd1e893114b4e675ed66",
+      "bytes": 66104
     },
     "resources/question-banks/yaoji/data_calc.js": {
       "sha256": "e402eae13e7e18f2c003f96d8db3e60f775226eded050ebe6e5e835862df9b34",
       "bytes": 3021
     },
     "resources/question-banks/yaoji/data_choice.js": {
-      "sha256": "70a1d00d7667dc721ddedbd03e29de4bbe2937f09be6b9de7b0855cc633e88b8",
-      "bytes": 411523
+      "sha256": "736115051eb0627336ddad2b03379877af4581a91ba7530965bd69dad9b57e21",
+      "bytes": 411839
     },
     "resources/question-banks/yaoji/data_qa.js": {
-      "sha256": "f82d2225bb9e6acccfc69019e3414663407d282982303117f8b8d848bb834d43",
-      "bytes": 85620
+      "sha256": "13548a9785ef8c54cc32c16424222802e93078da317f247e35ebc51e79e386ec",
+      "bytes": 85618
     },
     "resources/question-banks/yaoji/data_rx.js": {
       "sha256": "21b14be79de8857c865e87cdd378da1037e8d8b88aac3bdb3ce189957558d06d",
