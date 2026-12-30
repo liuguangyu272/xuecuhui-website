@@ -11,7 +11,7 @@
   const SUBJECT_NAME = SUBJECT === "yj" ? "药剂" : "药分";
   const DRAFT_KEY = SUBJECT + "_ct_draft";
   const OBF_KEY = (function(){ try { return atob("WFkwcTAzNGl3VlFP"); } catch (e) { return ""; } })();
-  const LETTER_BY_TYPE = { single:"S", multi:"M", blank:"B", qa:"Q", calc:"N", term:"T", rx:"R" };
+  const LETTER_BY_TYPE = { single:"S", multi:"M", blank:"B", qa:"Q", short:"J", calc:"N", term:"T", rx:"R" };
 
   const clone = o => JSON.parse(JSON.stringify(o));
   const $id = s => document.getElementById(s);

@@ -5,7 +5,7 @@ const P2 = '/www/wwwroot/xuecuhui/yaofen';
 const P3 = '/www/wwwroot/xuecuhui/yaoji';
 const ROOT = __dirname;
 
-const YF_FILES = ['data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js'];
+const YF_FILES = ['data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js', 'data_zhenti.js'];
 const YJ_FILES = ['data_term.js', 'data_choice.js', 'data_blank.js', 'data_qa.js', 'data_calc.js', 'data_rx.js'];
 
 function readQB(dir, files) {

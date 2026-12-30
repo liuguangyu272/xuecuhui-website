@@ -174,7 +174,7 @@
   }
   .i-single{background:var(--blue)} .i-multi{background:var(--indigo)}
   .i-blank{background:var(--teal)}
-  .i-qa{background:var(--purple)} .i-calc{background:var(--amber)}
+  .i-qa{background:var(--purple)} .i-calc{background:var(--amber)} .i-short{background:#0e7490}
   .modebtn .tx{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
   .modebtn .t{font-size:16.5px; font-weight:800; color:#22303f}
   .modebtn .d{font-size:12.5px; color:var(--sub)}
@@ -322,6 +322,7 @@
 <script src="data_blank.js"></script>
 <script src="data_qa.js"></script>
 <script src="data_calc.js"></script>
+<script src="data_zhenti.js"></script>
 <script src="patch.js"></script>
 <script>
 window.QB = window.QB || [];
@@ -370,7 +371,7 @@ const LS = {
 const K_MISTAKE = "yf_mistakes";
 const K_ORDER = "yf_order";          // 出题顺序：rand 乱序 / seq 顺序
 const K_PROG = "yf_qb_";             // 每题型进度：yf_qb_<type>
-const BUILD = "2026-12-27";           // 页面版本（内容变更时同步改，页脚可见）
+const BUILD = "2026-12-30";           // 页面版本（内容变更时同步改，页脚可见）
 const mistakeIds = () => LS.get(K_MISTAKE, []);
 const hasMistake = id => mistakeIds().includes(id);
 function addMistake(id){
@@ -395,6 +396,7 @@ const TYPES = {
   multi:  {key:"multi",  name:"多选题", cls:"i-multi",  ic:"多", desc:"勾选全部正确项，再提交答案"},
   blank:  {key:"blank",  name:"填空题", cls:"i-blank",  ic:"填", desc:"回想空格内容，自评「会了/不会」"},
   qa:     {key:"qa",     name:"问答题", cls:"i-qa",     ic:"问", desc:"口述或默写要点，再自评"},
+  short:  {key:"short",  name:"简答题", cls:"i-short",  ic:"简", desc:"写出要点，再自评"},
   calc:   {key:"calc",   name:"计算题", cls:"i-calc",   ic:"算", desc:"动笔算完再看答案，再自评"},
 };
 const byType = t => QB.filter(q => q.type === t);
@@ -422,6 +424,7 @@ const CHAPS = [
   {id:"x1",  no:0,  wk:"—",     name:"巴比妥类（现行教材未单列章）",   btn:"巴比妥类", short:"巴比妥类", extra:true},
   {id:"x2",  no:0,  wk:"—",     name:"吡啶类·异烟肼（现行教材未单列章）", btn:"吡啶类·异烟肼", short:"吡啶类·异烟肼", extra:true},
   {id:"x3",  no:0,  wk:"—",     name:"中药制剂（教学日历未安排）",     btn:"中药制剂", short:"中药制剂", extra:true},
+  {id:"x4",  no:0,  wk:"—",     name:"药分本科真题回忆（2023 / 2025-26 期末，非官方答案）", btn:"真题回忆", short:"真题回忆", extra:true, recall:true},
 ];
 const CHAP_BY_ID = CHAPS.reduce((m, c) => (m[c.id] = c, m), {});
 const chapOf = q => CHAP_BY_ID[q.chap] || {no:0, wk:"—", name:"未分类", short:"未分类"};
@@ -433,7 +436,7 @@ const chapFull = q => { const c = chapOf(q); return c.no ? `第${c.no}章 ${c.na
    - 某份 data_*.js 没加载成功时 QB 会少题，此时整段跳过，等下次完整加载再迁；
    - 映射不到的题号原样保留（可能是旧号，也可能是已删题目的遗留号），不丢；
    - 首次改写前把原始数组另存到 K_BACKUP（{pfx}_mistakes_bak），可人工回滚。 */
-const QB_TOTAL = 196;   // data_*.js 全部加载后的题目数（题库增删后同步改）
+const QB_TOTAL = 236;   // data_*.js 全部加载后的题目数（题库增删后同步改）
 const K_BACKUP = K_MISTAKE + "_bak";
 const ID_MAP = (() => { const m = {}; QB.forEach(q => { if (q.oldId) m[q.oldId] = q.id; if (q.wasId) m[q.wasId] = q.id }); return m; })();
 const ID_SET = (() => { const s = {}; QB.forEach(q => { s[q.id] = 1 }); return s; })();
@@ -649,6 +652,7 @@ function goHome(keepScroll, restoreScroll){
   const total = QB.length, mb = liveMistakeIds().length;
   const scopeN = deckFor(null, HOME.chaps, HOME.deck).length;
   const picked = HOME.chaps.map(id => CHAP_BY_ID[id]);
+  const recallN = QB.filter(q => (CHAP_BY_ID[q.chap] || {}).recall).length;
 
   let barName = "全部章节";
   if (picked.length === 1){
@@ -660,14 +664,15 @@ function goHome(keepScroll, restoreScroll){
 
   const groups = [
     {label:"教学日历 · 按章（括号内为周次）", items:CHAPS.filter(c => !c.extra)},
-    {label:"现行教材未单列章 / 教学日历未安排", items:CHAPS.filter(c => c.extra)},
+    {label:"现行教材未单列章 / 教学日历未安排", items:CHAPS.filter(c => c.extra && !c.recall)},
+    {label:"本科真题回忆（小红书回忆版 · 答案非官方）", items:CHAPS.filter(c => c.recall)},
   ].map(g => `
       <div class="chpgrp">
         <div class="chpgh">${g.label}</div>
         <div class="chpgrid">${g.items.map(c => {
           const n = QB.filter(q => q.chap === c.id).length;
           const nm = c.no ? `第${c.no}章 ${c.btn}` : c.btn;
-          const meta = (c.wk !== "—" ? `周${c.wk}` : "教材外") + ` · ${n} 题`;
+          const meta = (c.recall ? "回忆版" : c.wk !== "—" ? `周${c.wk}` : "教材外") + ` · ${n} 题`;
           return `<button class="chp${HOME.chaps.includes(c.id) ? " on" : ""}" data-chap="${c.id}" title="${c.name}"><span class="cn">${nm}</span><span class="cm">${meta}</span></button>`;
         }).join("")}</div>
       </div>`).join("");
@@ -699,7 +704,7 @@ function goHome(keepScroll, restoreScroll){
   stage.innerHTML = `
     <div class="card home">
       <h1 class="title">🧪 济群-药分学习平台</h1>
-      <p class="sub">《药物分析》第 9 版 · 共 ${total} 题 · 错题本 ${mb} 题</p>
+      <p class="sub">《药物分析》第 9 版 · 共 ${total} 题${recallN ? `（含真题回忆 ${recallN} 题，答案非官方）` : ""} · 错题本 ${mb} 题</p>
       ${QB_ORIG_COUNT < QB_TOTAL ? `<div style="margin:0 0 12px;padding:10px 12px;border:1px solid #f0c36d;background:#fff8e8;color:#8a5a00;border-radius:10px;font-size:13px;line-height:1.6">⚠ 题库未加载完整（已载入 ${QB_ORIG_COUNT} / ${QB_TOTAL} 题）。请检查网络后刷新本页；此状态下错题本不会被改动。</div>` : ""}
       <div class="toolrow"><button class="toolbtn" id="sylBtn">📋 教学要求（教学日历）</button></div>
 
@@ -728,7 +733,7 @@ function goHome(keepScroll, restoreScroll){
 
       <div class="grp-label">选择题型开始</div>
       ${cards}
-      <div class="footer-note">章节按《药物分析》教学日历（2024 级 2026-2027 第一学期 · 杭太俊 第 9 版）归并<br>题库仅供自测，答案以教材与现行药典为准<br>© 2025–2026 杨曦博 · 版权所有 · 侵权必究 · 版本 ${BUILD} · <button class="ct-entry" id="ctOpen" type="button">内容台</button></div>
+      <div class="footer-note">章节按《药物分析》教学日历（2024 级 2026-2027 第一学期 · 杭太俊 第 9 版）归并<br>题库仅供自测，答案以教材与现行药典为准；真题回忆组为回忆整理，答案非官方，仅供参考<br>© 2025–2026 杨曦博 · 版权所有 · 侵权必究 · 版本 ${BUILD} · <button class="ct-entry" id="ctOpen" type="button">内容台</button></div>
     </div>`;
 
   stage.querySelectorAll("#deckSeg button").forEach(b => {
@@ -826,7 +831,7 @@ function showQuestion(review){
       actions = `<div class="answerhint">点选项即判对错 · 答错自动进错题本</div>`;
     }
   } else {
-    body = `<p class="hint" style="margin:auto 0 0">先自己${q.type === "calc" ? "动笔算" : "在心里过一遍"}，再自评</p>`;
+    body = `<p class="hint" style="margin:auto 0 0">先自己${q.type === "calc" ? "动笔算" : q.type === "short" ? "写出要点" : "在心里过一遍"}，再自评</p>`;
     actions = `<div class="answers">
         <button class="btn btn-know" id="bKnow">会了</button>
         <button class="btn btn-dont" id="bDont">不会</button>
@@ -1156,7 +1161,7 @@ function syllabusView(){
     </div>`;
   }).join("");
 
-  const extras = CHAPS.filter(c => c.extra);
+  const extras = CHAPS.filter(c => c.extra && !c.recall);
   const extraHTML = extras.length ? `
     <div class="grp-label">教材未单列章 / 教学日历未安排</div>
     ${extras.map(c => `<div class="syl-row syl-extra">

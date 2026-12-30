@@ -59,6 +59,7 @@ html.ct-open body{overflow:hidden}
 .ct-pill.t-multi{background:#f0ebf8; color:var(--purple)}
 .ct-pill.t-blank{background:#e7f4ee; color:var(--green)}
 .ct-pill.t-qa{background:#e8f1fb; color:var(--indigo)}
+.ct-pill.t-short{background:#e0f2f1; color:#0e7490}
 .ct-pill.t-calc{background:#fbf1e2; color:var(--amber)}
 .ct-pill.t-term{background:#e6f4f2; color:var(--teal)}
 .ct-pill.t-rx{background:#fdeceb; color:var(--red)}
