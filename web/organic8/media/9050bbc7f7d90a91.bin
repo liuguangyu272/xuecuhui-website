@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CDXML BondLength="21" BondSpacing="14" LineWidth="0.9" LabelSize="13" LabelFont="3" CaptionSize="13" CaptionFont="3">
+  <fonttable id="1">
+    <font id="3" charset="iso-8859-1" name="Arial" />
+  </fonttable>
+  <page id="2" BoundingBox="0 0 655.74 372.44">
+    <fragment id="18">
+      <n id="4" p="107.07 61.21" />
+      <n id="5" p="86.05 61.21" />
+      <n id="6" p="75.54 43.00" />
+      <n id="7" p="54.51 43.00" />
+      <n id="8" p="44.00 61.21" />
+      <n id="9" p="54.51 79.41" />
+      <n id="10" p="75.54 79.41" />
+      <b id="11" B="4" E="5" />
+      <b id="12" B="5" E="6" Order="2" />
+      <b id="13" B="6" E="7" />
+      <b id="14" B="7" E="8" Order="2" />
+      <b id="15" B="8" E="9" />
+      <b id="16" B="9" E="10" Order="2" />
+      <b id="17" B="10" E="5" />
+    </fragment>
+    <arrow id="19" BoundingBox="142.07 61.21 244.07 61.21" Head3D="244.07 61.21 0" Tail3D="142.07 61.21 0" ArrowheadHead="Full" ArrowheadTail="None" ArrowheadType="Solid" HeadSize="1500" ArrowheadCenterSize="975" ArrowheadWidth="400" />
+    <t id="20" p="193.07 38.21" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">HNO</s>
+      <s font="3" size="13" face="32">3</s>
+      <s font="3" size="13" face="0"> / H</s>
+      <s font="3" size="13" face="32">2</s>
+      <s font="3" size="13" face="0">SO</s>
+      <s font="3" size="13" face="32">4</s>
+    </t>
+    <t id="21" p="193.07 68.21" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">分离对位异构体</s>
+    </t>
+    <fragment id="42">
+      <n id="22" p="369.68 61.21" />
+      <n id="23" p="348.66 61.21" />
+      <n id="24" p="338.14 43.00" />
+      <n id="25" p="317.12 43.00" />
+      <n id="26" p="306.61 61.21" />
+      <n id="27" p="285.58 61.21" Element="7" NumHydrogens="0" Charge="1" />
+      <n id="28" p="275.07 79.41" Element="8" />
+      <n id="29" p="275.07 43.00" Element="8" NumHydrogens="0" Charge="-1" />
+      <n id="30" p="317.12 79.41" />
+      <n id="31" p="338.14 79.41" />
+      <b id="32" B="22" E="23" />
+      <b id="33" B="23" E="24" />
+      <b id="34" B="24" E="25" Order="2" />
+      <b id="35" B="25" E="26" />
+      <b id="36" B="26" E="27" />
+      <b id="37" B="27" E="28" Order="2" />
+      <b id="38" B="27" E="29" />
+      <b id="39" B="26" E="30" Order="2" />
+      <b id="40" B="30" E="31" />
+      <b id="41" B="31" E="23" Order="2" />
+    </fragment>
+    <arrow id="43" BoundingBox="404.68 61.21 480.68 61.21" Head3D="480.68 61.21 0" Tail3D="404.68 61.21 0" ArrowheadHead="Full" ArrowheadTail="None" ArrowheadType="Solid" HeadSize="1500" ArrowheadCenterSize="975" ArrowheadWidth="400" />
+    <t id="44" p="442.68 38.21" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">Fe / HCl</s>
+    </t>
+    <fragment id="61">
+      <n id="45" p="595.78 61.21" />
+      <n id="46" p="574.75 61.21" />
+      <n id="47" p="564.24 43.00" />
+      <n id="48" p="543.22 43.00" />
+      <n id="49" p="532.70 61.21" />
+      <n id="50" p="511.68 61.21" Element="7" />
+      <n id="51" p="543.22 79.41" />
+      <n id="52" p="564.24 79.41" />
+      <b id="53" B="45" E="46" />
+      <b id="54" B="46" E="47" />
+      <b id="55" B="47" E="48" Order="2" />
+      <b id="56" B="48" E="49" />
+      <b id="57" B="49" E="50" />
+      <b id="58" B="49" E="51" Order="2" />
+      <b id="59" B="51" E="52" />
+      <b id="60" B="52" E="46" Order="2" />
+    </fragment>
+    <fragment id="67">
+      <n id="62" p="44.00 176.57" />
+      <n id="63" p="62.21 166.06" />
+      <n id="64" p="80.41 176.57" Element="8" />
+      <b id="65" B="62" E="63" />
+      <b id="66" B="63" E="64" Order="2" />
+    </fragment>
+    <t id="68" p="108.41 160.31" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">+</s>
+    </t>
+    <fragment id="74">
+      <n id="69" p="140.41 176.57" />
+      <n id="70" p="158.62 166.06" />
+      <n id="71" p="176.82 176.57" Element="8" />
+      <b id="72" B="69" E="70" />
+      <b id="73" B="70" E="71" Order="2" />
+    </fragment>
+    <arrow id="75" BoundingBox="211.82 171.31 287.82 171.31" Head3D="287.82 171.31 0" Tail3D="211.82 171.31 0" ArrowheadHead="Full" ArrowheadTail="None" ArrowheadType="Solid" HeadSize="1500" ArrowheadCenterSize="975" ArrowheadWidth="400" />
+    <t id="76" p="249.82 148.31" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">稀 NaOH</s>
+    </t>
+    <fragment id="88">
+      <n id="77" p="390.92 154.41" />
+      <n id="78" p="374.39 167.40" />
+      <n id="79" p="377.37 188.21" Element="8" />
+      <n id="80" p="354.87 159.57" />
+      <n id="81" p="338.34 172.56" />
+      <n id="82" p="318.82 164.73" Element="8" />
+      <b id="83" B="77" E="78" />
+      <b id="84" B="78" E="79" />
+      <b id="85" B="78" E="80" />
+      <b id="86" B="80" E="81" />
+      <b id="87" B="81" E="82" Order="2" />
+    </fragment>
+    <arrow id="89" BoundingBox="425.92 171.31 503.92 171.31" Head3D="503.92 171.31 0" Tail3D="425.92 171.31 0" ArrowheadHead="Full" ArrowheadTail="None" ArrowheadType="Solid" HeadSize="1500" ArrowheadCenterSize="975" ArrowheadWidth="400" />
+    <t id="90" p="464.92 148.31" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">加热，脱水</s>
+    </t>
+    <fragment id="100">
+      <n id="91" p="534.92 176.57" />
+      <n id="92" p="553.13 166.06" />
+      <n id="93" p="571.33 176.57" />
+      <n id="94" p="589.54 166.06" />
+      <n id="95" p="607.74 176.57" Element="8" />
+      <b id="96" B="91" E="92" />
+      <b id="97" B="92" E="93" Order="2" />
+      <b id="98" B="93" E="94" />
+      <b id="99" B="94" E="95" Order="2" />
+    </fragment>
+    <fragment id="117">
+      <n id="101" p="128.10 287.83" />
+      <n id="102" p="107.07 287.83" />
+      <n id="103" p="96.56 269.62" />
+      <n id="104" p="75.54 269.62" />
+      <n id="105" p="65.02 287.83" />
+      <n id="106" p="44.00 287.83" Element="7" />
+      <n id="107" p="75.54 306.03" />
+      <n id="108" p="96.56 306.03" />
+      <b id="109" B="101" E="102" />
+      <b id="110" B="102" E="103" />
+      <b id="111" B="103" E="104" Order="2" />
+      <b id="112" B="104" E="105" />
+      <b id="113" B="105" E="106" />
+      <b id="114" B="105" E="107" Order="2" />
+      <b id="115" B="107" E="108" />
+      <b id="116" B="108" E="102" Order="2" />
+    </fragment>
+    <t id="118" p="156.10 276.83" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">+</s>
+    </t>
+    <fragment id="128">
+      <n id="119" p="188.10 293.08" />
+      <n id="120" p="206.30 282.57" />
+      <n id="121" p="224.51 293.08" />
+      <n id="122" p="242.71 282.57" />
+      <n id="123" p="260.92 293.08" Element="8" />
+      <b id="124" B="119" E="120" />
+      <b id="125" B="120" E="121" Order="2" />
+      <b id="126" B="121" E="122" />
+      <b id="127" B="122" E="123" Order="2" />
+    </fragment>
+    <arrow id="129" BoundingBox="295.92 287.83 421.92 287.83" Head3D="421.92 287.83 0" Tail3D="295.92 287.83 0" ArrowheadHead="Full" ArrowheadTail="None" ArrowheadType="Solid" HeadSize="1500" ArrowheadCenterSize="975" ArrowheadWidth="400" />
+    <t id="130" p="358.92 264.83" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">H</s>
+      <s font="3" size="13" face="32">2</s>
+      <s font="3" size="13" face="0">SO</s>
+      <s font="3" size="13" face="32">4</s>
+      <s font="3" size="13" face="0">，加热</s>
+    </t>
+    <t id="131" p="358.92 294.83" Justification="Center" LabelAlignment="Center">
+      <s font="3" size="13" face="0">对硝基甲苯作氧化剂</s>
+    </t>
+    <fragment id="157">
+      <n id="132" p="568.87 295.86" />
+      <n id="133" p="548.75 289.77" />
+      <n id="134" p="543.96 269.30" />
+      <n id="135" p="523.84 263.21" />
+      <n id="136" p="508.50 277.59" />
+      <n id="137" p="488.38 271.50" Element="7" />
+      <n id="138" p="473.05 285.89" />
+      <n id="139" p="452.92 279.80" />
+      <n id="140" p="477.84 306.35" />
+      <n id="141" p="497.95 312.44" />
+      <n id="142" p="513.29 298.06" />
+      <n id="143" p="533.42 304.15" />
+      <b id="144" B="132" E="133" />
+      <b id="145" B="133" E="134" />
+      <b id="146" B="134" E="135" Order="2" />
+      <b id="147" B="135" E="136" />
+      <b id="148" B="136" E="137" Order="2" />
+      <b id="149" B="137" E="138" />
+      <b id="150" B="138" E="139" />
+      <b id="151" B="138" E="140" Order="2" />
+      <b id="152" B="140" E="141" />
+      <b id="153" B="141" E="142" Order="2" />
+      <b id="154" B="142" E="143" />
+      <b id="155" B="143" E="133" Order="2" />
+      <b id="156" B="142" E="136" />
+    </fragment>
+  </page>
+</CDXML>

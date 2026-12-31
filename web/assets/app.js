@@ -633,6 +633,13 @@ function homeTools() {
   if (!list.some(tool => tool.id === ANATOMY_TOOL.id || /^(?:\.?\/)?anatomy(?:\/index\.html|\/)?$/.test(tool.href))) {
     list.push(ANATOMY_TOOL);
   }
+  if (!list.some(tool => tool.id === 'organic8' || /^(?:\.?\/)?organic8(?:\/index\.html|\/)?$/.test(tool.href))) {
+    list.push({
+      id: 'organic8', name: '有机化学 · 全书八问', mark: '有机', tone: 'a',
+      desc: '按章节复习有机化学，查反应、看结构图、做练习。',
+      status: 'online', href: 'organic8/'
+    });
+  }
   return list;
 }
 
